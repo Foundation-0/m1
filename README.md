@@ -65,6 +65,7 @@ Section 4 of the log is not published yet.
 | `verify2/` | The second check, of the clock claims: code, printed output and its log |
 | `verify3/` | The third check, of the memory pause: recorder, detectors, results and its log |
 | `verify4/` | The fourth check, of the stall trains: recorder, tests, results and its log |
+| [Release `data-2026-12-29-g3`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-g3) | Run g3, the retest of the 3002-tick idea: 49 beat recordings (`data/heart/g3_b00.bin` to `g3_b48.bin`), the heart recording `g3.bin`, and four derived arrays. Unpack from the repo root with `zstd -dc g3-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-29-round7`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-round7) | The fourth checker's recordings (`verify4/data`). Unpack from the repo root with `zstd -dc round7-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-29-round5`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-round5) | The third checker's recordings (`verify3/data`) and run `g2`, with derived arrays. Unpack from the repo root with `zstd -dc round5-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-27`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-27) | Raw recordings, about 600 MB packed and 2 GB unpacked |

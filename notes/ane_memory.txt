@@ -40,3 +40,13 @@ $ python3 -B src/ane_memory.py packed 201
   three quarters zeros  reads 0.35 of the 16-bit size,   271 us, 2.09 times as fast, 21.2 GB/s
   90% zeros             reads 0.20 of the 16-bit size,   225 us, 2.52 times as fast, 14.8 GB/s
 other programs on the engine: 0 runs thrown away and repeated, 1 s spent waiting for them
+
+=== Fourth set, seed 401, scripts as of commit a75cd48 ===
+$ python3 -B src/ane_memory.py size 401
+8x8 picture, 1x1 layers, back to back. Time for a request in us: best of five rounds (middle one)
+   8 layers of  512 channels,  4.2 MB: 16 bit 671 (713) | 8 bit 519 (538), 1.29x | 4 bit 232 (464), 2.89x | table of 16 values 236 (472), 2.84x | half zeros 252 (523), 2.66x
+   4 layers of  768 channels,  4.7 MB: 16 bit 714 (765) | 8 bit 428 (493), 1.67x | 4 bit 459 (466), 1.56x | table of 16 values 321 (520), 2.23x | half zeros 517 (531), 1.38x
+  32 layers of  512 channels, 16.8 MB: 16 bit 614 (1137) | 8 bit 585 (1004), 1.05x | 4 bit 267 (863), 2.30x | table of 16 values 516 (817), 1.19x | half zeros 609 (1086), 1.01x
+   8 layers of 1024 channels, 16.8 MB: 16 bit 543 (1582) | 8 bit 917 (1066), 0.59x | 4 bit 848 (874), 0.64x | table of 16 values 824 (849), 0.66x | half zeros 1041 (1083), 0.52x
+   8 layers of 1536 channels, 37.7 MB: 16 bit 925 (935) | 8 bit 579 (660), 1.60x | 4 bit 426 (1472), 2.17x | table of 16 values 834 (1345), 1.11x | half zeros 637 (682), 1.45x
+other programs on the engine: 0 runs thrown away and repeated, 3 s spent waiting for them

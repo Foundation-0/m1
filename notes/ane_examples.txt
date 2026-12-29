@@ -6,5 +6,5 @@
   ne: 0.0000 0.0156 0.0312 0.0469 0.0781
   cpu: 0.0065 0.0169 0.0312 0.0416 0.0687
   gpu: 0.0061 0.0184 0.0306 0.0460 0.0766
-  exact: 0.0063 0.0189 0.0316 0.0474 0.0790
+  exact: 0.0061 0.0184 0.0306 0.0460 0.0766
 other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them

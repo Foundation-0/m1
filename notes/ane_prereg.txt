@@ -83,3 +83,12 @@ The checker's 8-bit model ran slower than its 16-bit one (0.375 against 0.286 ms
     not faster (1.05 times at most) in both networks with 4.2 MB.
     Before any timing the script stopped: Core ML sent the network of 2 layers of 1,024 channels to the processor. I put 4 layers of 768 (4.7 MB)
     in its place and kept the marks.
+
+ J failed. The 8-layer network of 1,024 channels ran 0.59 times as fast with 8 bits, and one small network ran 1.67 times as fast. The best and
+ middle rounds differed by up to three times: these requests are so short that the clock never settled. That also casts doubt on the timings
+ of tests 10 and G, which ran the same way, and on the checker's.
+
+FIFTH SET, written after J and before any run with seed 402. On seed 0, three requests in flight kept the timings far steadier.
+ K. Size again. ane_memory.py size 402, now with three requests in flight and ten rounds. Pass: in all three networks with 16.8 MB or more,
+    8-bit weights are at least 1.15 times as fast by the middle round, and at least 90% of 8-bit rounds beat a 16-bit round. The other kinds and
+    the two small networks are reported with no mark.

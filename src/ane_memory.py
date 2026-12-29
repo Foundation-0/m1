@@ -54,11 +54,13 @@ if part == 'size':
     kinds = {k: kinds[k] for k in ('16 bit', '8 bit', '4 bit', 'table of 16 values', 'half zeros')}; shapes = [(512, 8), (768, 4), (512, 32), (1024, 8), (1536, 8)]; ms = {}; rows = {}
     for c, l in shapes:
         for k, f in kinds.items(): ms[c, l, k] = eng.load(chain(c, 8, 8, l, 1, seed, f, '_' + ''.join(ch if ch.isalnum() else '_' for ch in k)))[0]; assert eng.units(ms[c, l, k]) == {'ne'}, (c, l, k)
-    for _ in range(5):
-        for q in rng.sample(list(ms), len(ms)): r = eng.hot(ms[q], 150, 700); rows.setdefault(q, []).append((r['med_us'], r['ANE0 RD'] / 150))
-    print('8x8 picture, 1x1 layers, back to back. Time for a request in us: best of five rounds (middle one)')
+    for _ in range(10):                                      # three requests in flight: with one, these are too short to keep the clock up
+        for q in rng.sample(list(ms), len(ms)): r = eng.hot(ms[q], 400, 500, 3); rows.setdefault(q, []).append((r['wall_us'] / 1200, r['ANE0 RD'] / 1200))
+    from itertools import product
+    mid = lambda q: float(np.median([v[0] for v in rows[q]])); wins = lambda a, b: np.mean([x[0] < y[0] for x, y in product(rows[a], rows[b])])
+    print('8x8 picture, 1x1 layers, three requests in flight. Time for each request in us, middle of ten rounds.\nThen the speed against 16 bit, and how often a round beats a 16-bit round')
     for c, l in shapes:
-        print(f'  {l:2d} layers of {c:4d} channels, {l * c * c * 2 / 1e6:4.1f} MB: ' + ' | '.join(f"{k} {min(rows[c, l, k])[0]:.0f} ({sorted(rows[c, l, k])[2][0]:.0f})" + ('' if k == '16 bit' else f", {min(rows[c, l, '16 bit'])[0] / min(rows[c, l, k])[0]:.2f}x") for k in kinds))
+        print(f'  {l:2d} layers of {c:4d} channels, {l * c * c * 2 / 1e6:4.1f} MB: ' + ' | '.join(f"{k} {mid((c, l, k)):.0f}" + ('' if k == '16 bit' else f", {mid((c, l, '16 bit')) / mid((c, l, k)):.2f}x, {100 * wins((c, l, k), (c, l, '16 bit')):.0f}%") for k in kinds))
     out['rows'] = [dict(channels=c, layers=l, kind=k, us=[v[0] for v in r], read=[v[1] for v in r]) for (c, l, k), r in rows.items()]
 
 json.dump(out, open(f'data/ane_memory_{part}_{seed}.json', 'w')); eng.close(); print(f'{time.time() - start:.0f} s', file=sys.stderr)

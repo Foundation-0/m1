@@ -94,3 +94,10 @@ FIFTH SET, written after J and before any run with seed 402. On seed 0, three re
     the two small networks are reported with no mark.
 
  K passed: 8-bit weights were 1.43, 1.40 and 1.53 times as fast, and 100%, 97% and 100% of their rounds beat a 16-bit round.
+
+
+SIXTH SET, written 29 December after review and before any run with seed 302.
+
+The review found that the kernel 7 result for 16 channels had no recording. It came from a trial run (seed 0) that was never committed.
+ L. Small counts at kernel 7. ane_clock.py width, channel list 2, kernel 7, seed 302. Pass: a layer of 16 channels takes at least 0.90 of the time
+    of a layer of 32. At kernel 5 (seed 201) it took 0.63. The time for 8 channels is reported with no mark.

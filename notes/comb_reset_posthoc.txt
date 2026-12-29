@@ -1,0 +1,8 @@
+P10 s1      : A  -8.46 us R=0.96 (n=755);  sham A +40.25 us R=0.03 (n=764);  B  -7.35 us R=0.99 (n=935);  sham B +58.93 us R=0.95 (n=934)
+P11 s1      : 885 rounds; median move +1.99 us, predicted +1.93; median |error| 0.51 us; 147 rounds moved 3 us or more, of which predicted to: 30%; correlation +0.262
+P10 s2_ui   : A  -8.84 us R=0.94 (n=632);  sham A +27.19 us R=0.02 (n=634);  B  -7.35 us R=1.00 (n=768);  sham B +58.95 us R=0.96 (n=768)
+P11 s2_ui   : 728 rounds; median move +2.01 us, predicted +1.97; median |error| 0.55 us; 119 rounds moved 3 us or more, of which predicted to: 36%; correlation +0.189
+P10 s2_bg   : A  -8.64 us R=0.73 (n=520);  sham A -21.11 us R=0.05 (n=525);  B  -7.42 us R=0.98 (n=625);  sham B +58.68 us R=0.95 (n=625)
+P11 s2_bg   : 576 rounds; median move +2.06 us, predicted +1.93; median |error| 2.04 us; 219 rounds moved 3 us or more, of which predicted to: 31%; correlation +0.117
+P10 s3_dram : A  -8.15 us R=0.75 (n=409);  sham A  +8.41 us R=0.02 (n=409);  B  -7.31 us R=0.98 (n=457);  sham B +58.78 us R=0.97 (n=457)
+P11 s3_dram : 414 rounds; median move +2.31 us, predicted +2.05; median |error| 0.83 us; 126 rounds moved 3 us or more, of which predicted to: 32%; correlation +0.109

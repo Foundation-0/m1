@@ -1,0 +1,9 @@
+897 rounds; the last comb explains the phase within 2 us in 870; 27 do not (of those, window phase sharp, R>0.9: 0)
+   a held load matches in 16 of them; its place after the comb, ms, quartiles: -0.17, 0.15, 0.24, 0.43, 2.55;  its length, us, quartiles: 3.0, 3.7, 5.0, 5.1, 5.1
+   with a random phase a held load matches in 6 of 27
+   round at    1.4 s, window sharpness 0.79: 0.00ms(4) 0.12ms(4) 0.24ms(4) 0.36ms(2) 0.51ms(5) 0.62ms(5*) 0.74ms(5) 0.87ms(5) 0.99ms(3) 3.89ms(7) 17.59ms(14) 17.69ms(13) 19.27ms(10) 20.51ms(3) 27.06ms(8) 40.51ms(8) 50.52ms(8)
+   round at    5.4 s, window sharpness 0.81: -0.89ms(4) -0.77ms(4) -0.65ms(5) -0.53ms(2) 0.00ms(5) 0.12ms(5) 0.24ms(5) 0.37ms(3) 7.06ms(8) 30.23ms(9) 40.23ms(8) 50.24ms(11)
+   round at    9.2 s, window sharpness 0.77: -1.00ms(4) -0.88ms(4) -0.76ms(2) 0.00ms(5) 0.12ms(5*) 0.24ms(5) 0.36ms(3) 5.73ms(6) 15.73ms(6) 25.73ms(5) 35.73ms(6) 37.35ms(10) 45.74ms(6) 55.74ms(6)
+   round at   10.2 s, window sharpness 0.74: 0.00ms(5) 0.12ms(4) 0.24ms(4) 0.37ms(2) 1.18ms(5*) 1.30ms(5) 1.42ms(5) 1.55ms(3) 4.53ms(8) 14.53ms(6) 24.53ms(5) 34.53ms(7) 44.53ms(8) 54.53ms(6)
+   round at   17.0 s, window sharpness 0.74: 0.00ms(5) 0.12ms(5) 0.24ms(5) 0.36ms(3) 3.32ms(9) 13.33ms(8) 23.33ms(8) 33.33ms(6) 43.33ms(9) 44.15ms(14) 53.33ms(6) 54.38ms(35) 56.17ms(6)
+   round at   45.1 s, window sharpness 0.70: 0.00ms(5) 0.12ms(5) 0.24ms(5*) 0.36ms(3) 3.87ms(8) 13.87ms(9) 23.87ms(6) 33.87ms(6) 43.87ms(8) 53.87ms(7) 55.67ms(8)

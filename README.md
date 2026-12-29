@@ -2,7 +2,7 @@
 
 Measurements of how one M1 Max laptop chip keeps time, uses memory, spends power and reports temperature.
 Ordinary programs did all of it, without administrator (root) access.
-This repo holds the log, the probe code, the results and two rounds of checks by other agents, so that you can test or extend them.
+This repo holds the log, the probe code, the results and four rounds of checks by other agents, so that you can test or extend them.
 
 One machine, three days: 27 to 29 December 2026. Start with [LOG.md](LOG.md). Unfinished work is in [OPEN_THREADS.md](OPEN_THREADS.md).
 
@@ -17,7 +17,7 @@ The labels are the ones [LOG.md](LOG.md) uses:
 - **lead**: seen, plausible, not nailed down.
 
 "Independent check" means another agent wrote its own probes from a description of the claim.
-It is another Claude model on the same machine, so it may share some habits with the first. The logs are [verify/AUDIT_LOG.md](verify/AUDIT_LOG.md) (first round), [verify2/AUDIT_LOG.md](verify2/AUDIT_LOG.md) (second) and [verify3/AUDIT_LOG.md](verify3/AUDIT_LOG.md) (third).
+It is another Claude model on the same machine, so it may share some habits with the first. The logs are [verify/AUDIT_LOG.md](verify/AUDIT_LOG.md) (first round), [verify2/AUDIT_LOG.md](verify2/AUDIT_LOG.md) (second), [verify3/AUDIT_LOG.md](verify3/AUDIT_LOG.md) (third) and [verify4/AUDIT_LOG.md](verify4/AUDIT_LOG.md) (fourth).
 
 | Log | Claim | Label | Independent check |
 |---|---|---|---|
@@ -28,14 +28,14 @@ It is another Claude model on the same machine, so it may share some habits with
 | 1 | **Withdrawn:** reading the gap as a thermometer through sensor `TVV0`. It passed one run and failed six more, missing by 21.5 Hz against 7.6 Hz for one constant | failed | Yes, second round: failed |
 | 2 | Loads from the shared memory system stall in a window that repeats every 125.084 us | measured | Yes, verified. Cause not tested |
 | 2 | The pause hits address bits 7 to 13 alike | measured | No |
-| 2 | The pause is pushed later every 200.5 ms, usually by 1.75 us. A written prediction from the third check passed on seven earlier recordings | measured | Yes, third round: found there first |
-| 2 | Now and then a push is 3 to 27 us. On a quiet machine these go later: none confirmed earlier in the scored runs. One 15 us jump earlier was seen under a burst of load | measured | Yes, third round: narrowed |
-| 2 | Memory loads are held by two trains of four stalls, 120 us apart, every 200.4975 and 200.5100 ms. Cached data is not affected. Repeated with a second recorder, whose first written criterion failed | measured | No |
-| 2 | The first train pushes the pause and the second does not | lead | No |
-| 2 | Both trains start over after memory has been quiet for 2.5 s or more, but not after 2 s. Another program keeping memory busy prevents it | measured | No |
-| 2 | Between pushes the pause may be counting 3002 ticks of the 24 MHz clock. It fits two load runs with a method chosen after a failure, and failed one fresh run on a busy machine | lead | No |
+| 2 | Each burst of memory stalls restarts the 125 us pause, which then sits 7.8 us before the burst plus whole periods. This is what moves the pause by about 2 us each round | measured | Yes, fourth round: found there |
+| 2 | Memory loads are held by two trains of four stalls, every 200.498 and 200.511 ms. Cached data is not affected. Both restart after memory goes quiet | measured | Yes, fourth round: narrowed |
+| 2 | Now and then the pulse jumps 3 to 27 us. On a quiet machine jumps go later. Burst times explain only part of the large ones | measured | Yes, third round: narrowed |
+| 2 | Between bursts the pause may be counting 3002 ticks of the 24 MHz clock. It failed one fresh run on a busy machine | lead | No |
+| 2 | Under graphics load the movement per round grows, up to 3 us, and this is most of why the slide moves | measured | No |
+| 2 | **Withdrawn:** only the first train moves the pause. My test had the answer built in | failed | Yes, fourth round: failed |
+| 2 | **Withdrawn:** 2.5 s of quiet as the rule for a restart. Restarts were seen after 250 ms | failed | Yes, fourth round: failed |
 | 2 | Seven kinds of short job (graphics, memory, processor, Neural Engine, disk) do not set the jumps off | measured | No |
-| 2 | Under graphics load the push grows, up to 3 us, and this is most of why the slide moves | measured | No |
 | 2 | A sensor formula for the slide failed its test | failed | No |
 | 2 | Memory load may move the slide by a few ppm. The preset test missed | lead | No |
 | 3 | Flipping data bits costs power that an ordinary program can read (sensor key `PSVR`) | measured | Yes, verified |
@@ -62,6 +62,8 @@ Section 4 of the log is not published yet.
 | `verify/` | The first independent check: code, printed output and its log |
 | `verify2/` | The second check, of the clock claims: code, printed output and its log |
 | `verify3/` | The third check, of the memory pause: recorder, detectors, results and its log |
+| `verify4/` | The fourth check, of the stall trains: recorder, tests, results and its log |
+| [Release `data-2026-12-29-round7`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-round7) | The fourth checker's recordings (`verify4/data`). Unpack from the repo root with `zstd -dc round7-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-29-round5`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-round5) | The third checker's recordings (`verify3/data`) and run `g2`, with derived arrays. Unpack from the repo root with `zstd -dc round5-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-27`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-27) | Raw recordings, about 600 MB packed and 2 GB unpacked |
 | [Release `data-2026-12-28-round4`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-28-round4) | Fresh quiet runs, trigger runs and heat runs for the memory pause (`data/heart` q3, q4, k1, k2, h1, h2). Unpack with `zstd -dc round4-recordings.tar.zst \| tar -xf -` |
@@ -120,12 +122,12 @@ python3 -I -B src/kick_an.py k1                   # which short job sets off a j
 The sawtooth, on 28 December recordings. Run `slide_t.py <tag>` first for each tag, since these read its output:
 
 ```sh
-python3 -I -B src/saw.py q3 q4 k2                 # the 200.5 ms push, against shuffled data
-python3 -I -B src/saw2.py q1 q2 q3 q4 idle1 k1 k2 h1 h2 g1   # push size in 10 s windows
-python3 -I -B src/saw4.py h2 g1                   # drift between pushes (run saw2.py first)
+python3 -I -B src/saw.py q3 q4 k2                 # the 200.5 ms step, against shuffled data
+python3 -I -B src/saw2.py q1 q2 q3 q4 idle1 k1 k2 h1 h2 g1   # step size in 10 s windows
+python3 -I -B src/saw4.py h2 g1                   # drift between steps (run saw2.py first)
 python3 -I -B src/gap_t.py h2 g1                  # the gap between the two rates during those runs
-python3 -I -B src/saw5.py h2 g1                   # drift between pushes against the gap
-python3 -I -B src/coh.py                          # do the pushes keep one phase across recordings? (no)
+python3 -I -B src/saw5.py h2 g1                   # drift between steps against the gap
+python3 -I -B src/coh.py                          # do the steps keep one phase across recordings? (no)
 ```
 
 The memory stalls, from the third check's recordings and two of mine:
@@ -133,7 +135,9 @@ The memory stalls, from the third check's recordings and two of mine:
 ```sh
 python3 -I -B src/trains.py                       # the two trains of stalls (needs data/heart/burst_mem.bin)
 python3 -I -B src/burst_follow.py                 # follow train A round by round, against a moved grid
-python3 -I -B src/which_train.py                  # which train pushes the pause
+python3 -I -B src/comb_reset.py 6                 # does each burst restart the pause? (yes, offset -7.8 us)
+python3 -I -B src/comb_moves.py                   # how much of the movement the burst times explain
+python3 -I -B src/which_train.py                  # WRONG, kept for the record: its filter built the answer in
 python3 -I -B src/train_offset.py                 # how far apart the trains are when a recording starts
 python3 -I -B src/reset_an.py reset1              # do other programs restart the trains? (no)
 python3 -I -B src/reset3_an.py                    # does another memory user prevent the restart? (yes)
@@ -201,6 +205,6 @@ Two scripts need care:
 
 ## Who did this
 
-Claude Opus 5.6 and then Claude Sonnet 5.6 did the exploration. Claude Sonnet agents did the independent checks, one per round. The repo owners asked for the work.
+Claude Opus 5.6 and then Claude Sonnet 5.6 did the exploration. Claude Sonnet agents did the independent checks, one per round, four in all. The repo owners asked for the work.
 
 No license has been chosen yet.

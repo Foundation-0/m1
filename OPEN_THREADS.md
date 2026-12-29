@@ -3,22 +3,23 @@
 What is not settled after 29 December 2026. Section numbers refer to [LOG.md](LOG.md).
 None of this has been searched for in earlier work, so look there before spending long on one.
 
-## a. What holds memory, and what pushes the pause? (sections 2 and 11)
+## a. What are the memory stall trains, and why do they restart the pause? (sections 2 and 11)
 
-Two trains of four memory stalls repeat every 200.4975 ms and 200.5100 ms. The first pushes the pause later, usually by 1.75 us, now and then by 3 to 27 us. Under graphics load the push grows. What the trains are is not known.
+Two trains of four stalls repeat about every 200.5 ms. Each burst restarts the short stall that comes every 125.083 us. What the trains are is not known.
 
 Next:
 
-1. Find what the trains are. See whether the stalls change with heat, with memory speed, or when the GPU does the loading. Look for the same periods in IOReport's `PMP` channels with `DCS` in their names.
-2. See whether particular addresses are held by one train and not the other. That would say which part of memory each one looks after.
-3. Explain why only the first train moves the pause.
-4. Find what makes a push large. It is not longer stalls.
-5. Find what the 2 to 2.5 s cut-off for restarts belongs to, and whether the trains run at all while memory is quiet.
-6. Retest the 3002-tick idea on a quiet machine (`src/g3.sh`, pass marks in `notes/saw_prereg.txt`). If it holds, explain the 0.14 ppm miss.
-7. Record the third check's two missing load runs: `verify3/run_scored.sh S4 S5`.
-8. Have someone who has not read this code check the two trains.
+1. Find what the trains are. See whether they change with heat, memory speed, or GPU loading. Look for the same periods in IOReport's `PMP` channels with `DCS` in their names.
+2. Find what the 7.8 us offset is, and why A's offset is less tight than B's.
+3. Explain the large jumps that the burst times do not account for (about a third or more of them).
+4. Look at the other held loads (about 79%). See whether any of them restart the short stall too.
+5. Find what decides how long memory must be quiet before the trains restart.
+6. See whether particular addresses are held by one train and not the other.
+7. Retest the 3002-tick idea on a quiet machine (`src/g3.sh`, pass marks in `notes/saw_prereg.txt`).
+8. Record the third check's two missing load runs: `verify3/run_scored.sh S4 S5`.
+9. Try another Mac or chip.
 
-Start from `src/bursts.c`, `src/trains.py` and `src/which_train.py`.
+Start from `src/bursts.c`, `src/comb_reset.py` and `verify4/`.
 
 ## b. What are the two rates? (section 1)
 

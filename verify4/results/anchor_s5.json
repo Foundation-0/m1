@@ -1,0 +1,29 @@
+{
+ "recording": "s5",
+ "period_us": 125.0826,
+ "offset_from_S1_us": -7.8,
+ "A": {
+  "combs": 231,
+  "n": 46,
+  "resultant": 0.8480834828143984,
+  "offset_us": -7.258463227963048,
+  "shuffled_resultant_p99": 0.3170204262855129,
+  "n_with_before": 28,
+  "restart_model_median_abs_error_us": 3.9863667543612102,
+  "claim_model_median_abs_error_us": 17.91125478118972,
+  "restart_model_within_2us": 0.25,
+  "claim_model_within_2us": 0.14285714285714285
+ },
+ "B": {
+  "combs": 233,
+  "n": 154,
+  "resultant": 0.9843313081306614,
+  "offset_us": -7.295286195835031,
+  "shuffled_resultant_p99": 0.17212560932780785,
+  "n_with_before": 30,
+  "restart_model_median_abs_error_us": 1.2206033882972882,
+  "claim_model_median_abs_error_us": 19.00407864018098,
+  "restart_model_within_2us": 0.7333333333333333,
+  "claim_model_within_2us": 0.06666666666666667
+ }
+}

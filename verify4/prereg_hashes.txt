@@ -1,0 +1,23 @@
+664f8d4beb5d149ad23861481c1800c696e25d754d4ba0461e40a54d617960db  PREREG.md
+cd889ba52ab5a1765b8dc76371fbed459dc3ec74e5cfab4299f7e869f53a24ce  rec.c
+02:01:36 CST
+64e707a7bb6d872b87bdb0bcf37118f605e7a602b8c5dd16965520cd3759bc72  PREREG.md
+b6811b8de8577511935e6073d9707918b82413e621d7cdcbe813bdae05349641  analyze.py
+cd889ba52ab5a1765b8dc76371fbed459dc3ec74e5cfab4299f7e869f53a24ce  rec.c
+02:07:10 CST
+5eef4f36aa4263e0567d8b8152f7a44f534735d911b53a4856eb58c7fcea3bd0  PREREG.md
+b6811b8de8577511935e6073d9707918b82413e621d7cdcbe813bdae05349641  analyze.py
+b15ced8c48b7d91a2ed1d5c563de978117a3bd7548a73f0c15006307ac8f9f52  anchor.py
+cd889ba52ab5a1765b8dc76371fbed459dc3ec74e5cfab4299f7e869f53a24ce  rec.c
+02:10:50 CST
+02:10:59 rec.c changed before S2: optional per-thread record threshold
+730f314b606911fc544ddda00b827dec68a1b27f70c7c3406b9832403d86f596  rec.c
+02:11:53 analyze.py bug fix: trimmed straight-line fit crashed when the trim left no points (seen on S2)
+061fef5e4197cd472fd1c46edbc3f2608a1cdefc2b21e2801e3fb3d025afe100  analyze.py
+02:12:23 s3 schedule written (seed 31)
+ac8f7bf4404e5d89c3adc43ba9ca907206ec160855dfcd3523836c6fa43b1ee2  data/s3_schedule.txt
+02:16:37 s4 starting: second walker r56 then recorder r2,s3,r2,b3,r2,s4,r2,b4,r2,s6,r2,b6,r2
+0d56fe82ee89493edd5c31f52c5ea22023757838e84c0a4159282793d7e4bb8b  PREREG.md
+09aade49ab0fb8c9dd9a2ce01386f19c202b5428ea363e0445da370874959177  posthoc.py
+9e531628c09325659b3616988b78d62c5dca98d1d3b977100c6d9a7989bae7ad  data/s5_schedule.txt
+02:18:15 CST

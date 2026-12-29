@@ -1,0 +1,3 @@
+s1      : 885 rounds; move predicted within 0.3 us 32%, within 1.5 us 91%;  moves of 6 us or more: 33, predicted within 1.5 us: 61%, 33 later 0 earlier;  correlation +0.263
+s2_ui   : 728 rounds; move predicted within 0.3 us 30%, within 1.5 us 90%;  moves of 6 us or more: 32, predicted within 1.5 us: 66%, 32 later 0 earlier;  correlation +0.188
+s3_dram : 414 rounds; move predicted within 0.3 us 20%, within 1.5 us 68%;  moves of 6 us or more: 33, predicted within 1.5 us: 24%, 32 later 1 earlier;  correlation +0.109

@@ -1,0 +1,12 @@
+P10 and P11, written 29 Dec before computing either. Idea and numbers from verify4 (found there after
+the fact, passed on its held-out runs): after every stall comb, A or B, the 125 us stall sits at
+(comb start - 7.8 us) plus whole steps of P = 125.0826 us. Data: the third check's recordings (s1,
+s2_ui, s2_bg, s3_dram), made before the idea and by another recorder. Comb = my four-stall finder;
+A/B by first stall length (4.75 us). Slow loads 0.29 to 1.25 us.
+P10: in the window from 0.5 ms after a comb to the next comb (at most 60 ms), the offset of the slow
+loads from comb start has a mean within 1.5 us of -7.8, for A and for B, with resultant 0.8 or more
+over combs. Sham comb times (moved by 100 ms) give resultant below 0.3.
+P11 (no fitted number): from one round to the next, the measured move of the stall's phase (mean of
+loads after the round's last comb) equals the comb-to-comb time reduced by whole steps of P:
+median absolute error below 0.5 us, and of rounds that moved 3 us or more, 90% or more are predicted
+to move 3 us or more.

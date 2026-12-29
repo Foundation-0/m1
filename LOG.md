@@ -52,7 +52,7 @@ Loads that miss the core's own cache are sometimes held up for an extra 170 bill
 | 6 MB buffer, in the core's own cache | 1.0 |
 | No memory traffic | 2.2 |
 
-I do not know what it is. The period is 32.02 times the usual 3.906 us DRAM refresh interval, which is close to 32 but not equal to it. Regular memory upkeep of some kind is the obvious guess. Periodic traffic from another part of the chip is also possible. Section 11 has later results: it is pushed later five times a second.
+I do not know what it is. The period is 32.02 times the usual 3.906 us DRAM refresh interval, which is close to 32 but not equal to it. Regular memory upkeep of some kind is the obvious guess. Periodic traffic from another part of the chip is also possible. Section 11 has later results: bursts of longer stalls restart it about ten times a second.
 
 The independent check found the same 125.084 us with a blind search. It also found that almost all of these stalls add less than about 300 ns.
 
@@ -126,9 +126,12 @@ About half the regulator readings from the standard sensor interface are nonsens
 - I fitted one slide to each whole recording. Under heat the slide changes, and the fit then made up strings of small jumps in both directions.
 - I locked a sensor formula for the pause's slide from one heating run, and it failed on the next. One run is not enough to choose a sensor.
 - I counted pause "steps" of 3 us and more without asking how many a perfectly steady signal would show. In two 100 s runs the fakes gave about 59 and 37, so much of what I counted was noise.
-- I called the memory pause a steady timer that only gets pushed later. It is not steady: it is pushed five times a second. My step search used bins of 25 to 100 ms and ignored anything under 3 us, so it could not see a 1.7 us push every 200 ms. The third checker saw it.
+- I called the memory pause a steady timer that only gets pushed later. It is not steady: bursts of memory stalls move it about ten times a second. My step search used bins of 25 to 100 ms and ignored anything under 3 us, so it could not see a 1.7 us push every 200 ms. The third checker saw it.
 - I wrote "never earlier". The third checker recorded one clear jump earlier under a burst of load.
 - My first way of measuring the drift between pushes subtracted one estimate from another, and failed its prediction.
+- To find which train moves the pause, I kept only loads near where I expected it. Only 2 to 3% of the loads in the gap passed, so the answer was built in.
+- I gave 2 to 2.5 s as the quiet time that restarts the trains, from my own runs on one afternoon. The fourth checker saw restarts after 250 ms.
+- My burst finder allowed 6 us of jitter between stalls and silently missed bursts. The misses looked like unexplained jumps.
 - My slide estimator searched only down to -10 ppm. On a busy run the true value needed was outside what it handled, and every window came back at the edge without any warning.
 
 ## 10. Independent check
@@ -161,6 +164,16 @@ That first round did not check the two-clock gap, apart from finding it in the c
 | Between jumps the drift is nearly steady | Narrowed | It is a sawtooth with a later step every 200.5 ms. The jumps are unusually large steps |
 | Behaviour under load | Not tested | The machine was not quiet enough to record it |
 
+**Fourth round, 29 December.** A fourth agent got the claims about the stall trains and nothing else. Its log is `verify4/AUDIT_LOG.md`.
+
+| Claim | Verdict | Result |
+|---|---|---|
+| Two trains of four stalls, every 200.4975 and 200.5100 ms | Failed as written, narrower form holds | The stalls hold. B is 200.5108 ms, 13 us longer than A, not 12.5. About one round in ten is late |
+| A cache loop does not see them | Verified | At chance level |
+| Restart after 2.5 s of quiet, not after 2 s | Failed as written | Restarts after 250 ms were seen. The restart and the second-program control hold |
+| A short stall about every 125.08 us | Verified | 125.0826 us |
+| Train A moves it and train B does not | Failed | Every burst restarts it |
+
 ## 11. Second round, 28 December
 
 ### The thermometer failed
@@ -178,83 +191,91 @@ Under GPU load `TVV0` reached 100 C. The gap fell from 107 to 87 Hz and then cli
 
 A lead, not a result: a formula with two sensors (`TVV0` and `TC41`), locked before two further runs, beat the constant on both (5.2 against 8.0 Hz, and 5.7 against 6.5 Hz). It had failed on the four runs before.
 
-### The memory pause is pushed later five times a second (measured)
+### Bursts of stalls restart the memory pause (measured)
 
-An earlier version of this section said the pause acts like a steady timer that is now and then pushed later. The third checker showed that it is not steady.
+The pause of section 2 is a short stall about every 125.083 us. Between bursts it keeps almost perfect time. A burst of longer stalls (next section) restarts it: afterwards it sits 7.8 us before the burst's start, plus a whole number of its own periods.
 
-**The pattern, on a quiet machine.**
+So what I had called "pushes" are mostly not pushes. A round lasts not quite a whole number of stall periods, so each restart leaves the pulse about 2 us later than it would have been. What I called the slide is the average of this.
 
-- Between pushes the pulse runs at a fixed rate.
-- Every 200.5 ms it is pushed later, usually by 1.75 us.
-- Now and then one push is 3 to 27 us. These are the "jumps".
-- What I had called the slide is the average of the drift and the pushes.
+**Limit.** The data ties the pause's timing to the bursts. Whether a burst causes the restart, or both follow something else, is not tested.
 
-**Tested on recordings the checker never saw.** Before looking for it, I wrote down what would count (`notes/saw_prereg.txt`, P1). All seven of my quiet recordings have it: a peak at 200.5 ms, a push of 1.72 to 1.84 us, and a fit explaining 96 to 98% of the folded shape. In the three runs I judged, the peak was 39 to 59 times the largest one from shuffled data. A fit in 10 s windows succeeded in all 155 windows of ten recordings.
+**How it was found and checked.** The fourth checker noticed it in its first recording, wrote down the numbers, and passed them on a later one, with train A missing on another that had too little data for it. I then wrote a prediction for the third check's recordings, made before anyone had the idea (`notes/comb_reset_prereg.txt`, P10).
 
-**Jumps.** In my earlier recordings, counting only jumps where the folded pulse itself moves 3 us or more, there are 134 later and none earlier in 1450 s (I added that check after seeing the data). The checker found 147 later and none confirmed earlier in 420 s. It also recorded one jump of 15 us **earlier**, during a burst of outside load, undone 0.8 s later. So earlier jumps are rare, not impossible.
-
-Jumps are mostly 4 to 15 us. In my runs they came from 0.02 to 0.4 a second and got rarer the longer the machine had been quiet.
-
-**Why I trust the jumps.** In two 100 s runs there were 26 and 22 steps of 6 us or more, against at most 3 and 2 in 200 fake recordings with a perfectly steady beat. A model that fits a slide plus jumps of either sign recovered known fake data correctly. Real recordings played backwards turned every forward jump into a backward one.
-
-A written prediction (`notes/stair_prereg.txt`) then passed on two fresh runs, with 11 forward and 0 back, and 12 and 1. The second passed only just: a slightly different slide setting gave 12 and 2, which would have failed.
-
-**Not the trigger of jumps, as tested.** A graphics job, a 256 MB memory sweep, a processor spin, a Neural Engine request, a disk read, a disk write and a drive flush each ran 27 to 35 times at random moments. A jump followed 0 to 4% of them, the same as after doing nothing (3 to 4%).
-
-**The pushes come with stalls in memory**, described next. The push timer also does not keep one phase from one recording to the next: even 15 s apart the next push can be off by 58 ms. The stalls explain where to look for why.
-
-### Memory is held in two trains of stalls, each about five times a second (measured)
-
-The third check's recorder kept how long every slow load took. At each push there are loads held for several microseconds. They come in two trains.
-
-| | Period | Four stalls, 120 us apart |
+| After a burst of | Predicted offset | Found in four recordings |
 |---|---|---|
-| Train A | 200.4975 ms | 4.2, 4.2, 4.2 and 2.3 us |
-| Train B | 200.5100 ms | 5.0, 5.0, 5.0 and 3.0 us |
+| Train B | -7.8 us | -7.30 to -7.45 us, nearly the same every time |
+| Train A | -7.8 us | -8.02 to -8.72 us, less tight. One recording missed my mark for tightness |
 
-- A program loading from memory is held eight times in each round, about 0.02% of its time.
-- B is 12.5 us longer than A each round, so the two slide apart.
-- Both trains are in all recordings, mine included, each in 92 to 98% of rounds, and each keeps a steady period to within tens of microseconds.
-- **Only memory is held.** A loop on cached data, running on another core at the same moment, sees almost none of it (1% of the excess the memory loop sees).
-- Two recorders on different cores are held at the same instants.
-- **Train A pushes the pause, train B does not (lead).** In the gap between them the pause has already moved the full 1.7 us. One of three recordings shows this less clearly.
-- A large push does not come with more stalling. What makes a push large is unknown.
+My control, shifting the burst times by a fixed amount, could not have told anything for train B.
 
-**How this was checked.** I wrote my own recorder and, before running it, what would count: four-stall patterns one period apart in 90% of rounds, and a cache-only loop seeing under 10% of the excess.
+**The large jumps are only partly explained.** With A and B offsets taken from P10, the burst times predict each round's move within 1.5 us in 91%, 90% and 68% of rounds in three recordings. For moves of 6 us or more the figures are 61%, 66% and 24%.
 
-The second passed. The first **failed**, at 62%: with another job using memory, my pattern finder also matched look-alikes between the real ones. Followed from round to round, the pattern is there in 95% of rounds, and a grid moved away from it finds none. I did that after seeing the failure.
+My written version of this test (P11) **failed**. Its typical error was 0.5 to 2.1 us against a mark of under 0.5, and only about a third of the rounds that moved 3 us or more were predicted to.
 
-**What it is** is unknown. My guess, and only a guess, is upkeep of the memory done in steps.
+**The jumps, as observations.** A jump is a round where the pulse moves 3 us or more. In my earlier recordings, counting only jumps where the folded pulse itself moves, there are 134 later and none earlier in 1450 s. The third checker found 147 later and none confirmed earlier in 420 s, and one of 15 us earlier during a burst of outside load.
 
-**The trains restart after a quiet spell.** While memory is kept busy they run on. When a program's memory traffic stopped for 2.5 s or more and then resumed, both started over, with B 0.5 ms after A. Pauses of 30 ms to 2 s made no difference.
+In my runs they came from 0.02 to 0.4 a second and got rarer the longer the machine had been quiet. A graphics job, a memory sweep, a processor spin, a Neural Engine request, disk reads, disk writes and drive flushes, run at random moments, did not set them off.
 
-A second program loading memory without pause prevented the restart, so it follows the memory traffic of the whole machine. Each of those two results was written down before its run.
+**Why I trust that the jumps are real.** In two 100 s runs there were 26 and 22 steps of 6 us or more, against at most 3 and 2 in 200 fake recordings with a perfectly steady beat. Real recordings played backwards turned every forward jump into a backward one. A written prediction (`notes/stair_prereg.txt`) passed on two fresh runs, the second only just.
 
-So was a guess that failed: starting other programs while the recorder ran, even a second copy that filled 1 GB, restarted nothing. The restarts are why the push grid never carried from one recording to the next.
+### Two trains of memory stalls (measured)
+
+The third check's recorder kept how long every slow load took. It shows bursts of four held loads, in two trains.
+
+| | Period | Four stalls, about 120 us apart |
+|---|---|---|
+| Train A | 200.498 ms | 4.3, 4.4, 4.4 and 2.5 us |
+| Train B | 200.511 ms | 5.2, 5.2, 5.2 and 3.2 us |
+
+- B is about 13 us longer than A each round, so the two slide apart.
+- **Only memory is held.** A cache-only loop running at the same moment sees the bursts no more than chance.
+- Performance cores and efficiency cores see the same stalls, with lengths within 0.1 us.
+- The periods are not fixed to better than a few tenths of a microsecond. About one round in ten comes a few microseconds late, and the delay stays.
+- These are not the only stalls. In the fourth check's main run they were 21% of the loads held 1.25 us or more.
+- **The trains restart after memory goes quiet,** with B about 0.5 ms after A. Another program loading memory without pause prevents it.
+
+**How long a quiet spell it takes is not fixed.** In my run, pauses up to 2 s restarted nothing and 2.5 s did. The fourth checker saw restarts after 250 ms (3 of 8) and usually from 1.5 s. Other processes ran both times, and their memory traffic may decide it.
+
+**What they are** is unknown. My guess, and only a guess, is upkeep of the memory done in steps.
+
+**Checks.** The fourth checker wrote its own recorder (`verify4/AUDIT_LOG.md`). My own first test of the trains also **failed** as written, finding the period in 62% of rounds where 90% was needed, because my finder matched look-alikes (`notes/burst_prereg.txt`).
 
 ![The two trains of stalls](fig/stall_trains.png)
 
-### Between pushes, the pause may be counting the 24 MHz clock (lead)
+### How the account of the pause changed
 
-In seven quiet recordings the drift between pushes was -13.45 to -13.60 ppm from 125.08443 us, steady to 0.05 ppm within each run. That is a period of 125.08274 us.
+Each of these was published here before being corrected.
 
-3002 ticks of a 24 MHz clock last 125.08333 us. Section 1 found that the 24 MHz source runs about 4 ppm fast against the 32,768 Hz one that the counter follows. Seen through the counter, 3002 of its ticks should then look about 4 ppm short, which is close to what is measured. So the prediction is: drift between pushes = -8.767 ppm minus the gap, with nothing to adjust.
+1. "A steady timer that only gets pushed later." The third check showed it moves every 200.5 ms.
+2. "It is pushed later five times a second." The movement is real, but it comes from restarts.
+3. "Train A pushes it and train B does not." **Wrong.** My test kept only loads near where I expected the pulse, 2 to 3% of those in the gap, so the answer was built in.
+4. "The trains restart after 2.5 s of quiet, not after 2 s." **Wrong** as a rule. It was one afternoon's figure.
 
-- **Failed as first tested.** On the two load runs that have gap recordings, my estimate (slide minus pushes) missed: by 0.27 ppm typically on `h2`, just outside the mark, and by 0.82 ppm on `g1`.
+### Between restarts, the pause may be counting the 24 MHz clock (lead)
+
+Here a "step" is the movement of about 2 us that the pause makes once a round.
+
+In seven quiet recordings the drift between steps was -13.45 to -13.60 ppm from 125.08443 us, steady to 0.05 ppm within each run. That is a period of 125.08274 us.
+
+3002 ticks of a 24 MHz clock last 125.08333 us. Section 1 found that the 24 MHz source runs about 4 ppm fast against the 32,768 Hz one that the counter follows. Seen through the counter, 3002 of its ticks should then look about 4 ppm short, which is close to what is measured. So the prediction is: drift between steps = -8.767 ppm minus the gap, with nothing to adjust.
+
+- **Failed as first tested.** On the two load runs that have gap recordings, my estimate (slide minus steps) missed: by 0.27 ppm typically on `h2`, just outside the mark, and by 0.82 ppm on `g1`.
 - **Fits with a better measurement, chosen afterwards.** Reading the drift directly inside each 200 ms stretch gives correlation 0.995 (`h2`) and 0.989 (`g1`) with the gap, with a constant miss of 0.13 to 0.15 ppm that I cannot explain.
 - **Failed its one fresh test.** Run `g2` was recorded while another job used four cores. There were 2.5 times more slow loads and the measurement was too noisy: correlation 0.24.
 
 It stays a lead until it passes on a quiet machine. A retest with the same pass marks was queued on 29 December.
 
-### Under graphics load the push grows (measured), and so the slide moves
+### Under graphics load the move per round grows (measured)
 
-| Recording | Slide when cool | Slide at its highest | Push under load |
+| Recording | Slide when cool | Slide at its highest | Step under load |
 |---|---|---|---|
 | `g1`, graphics load for 35 s | -4.0 ppm | +1.9 ppm | up to 2.7 us |
 | `h1`, graphics load for 60 s | -5.0 ppm | +3.4 ppm | up to 3.0 us |
 | `h2`, graphics load for 30 s | -4.7 ppm | -1.2 ppm | up to 2.2 us |
 
-A written prediction (P2) passed on `h1` and `h2`: the push grew with the slide, by enough to account for most of it, and the drift between pushes moved by under 1.5 ppm. About 70% of the change in slide is bigger pushes. `h2` had only two loaded windows.
+A written prediction (P2) passed on `h1` and `h2`: the step grew with the slide, by enough to account for most of it, and the drift between steps moved by under 1.5 ppm. About 70% of the change in slide is bigger steps. `h2` had only two loaded windows.
+
+In the restart picture, this means the burst period or the stall period changes under load. Which one has not been tested.
 
 **Failed: a sensor formula for the slide.** From `h1` I locked -14.32 + 0.232 x `TVV0` (20 s lag) and tested it on `h2` (`notes/heat2_prereg.txt`). It missed by 1.08 ppm where under 1.0 was needed, by 70% as much as a constant guess where under 50% was needed, with correlation 0.80 where above 0.9 was needed.
 
@@ -266,4 +287,4 @@ A written prediction (P2) passed on `h1` and `h2`: the push grew with the slide,
 
 ## 12. Files
 
-`src/` holds the probes, `notes/` their printed results, `verify/`, `verify2/` and `verify3/` the independent checks. Small data files are in `data/`. The large raw recordings are attached to the GitHub release.
+`src/` holds the probes, `notes/` their printed results, `verify/`, `verify2/`, `verify3/` and `verify4/` the independent checks. Small data files are in `data/`. The large raw recordings are attached to the GitHub release.

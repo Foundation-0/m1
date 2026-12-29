@@ -1,0 +1,19 @@
+g1     own period 200.50614 ms  scatter 0.67 ms   first push after recorder start:  129.8 ms
+idle1  own period 200.49740 ms  scatter 0.78 ms   first push after recorder start:   49.8 ms
+q1     own period 200.50887 ms  scatter 0.95 ms   first push after recorder start:   21.8 ms
+q2     own period 200.50237 ms  scatter 0.47 ms   first push after recorder start:   85.1 ms
+q3     own period 200.50201 ms  scatter 0.45 ms   first push after recorder start:   76.5 ms
+q4     own period 200.50406 ms  scatter 0.75 ms   first push after recorder start:   77.7 ms
+k1     own period 200.49978 ms  scatter 1.49 ms   first push after recorder start:   83.9 ms
+k2     own period 200.50332 ms  scatter 2.17 ms   first push after recorder start:   70.9 ms
+h1     own period 200.50192 ms  scatter 0.97 ms   first push after recorder start:  120.7 ms
+h2     own period 200.50178 ms  scatter 1.16 ms   first push after recorder start:  158.1 ms
+g1->idle1:    90.6 s later, 452 pushes on; miss  -30.87 ms; period needed to join them 200.43371 ms
+idle1->q1:  2814.2 s later, 14036 pushes on; miss  -59.58 ms; period needed to join them 200.49775 ms
+q1->q2:    15.2 s later, 76 pushes on; miss   +6.61 ms; period needed to join them 200.58903 ms
+q2->q3:  1293.3 s later, 6450 pushes on; miss  +57.96 ms; period needed to join them 200.51099 ms
+q3->q4:    15.2 s later, 76 pushes on; miss  -57.64 ms; period needed to join them 199.74358 ms
+q4->k1:    98.1 s later, 489 pushes on; miss   +6.10 ms; period needed to join them 200.51446 ms
+k1->k2:   104.7 s later, 522 pushes on; miss   +4.65 ms; period needed to join them 200.51090 ms
+k2->h1:   514.0 s later, 2564 pushes on; miss  -79.87 ms; period needed to join them 200.47085 ms
+h1->h2:   669.2 s later, 3338 pushes on; miss  -82.21 ms; period needed to join them 200.47737 ms

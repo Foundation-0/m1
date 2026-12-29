@@ -1,0 +1,5 @@
+loads kept 30979435 of 32003735 (1024943 not stored: buffer too small, a bug in that run)
+share of loads by ticks: {0: 0.0005, 1: 0.00113, 2: 0.001, 3: 0.63109, 4: 0.3581, 5: 0.00491, 6: 0.00261, 7: 0.00049, 8: 0.00012, 9: 2e-05}
+share 7..47: 0.00064   share >=48: 0.000023
+all loads per 0.25 us phase bin over the whole trace: min/mean 0.9791 max/mean 1.0061
+slow share per bin, whole trace (the line drifts): median 0.000178 max 0.009692

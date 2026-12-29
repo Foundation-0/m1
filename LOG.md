@@ -52,7 +52,7 @@ Loads that miss the core's own cache are sometimes held up for an extra 170 bill
 | 6 MB buffer, in the core's own cache | 1.0 |
 | No memory traffic | 2.2 |
 
-I do not know what it is. The period is 32.02 times the usual 3.906 us DRAM refresh interval, which is close to 32 but not equal to it. Regular memory upkeep of some kind is the obvious guess. Periodic traffic from another part of the chip is also possible. Section 11 has later results: it behaves like a steady timer that keeps being pushed later.
+I do not know what it is. The period is 32.02 times the usual 3.906 us DRAM refresh interval, which is close to 32 but not equal to it. Regular memory upkeep of some kind is the obvious guess. Periodic traffic from another part of the chip is also possible. Section 11 has later results: it is pushed later five times a second.
 
 The independent check found the same 125.084 us with a blind search. It also found that almost all of these stalls add less than about 300 ns.
 
@@ -125,6 +125,10 @@ About half the regulator readings from the standard sensor interface are nonsens
 - I fitted one slide to each whole recording. Under heat the slide changes, and the fit then made up strings of small jumps in both directions.
 - I locked a sensor formula for the pause's slide from one heating run, and it failed on the next. One run is not enough to choose a sensor.
 - I counted pause "steps" of 3 us and more without asking how many a perfectly steady signal would show. In two 100 s runs the fakes gave about 59 and 37, so much of what I counted was noise.
+- I called the memory pause a steady timer that only gets pushed later. It is not steady: it is pushed five times a second. My step search used bins of 25 to 100 ms and ignored anything under 3 us, so it could not see a 1.7 us push every 200 ms. The third checker saw it.
+- I wrote "never earlier". The third checker recorded one clear jump earlier under a burst of load.
+- My first way of measuring the drift between pushes subtracted one estimate from another, and failed its prediction.
+- My slide estimator searched only down to -10 ppm. On a busy run the true value needed was outside what it handled, and every window came back at the edge without any warning.
 
 ## 10. Independent check
 
@@ -148,6 +152,14 @@ That first round did not check the two-clock gap, apart from finding it in the c
 | The gap moves with heat | Verified | Seen, with no working predictor |
 | My locked thermometer formula | Failed | 21.5 Hz miss against 7.6 Hz for one constant |
 
+**Third round, 29 December.** A third agent wrote its own recorder and two detectors for one claim: the memory pause's jumps only go later. Its log is `verify3/AUDIT_LOG.md`. Its overall verdict is **narrowed**.
+
+| Claim | Verdict | Result |
+|---|---|---|
+| Large jumps go later, never earlier | Narrowed | 147 later and no confirmed earlier one in 420 s of quiet, scored recording. One clean 15 us jump earlier under a burst of load, in an unscored trial run |
+| Between jumps the drift is nearly steady | Narrowed | It is a sawtooth with a later step every 200.5 ms. The jumps are unusually large steps |
+| Behaviour under load | Not tested | The machine was not quiet enough to record it |
+
 ## 11. Second round, 28 December
 
 ### The thermometer failed
@@ -165,44 +177,54 @@ Under GPU load `TVV0` reached 100 C. The gap fell from 107 to 87 Hz and then cli
 
 A lead, not a result: a formula with two sensors (`TVV0` and `TC41`), locked before two further runs, beat the constant on both (5.2 against 8.0 Hz, and 5.7 against 6.5 Hz). It had failed on the four runs before.
 
-### The memory pause acts like a steady timer that only gets pushed later (measured, independent check running)
+### The memory pause is pushed later five times a second (measured)
 
-I repeated the recordings. Steps of 6 us or more are real: 26 and 22 in two 100 s runs, against at most 3 and 2 in 200 fake recordings with a perfectly steady beat. The beat is one pulse about 2 us wide, and the whole pulse moves.
+An earlier version of this section said the pause acts like a steady timer that is now and then pushed later. The third checker showed that it is not steady.
 
-I then fitted a model in which the beat slides at one steady rate and sometimes jumps, either way, with a price for each jump. Fake recordings with jumps both ways, only back, or none came out as what they were. Real recordings played backwards turned every forward jump into a backward one.
+**The pattern, on a quiet machine.**
 
-Before recording two fresh quiet runs I wrote down what would count: at least 10 forward jumps in each, at most 1 in 10 backward, and a slide from -5.5 to -3.0 ppm (`notes/stair_prereg.txt`). They gave 11 forward and 0 back, and 12 and 1, both at -4.8 ppm. The second passed only just: a slightly different slide setting gave 12 and 2, which would have failed.
+- Between pushes the pulse runs at a fixed rate.
+- Every 200.5 ms it is pushed later, usually by 1.75 us.
+- Now and then one push is 3 to 27 us. These are the "jumps".
+- What I had called the slide is the average of the drift and the pushes.
 
-The most careful count lets the slide change during a run, and keeps a jump only if the folded pulse itself moves 3 us or more the same way. I added that check after seeing the data.
+**Tested on recordings the checker never saw.** Before looking for it, I wrote down what would count (`notes/saw_prereg.txt`, P1). All seven of my quiet recordings have it: a peak at 200.5 ms, a push of 1.72 to 1.84 us, and a fit explaining 96 to 98% of the folded shape. In the three runs I judged, the peak was 39 to 59 times the largest one from shuffled data. A fit in 10 s windows succeeded in all 155 windows of ten recordings.
 
-| Recording | What was running | Forward | Back |
+**Jumps.** In my earlier recordings, counting only jumps where the folded pulse itself moves 3 us or more, there are 134 later and none earlier in 1450 s (I added that check after seeing the data). The checker found 147 later and none confirmed earlier in 420 s. It also recorded one jump of 15 us **earlier**, during a burst of outside load, undone 0.8 s later. So earlier jumps are rare, not impossible.
+
+Jumps are mostly 4 to 15 us. In my runs they came from 0.02 to 0.4 a second and got rarer the longer the machine had been quiet.
+
+**Why I trust the jumps.** In two 100 s runs there were 26 and 22 steps of 6 us or more, against at most 3 and 2 in 200 fake recordings with a perfectly steady beat. A model that fits a slide plus jumps of either sign recovered known fake data correctly. Real recordings played backwards turned every forward jump into a backward one.
+
+A written prediction (`notes/stair_prereg.txt`) then passed on two fresh runs, with 11 forward and 0 back, and 12 and 1. The second passed only just: a slightly different slide setting gave 12 and 2, which would have failed.
+
+**Not the trigger of jumps, as tested.** A graphics job, a 256 MB memory sweep, a processor spin, a Neural Engine request, a disk read, a disk write and a drive flush each ran 27 to 35 times at random moments. A jump followed 0 to 4% of them, the same as after doing nothing (3 to 4%).
+
+**The push timer does not keep one phase.** Inside one recording the pushes fit a single period to within about 2 ms. Across recordings they do not: even 15 s apart the next push can be off by 58 ms. It is not tied to when my recorder starts. I do not know what it is or what restarts it.
+
+### Between pushes, the pause may be counting the 24 MHz clock (lead)
+
+In seven quiet recordings the drift between pushes was -13.45 to -13.60 ppm from 125.08443 us, steady to 0.05 ppm within each run. That is a period of 125.08274 us.
+
+3002 ticks of a 24 MHz clock last 125.08333 us. Section 1 found that the 24 MHz source runs about 4 ppm fast against the 32,768 Hz one that the counter follows. Seen through the counter, 3002 of its ticks should then look about 4 ppm short, which is close to what is measured. So the prediction is: drift between pushes = -8.767 ppm minus the gap, with nothing to adjust.
+
+- **Failed as first tested.** On the two load runs that have gap recordings, my estimate (slide minus pushes) missed: by 0.27 ppm typically on `h2`, just outside the mark, and by 0.82 ppm on `g1`.
+- **Fits with a better measurement, chosen afterwards.** Reading the drift directly inside each 200 ms stretch gives correlation 0.995 (`h2`) and 0.989 (`g1`) with the gap, with a constant miss of 0.13 to 0.15 ppm that I cannot explain.
+- **Failed its one fresh test.** Run `g2` was recorded while another job used four cores. There were 2.5 times more slow loads and the measurement was too noisy: correlation 0.24.
+
+It stays a lead until it passes on a quiet machine. A retest with the same pass marks was queued on 29 December.
+
+### Under graphics load the push grows (measured), and so the slide moves
+
+| Recording | Slide when cool | Slide at its highest | Push under load |
 |---|---|---|---|
-| `q1`, `q2`, `q3`, `q4` | nothing added, 100 s each | 27, 22, 10, 11 | 0 |
-| `idle1` | nothing added, 60 s, recorded before the idea | 23 | 0 |
-| `k1`, `k2` | one short job every 2 s, about 250 s each | 10, 6 | 0 |
-| `h1`, `h2` | graphics load for part of 240 s | 11, 14 | 0 |
+| `g1`, graphics load for 35 s | -4.0 ppm | +1.9 ppm | up to 2.7 us |
+| `h1`, graphics load for 60 s | -5.0 ppm | +3.4 ppm | up to 3.0 us |
+| `h2`, graphics load for 30 s | -4.7 ppm | -1.2 ppm | up to 2.2 us |
 
-That is 134 jumps forward and none back. The model alone also reports some backward jumps of 3 to 4.5 us, mostly where the slide is changing. The pulse does not move at those.
-
-Jumps are mostly 4 to 15 us. They come irregularly, from 0.02 to 0.4 a second, and got rarer the longer the machine had been quiet. I do not know why.
-
-**They are not set off by these.** A graphics job, a 256 MB memory sweep, a processor spin, a Neural Engine request, a disk read, a disk write and a drive flush each ran 27 to 35 times at random moments. A jump followed 0 to 4% of them, the same as after doing nothing (3 to 4%).
-
-So the picture is a timer that keeps good time and is now and then held up for a few microseconds. What holds it up is open.
-
-### The slide moves under graphics load (measured, cause open)
-
-| Recording | Slide when cool | Slide at its highest |
-|---|---|---|
-| `g1`, graphics load for 35 s | -4.0 ppm | +1.9 ppm |
-| `h1`, graphics load for 60 s | -5.0 ppm | +3.4 ppm |
-| `h2`, graphics load for 30 s | -4.7 ppm | -1.2 ppm |
-
-It rises over several seconds and falls back slowly. A cool run with nothing added stayed near -4.8 ppm. In `g1` the clock gap moved 0.9 ppm while the slide moved 6, with a different lag. So the pause is not timed from either of the two rates by a fixed ratio, unless what looks like slide is many pushes too small to see.
+A written prediction (P2) passed on `h1` and `h2`: the push grew with the slide, by enough to account for most of it, and the drift between pushes moved by under 1.5 ppm. About 70% of the change in slide is bigger pushes. `h2` had only two loaded windows.
 
 **Failed: a sensor formula for the slide.** From `h1` I locked -14.32 + 0.232 x `TVV0` (20 s lag) and tested it on `h2` (`notes/heat2_prereg.txt`). It missed by 1.08 ppm where under 1.0 was needed, by 70% as much as a constant guess where under 50% was needed, with correlation 0.80 where above 0.9 was needed.
-
-The likely reason: a processor load in `h2` raised the same sensor by about 8 C and the slide did not move. The slide responds to the graphics load, not to that sensor.
 
 ### Other things about the pause
 
@@ -212,4 +234,4 @@ The likely reason: a processor load in `h2` raised the same sensor by about 8 C 
 
 ## 12. Files
 
-`src/` holds the probes, `notes/` their printed results, `verify/` and `verify2/` the independent checks. Small data files are in `data/`. The large raw recordings are attached to the GitHub release.
+`src/` holds the probes, `notes/` their printed results, `verify/`, `verify2/` and `verify3/` the independent checks. Small data files are in `data/`. The large raw recordings are attached to the GitHub release.

@@ -1,0 +1,2 @@
+h2: 59 beat files from -0 to 233 s after the load recording starts; gap 3.49 to 4.88 ppm; weakest line power 2009
+g1: 51 beat files from 3 to 98 s after the load recording starts; gap 3.63 to 4.62 ppm; weakest line power 2203

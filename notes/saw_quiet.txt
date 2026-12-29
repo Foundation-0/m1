@@ -1,0 +1,7 @@
+q3: 100 s, 177107 loads  peak 4.9873 Hz (200.51 ms) amp 0.542 us, largest shuffled 0.013, ratio 41.6;  sawtooth fit push +1.77 us, R2 0.981
+q4: 100 s, 177515 loads  peak 4.9873 Hz (200.51 ms) amp 0.529 us, largest shuffled 0.014, ratio 38.6;  sawtooth fit push +1.72 us, R2 0.979
+k2: 260 s, 455179 loads  peak 4.9873 Hz (200.51 ms) amp 0.556 us, largest shuffled 0.009, ratio 59.2;  sawtooth fit push +1.73 us, R2 0.971
+q1: 100 s, 177869 loads  peak 4.9873 Hz (200.51 ms) amp 0.538 us, largest shuffled 0.019, ratio 29.0;  sawtooth fit push +1.74 us, R2 0.966
+q2: 100 s, 180892 loads  peak 4.9873 Hz (200.51 ms) amp 0.555 us, largest shuffled 0.014, ratio 38.5;  sawtooth fit push +1.80 us, R2 0.981
+idle1: 60 s, 103931 loads  peak 4.9881 Hz (200.48 ms) amp 0.567 us, largest shuffled 0.025, ratio 22.4;  sawtooth fit push +1.84 us, R2 0.964
+k1: 250 s, 434952 loads  peak 4.9873 Hz (200.51 ms) amp 0.558 us, largest shuffled 0.009, ratio 58.9;  sawtooth fit push +1.75 us, R2 0.972

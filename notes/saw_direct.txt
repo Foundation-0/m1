@@ -1,0 +1,12 @@
+q1: 10 windows, drift between pushes -13.510 ppm  [-13.63,-13.45]  sd 0.052;  as a period: 125.082740 us
+q2: 10 windows, drift between pushes -13.451 ppm  [-13.48,-13.39]  sd 0.034;  as a period: 125.082747 us
+q3: 10 windows, drift between pushes -13.598 ppm  [-13.72,-13.55]  sd 0.053;  as a period: 125.082729 us
+q4: 10 windows, drift between pushes -13.526 ppm  [-13.60,-13.52]  sd 0.026;  as a period: 125.082738 us
+idle1: 6 windows, drift between pushes -13.478 ppm  [-13.51,-13.42]  sd 0.035;  as a period: 125.082744 us
+k1: 25 windows, drift between pushes -13.527 ppm  [-13.66,-13.48]  sd 0.045;  as a period: 125.082738 us
+k2: 26 windows, drift between pushes -13.511 ppm  [-13.63,-13.45]  sd 0.046;  as a period: 125.082740 us
+h1: 24 windows, drift between pushes -13.345 ppm  [-13.80,-12.44]  sd 0.396;  as a period: 125.082761 us
+h2: 24 windows, drift between pushes -13.115 ppm  [-13.72,-12.47]  sd 0.317;  as a period: 125.082790 us
+g1: 10 windows, drift between pushes -12.979 ppm  [-13.47,-12.57]  sd 0.318;  as a period: 125.082807 us
+h2: 24 windows, predicted -13.60 to -12.30, measured -13.72 to -12.47;  within 0.5 ppm: 100%  mean |err| 0.148  (guessing the mean: 0.249)  mean err -0.148  r=+0.995
+g1: 10 windows, predicted -13.37 to -12.40, measured -13.47 to -12.57;  within 0.5 ppm: 100%  mean |err| 0.126  (guessing the mean: 0.279)  mean err -0.126  r=+0.989

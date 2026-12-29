@@ -1,0 +1,30 @@
+mixed signs              det A: later  9/ 9  earlier 10/10  |err| med 0.08 max 2.08  false 0 
+mixed signs              det B: later  9/ 9  earlier 10/10  |err| med 1.13 max 2.23  false 0 
+mixed signs              det A two-pulse flags: 0 of 20 reported jumps
+later only               det A: later 18/18  earlier  0/ 0  |err| med 0.09 max 1.90  false 0 
+later only               det B: later 18/18  earlier  0/ 0  |err| med 1.22 max 2.20  false 0 
+later only               det A two-pulse flags: 0 of 20 reported jumps
+earlier only             det A: later  0/ 0  earlier 20/20  |err| med 0.09 max 2.68  false 0 
+earlier only             det B: later  0/ 0  earlier 19/20  |err| med 0.94 max 2.67  false 0 
+earlier only             det A two-pulse flags: 0 of 20 reported jumps
+no jumps (null)          det A: later  0/ 0  earlier  0/ 0  |err| med 0.00 max 0.00  false 0 
+no jumps (null)          det B: later  0/ 0  earlier  0/ 0  |err| med 0.00 max 0.00  false 0 
+no jumps (null)          det A two-pulse flags: 0 of 0 reported jumps
+no jumps, noisy resets   det A: later  3/ 3  earlier  0/ 0  |err| med 0.07 max 0.08  false 0 
+no jumps, noisy resets   det B: later  3/ 3  earlier  0/ 0  |err| med 0.19 max 0.19  false 0 
+no jumps, noisy resets   det A two-pulse flags: 0 of 16 reported jumps
+no jumps, bg x20         det A: later  0/ 0  earlier  0/ 0  |err| med 0.00 max 0.00  false 0 
+no jumps, bg x20         det B: later  0/ 0  earlier  0/ 0  |err| med 0.00 max 0.00  false 0 
+no jumps, bg x20         det A two-pulse flags: 0 of 0 reported jumps
+weak cluster mixed       det A: later  9/ 9  earlier 10/10  |err| med 0.22 max 2.65  false 0 
+weak cluster mixed       det B: later  9/ 9  earlier 10/10  |err| med 1.27 max 2.63  false 0 
+weak cluster mixed       det A two-pulse flags: 0 of 18 reported jumps
+excursion in burst       det A: later  1/ 1  earlier  1/ 1  |err| med 0.03 max 0.06  false 0 
+excursion in burst       det B: later  1/ 1  earlier  1/ 1  |err| med 1.09 max 1.67  false 0 
+excursion in burst       det A two-pulse flags: 0 of 2 reported jumps
+two pulses 90/10 trade   det A: later  0/ 0  earlier  0/ 0  |err| med 0.00 max 0.00  false 4 [(7.0, -16.0), (8.0, 16.0), (19.0, -15.9), (22.0, 15.9)]
+two pulses 90/10 trade   det B: later  0/ 0  earlier  0/ 0  |err| med 0.00 max 0.00  false 4 [(7.0, -13.7), (8.0, 16.7), (19.0, -15.7), (22.0, 16.2)]
+two pulses 90/10 trade   det A two-pulse flags: 4 of 4 reported jumps
+no sawtooth, mixed       det A: later 10/10  earlier 10/10  |err| med 0.10 max 0.57  false 0 
+no sawtooth, mixed       det B: later 10/10  earlier 10/10  |err| med 0.46 max 0.91  false 0 
+no sawtooth, mixed       det A two-pulse flags: 0 of 20 reported jumps

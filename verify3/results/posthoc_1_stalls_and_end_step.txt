@@ -1,0 +1,12 @@
+(a) efficiency-core earlier step at the end of S2
+  bg steps in last second: [(149.21, 1.37), (149.4, 1.59), (149.6, 1.36), (149.8, 1.76), (149.96, -4.99)] duration 150.0
+  same moment in ui time 150.149 (ui ends 150.000); ui steps within 1 s: [(149.19, 6.74), (149.39, 1.47), (149.59, 1.66), (149.79, 1.42)]
+  bg track (t, phase, z): [(149.73, 16.79, 176), (149.75, 16.59, 255), (149.77, 16.48, 244), (149.79, 16.25, 212), (149.81, 17.71, 14), (149.83, 17.51, 28), (149.85, 17.28, 31), (149.87, 17.04, 16), (149.89, 17.0, 32), (149.91, 16.75, 29), (149.93, 16.52, 197), (149.95, 16.27, 59), (149.97, 11.02, 12), (149.99, 10.9, 13)]
+  ui track (t, phase, z): [(149.91, 16.99, 11245), (149.93, 16.76, 13516), (149.95, 16.51, 13002), (149.97, 16.29, 10824), (149.99, 17.93, 7219)]
+(c) stalls at jumps >= 5 us
+  s1       with stall 10 of 41; chance from random moments: 0.24
+  s2_ui    with stall 8 of 44; chance from random moments: 0.12
+  s2_bg    with stall 41 of 44; chance from random moments: 0.85
+  s3_dram  with stall 0 of 27; chance from random moments: 0.06
+(d) a counter step must stall BOTH recorders at once
+  matched jumps >=5us: 43; stall big enough in both: 8; in at most one: 35

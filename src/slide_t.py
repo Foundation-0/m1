@@ -4,7 +4,7 @@ import numpy as np,sys
 exec(open('src/stair2.py').read().split("for tag in sys.argv")[0])
 tag=sys.argv[1];t,phi,w=phases(tag);w=w/w.mean();sig=1.4826*np.median(np.abs(np.diff(phi)-np.median(np.diff(phi))))/np.sqrt(2);lam=3*np.log(2000)
 def best(a,b):
-    res={round(float(s),2):split((phi[a:b]-s*t[a:b])/sig,w[a:b],lam)[0] for s in np.arange(-10,9.01,0.5)};s0=min(res,key=res.get)
+    res={round(float(s),2):split((phi[a:b]-s*t[a:b])/sig,w[a:b],lam)[0] for s in np.arange(-24,9.01,0.5)};s0=min(res,key=res.get)
     for s in np.arange(s0-0.4,s0+0.41,0.1):res[round(float(s),2)]=split((phi[a:b]-s*t[a:b])/sig,w[a:b],lam)[0]
     return min(res,key=res.get)
 L=320;H=160;tc=[];sl=[]

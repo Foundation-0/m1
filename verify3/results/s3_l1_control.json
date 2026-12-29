@@ -1,0 +1,8 @@
+{
+ "l1_thr": 3,
+ "l1_slow": 152749,
+ "l1_share_near": 0.0148,
+ "uniform_share": 0.0144,
+ "dram_slow": 593378,
+ "dram_share_near": 0.4535
+}

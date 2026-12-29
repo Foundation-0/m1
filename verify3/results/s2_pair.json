@@ -1,0 +1,15 @@
+{
+ "overlap_s": 149.2,
+ "first_in_second": {
+  "n": 51,
+  "same_sign": 50,
+  "size_within": 50
+ },
+ "second_in_first": {
+  "n": 51,
+  "same_sign": 50,
+  "size_within": 50
+ },
+ "phase_diff_us_median": 0.011,
+ "phase_diff_us_mad": 0.055
+}

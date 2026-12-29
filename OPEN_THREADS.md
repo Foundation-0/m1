@@ -1,23 +1,24 @@
 # Open threads
 
-What is not settled after 28 December 2026. Section numbers refer to [LOG.md](LOG.md).
+What is not settled after 29 December 2026. Section numbers refer to [LOG.md](LOG.md).
 None of this has been searched for in earlier work, so look there before spending long on one.
 
-## a. What pushes the memory pause's timer, and what moves its rate? (sections 2 and 11)
+## a. What pushes the memory pause, and how often? (sections 2 and 11)
 
-The pause is measured and was independently verified. Its cause was not tested.
-It behaves like a steady timer that only gets pushed later, by a few microseconds. Its slide moves by several ppm under graphics load.
+Every 200.5 ms something pushes the pause later, usually by 1.75 us, now and then by 3 to 27 us. Under graphics load the push grows. What does it is not known.
 
-Not the trigger, as tested: a graphics job, a memory sweep, a processor spin, a Neural Engine request, disk reads, disk writes, drive flushes.
+Not the trigger of the large pushes, as tested: a graphics job, a memory sweep, a processor spin, a Neural Engine request, disk reads, disk writes, drive flushes.
 
 Next:
 
-1. An independent check of the one-way jumps (running on 28 December).
-2. Find what sets the jumps off. Untried: network traffic, screen changes, USB, sleep and wake. Record for an hour and see what the rate follows.
-3. Find what moves the slide: heat at the graphics cores, or their power draw. A processor load did not move it.
-4. See whether IOReport's `PMP` channels with `DCS` in their names change when a jump happens.
+1. Look for the 200.5 ms period elsewhere: power readings, interrupts, IOReport's `PMP` channels with `DCS` in their names.
+2. See whether a long load happens at the push. The third check's recordings keep load durations (`verify3/data`).
+3. Find what restarts the push timer. Its phase holds within a recording and not across them.
+4. Find what makes a push large: heat or power at the graphics cores, network traffic, screen changes, USB, sleep and wake.
+5. Retest the 3002-tick idea on a quiet machine (`src/g3.sh`, pass marks in `notes/saw_prereg.txt`). If it holds, explain the 0.14 ppm miss.
+6. Record the third check's two missing load runs: `verify3/run_scored.sh S4 S5`.
 
-Start from `src/heart.c`, `src/slide_t.py` and `src/kick_an.py`.
+Start from `src/saw.py`, `src/saw4.py` and `verify3/`.
 
 ## b. What are the two rates? (section 1)
 

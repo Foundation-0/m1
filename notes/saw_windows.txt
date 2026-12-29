@@ -1,0 +1,10 @@
+q1: 10 windows (10 with R2>0.8)  push 1.77 us [1.65,1.87]  drift between pushes -13.08 ppm [-14.2,-12.3]  period 200.50887 ms = 1602.988 pulses = 6570.275 beats, timing scatter 0.95 ms
+q2: 10 windows (10 with R2>0.8)  push 1.81 us [1.71,1.89]  drift between pushes -13.29 ppm [-13.8,-12.8]  period 200.50237 ms = 1602.936 pulses = 6570.062 beats, timing scatter 0.47 ms
+q3: 10 windows (10 with R2>0.8)  push 1.74 us [1.69,1.95]  drift between pushes -13.52 ppm [-14.3,-13.0]  period 200.50200 ms = 1602.933 pulses = 6570.049 beats, timing scatter 0.45 ms
+q4: 10 windows (10 with R2>0.8)  push 1.72 us [1.58,1.84]  drift between pushes -13.34 ppm [-13.7,-12.5]  period 200.50406 ms = 1602.950 pulses = 6570.117 beats, timing scatter 0.76 ms
+idle1: 6 windows (6 with R2>0.8)  push 1.85 us [1.68,2.07]  drift between pushes -13.20 ppm [-14.3,-12.7]  period 200.49742 ms = 1602.897 pulses = 6569.899 beats, timing scatter 0.78 ms
+k1: 25 windows (25 with R2>0.8)  push 1.78 us [1.62,1.97]  drift between pushes -13.37 ppm [-14.1,-11.2]  period 200.49978 ms = 1602.916 pulses = 6569.977 beats, timing scatter 1.49 ms
+k2: 26 windows (26 with R2>0.8)  push 1.78 us [1.66,1.97]  drift between pushes -13.60 ppm [-15.1,-12.2]  period 200.50331 ms = 1602.944 pulses = 6570.093 beats, timing scatter 2.17 ms
+h1: 24 windows (24 with R2>0.8)  push 2.10 us [1.75,2.98]  drift between pushes -12.64 ppm [-13.8,-11.2]  period 200.50192 ms = 1602.933 pulses = 6570.047 beats, timing scatter 0.97 ms
+h2: 24 windows (24 with R2>0.8)  push 2.00 us [1.70,2.21]  drift between pushes -12.75 ppm [-13.4,-12.1]  period 200.50178 ms = 1602.932 pulses = 6570.042 beats, timing scatter 1.16 ms
+g1: 10 windows (10 with R2>0.8)  push 2.21 us [1.66,2.70]  drift between pushes -12.12 ppm [-13.0,-11.2]  period 200.50614 ms = 1602.966 pulses = 6570.185 beats, timing scatter 0.67 ms

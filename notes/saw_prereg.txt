@@ -1,0 +1,44 @@
+saw_prereg, written 29 Dec 01:3x before running saw.py. Source of the claim: verify3/AUDIT_LOG.md.
+My recordings below were all made before verify3 ran, and I have never analysed them for any
+structure near 200 ms (my step searches used 25 to 100 ms bins and a 3 us threshold).
+
+Method: slow-load time minus pulse grid (P0 = 125.08443 us) minus this recording's measured slide;
+1 s windows, pulse centre per window, keep points within 4 us of it; FFT of that residual in 5 ms bins.
+
+P1 (the sawtooth is there, quiet). In each of q3, q4, k2: the strongest peak from 1 to 16 Hz lies at
+   4.9875 +/- 0.02 Hz, it is at least 3 times the largest peak seen with residuals shuffled inside
+   each window (200 shuffles), and the folded shape has one step LATER of 1.0 to 2.5 us.
+P2 (my own extension; verify3 did not test load). In h1, h2: where graphics load raises the mean slide,
+   the push grows and the drift between pushes does not move. Drift between pushes s = r - J/T
+   (r = mean slide in ppm, J = fitted push in us, T = period in s). Pass: |s(loaded) - s(idle)| < 3 ppm
+   and J(loaded) - J(idle) > 0.6 * (r(loaded) - r(idle)) * T. Loaded: windows with r > -2; idle: r < -4.
+Other recordings (q1, q2, idle1, k1) are reported, not judged.
+
+P3, added after the quiet results and before computing any clock gap for h2 or g1.
+Seen so far: median drift between pushes -12.6 to -13.6 ppm, and the earlier gap of about +4.4 ppm
+(24 MHz fast against 32,768 Hz). Claim: the pause is a timer of exactly 3002 ticks of the 24 MHz
+source, so in counter time its drift against P0 is s = (3002/24 / 125.08443 - 1) - g = -8.767 ppm - g,
+g = the gap measured from the beat files taken alongside (beat line in Hz / 24). No fitted numbers.
+Pass, for h2 and for g1: in 10 s windows that hold beat files, |s - s_predicted| < 0.5 ppm in at
+least 90% of windows, mean absolute error < 0.25 ppm, AND smaller than the error of guessing the
+recording's mean s (so the windows must actually track the gap).
+
+P4 and P5, written 29 Dec 01:3x, before recording run g2. P3 FAILED as written (subtraction estimator).
+The direct within-stretch estimator (saw4.py) was chosen after that failure; on h2 and g1 it gave
+errors against -8.767 - g of -0.15 and -0.13 ppm. This is the fresh test of it.
+Run g2: heart 200 s, 0.4 s beat samples about every 4 s, graphics load 30 s from t=25 and t=115.
+The machine is NOT quiet (another session at about 400% CPU); the relation should hold anyway.
+P4 pass: over 10 s windows with beat files, error (s_direct - (-8.767 - g)) has mean between -0.25 and
+   -0.05 ppm and standard deviation below 0.15 ppm, AND g spans at least 0.5 ppm with r > 0.9.
+   If g spans less than 0.5 ppm the run cannot show tracking.
+P5 pass: median push J in windows overlapping a graphics burst (or the 20 s after it) is at least
+   0.2 us above the median of the other windows.
+
+Results, 29 Dec. P1 PASS (7 of 7 quiet recordings). P2 PASS on h1 and h2 (h2 has 2 loaded windows).
+P3 FAIL. P4 FAIL on g2: first with the slide estimator at the edge of its search range (-10.4 in
+every window); after widening it and after replacing it by a model-free slide, still fails
+(r 0.24, post hoc). P5 not judged: its pass came from the broken fit.
+g2 had another session at about 400% CPU: 2.5 times more slow loads than the quiet runs.
+
+P4b, P5b: the same pass marks as P4 and P5, on run g3, recorded only once no process has used 30% of
+a core for a minute. Same recipe as g2.

@@ -1,0 +1,16 @@
+order and start in s after the first: g1:0  idle1:181  q1:3045  q2:3150  q3:4533  q4:4639  k1:4826  k2:5171  h1:5935  h2:6834
+first 3 recordings (15635 pushes): period 200.496715 ms  agreement 0.9506  (next best peak 0.905)  scatter 10.12 ms
+first 5 recordings (23060 pushes): period 200.499542 ms  agreement 0.5687  (next best peak 0.531)  scatter 31.95 ms
+first 7 recordings (25268 pushes): period 200.499714 ms  agreement 0.7514  (next best peak 0.720)  scatter 24.10 ms
+first 9 recordings (30749 pushes): period 200.498852 ms  agreement 0.6273  (next best peak 0.562)  scatter 29.92 ms
+first 10 recordings (35233 pushes): period 200.490832 ms  agreement 0.5129  (next best peak 0.511)  scatter 40.53 ms
+   g1     offset from the common grid   +6.29 ms  (within-recording agreement 0.997)
+   idle1  offset from the common grid  -15.27 ms  (within-recording agreement 1.000)
+   q1     offset from the common grid  +86.78 ms  (within-recording agreement 0.996)
+   q2     offset from the common grid  -99.62 ms  (within-recording agreement 0.999)
+   q3     offset from the common grid  +35.46 ms  (within-recording agreement 0.999)
+   q4     offset from the common grid  -15.85 ms  (within-recording agreement 0.998)
+   k1     offset from the common grid   +4.02 ms  (within-recording agreement 0.994)
+   k2     offset from the common grid  +27.62 ms  (within-recording agreement 0.987)
+   h1     offset from the common grid   -9.44 ms  (within-recording agreement 0.992)
+   h2     offset from the common grid  -41.73 ms  (within-recording agreement 0.992)

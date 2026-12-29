@@ -1,0 +1,11 @@
+s1: 894 intervals; slope us/s median -9.943, 10th -10.076, 90th -9.840
+s2_ui: 748 intervals; slope us/s median -9.883, 10th -10.018, 90th -9.800
+s3_dram: 448 intervals; slope us/s median -9.775, 10th -9.970, 90th -9.635
+pilot (not scored), jumps:
+   {'t': 1.36, 'size': 7.24, 'b_size': 6.87, 'confirmed': True, 'two_pulse': False, 'stay': 0.0, 'early': 0.0, 'across_gap': False}
+   {'t': 3.56, 'size': 14.04, 'b_size': 13.99, 'confirmed': True, 'two_pulse': False, 'stay': 0.0, 'early': 0.0, 'across_gap': False}
+   {'t': 7.16, 'size': -15.16, 'b_size': -15.36, 'confirmed': True, 'two_pulse': False, 'stay': 0.001, 'early': 0.0, 'across_gap': False}
+   {'t': 8.0, 'size': 19.63, 'b_size': 19.61, 'confirmed': True, 'two_pulse': False, 'stay': 0.0, 'early': 0.0, 'across_gap': False}
+   {'t': 13.8, 'size': 3.03, 'b_size': 3.16, 'confirmed': True, 'two_pulse': False, 'stay': 0.0, 'early': 0.0, 'across_gap': False}
+   {'t': 19.42, 'size': 3.28, 'b_size': 3.24, 'confirmed': True, 'two_pulse': False, 'stay': 0.0, 'early': 0.0, 'across_gap': False}
+   earlier one, stall/core check: {'t': 7.16, 'size': -15.16, 'located': True, 'change_ms': 0.11, 'largest_stall_us': 0.0, 'stall_big_enough': False, 'chance': 0.022, 'core_changed': False}

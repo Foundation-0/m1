@@ -1,0 +1,33 @@
+--- python3 -I -B
+s1       A later 57 earlier 0 | B later 53 earlier 0 matches results
+s2_ui    A later 55 earlier 0 | B later 55 earlier 0 matches results
+s2_bg    A later 56 earlier 1 | B later 54 earlier 1 matches results
+s3_dram  A later 35 earlier 0 | B later 34 earlier 0 matches results
+pilot_b  A later 5 earlier 1 | B later 5 earlier 1 
+digest 7f57798d2963d6ae
+exit 0
+segments [12.0] PASS
+two-sided [12.0] PASS
+test_wrap exit 0
+--- python3 -I -O -B
+s1       A later 57 earlier 0 | B later 53 earlier 0 matches results
+s2_ui    A later 55 earlier 0 | B later 55 earlier 0 matches results
+s2_bg    A later 56 earlier 1 | B later 54 earlier 1 matches results
+s3_dram  A later 35 earlier 0 | B later 34 earlier 0 matches results
+pilot_b  A later 5 earlier 1 | B later 5 earlier 1 
+digest 7f57798d2963d6ae
+exit 0
+segments [12.0] PASS
+two-sided [12.0] PASS
+test_wrap exit 0
+--- python3 -I -B -W error
+s1       A later 57 earlier 0 | B later 53 earlier 0 matches results
+s2_ui    A later 55 earlier 0 | B later 55 earlier 0 matches results
+s2_bg    A later 56 earlier 1 | B later 54 earlier 1 matches results
+s3_dram  A later 35 earlier 0 | B later 34 earlier 0 matches results
+pilot_b  A later 5 earlier 1 | B later 5 earlier 1 
+digest 7f57798d2963d6ae
+exit 0
+segments [12.0] PASS
+two-sided [12.0] PASS
+test_wrap exit 0

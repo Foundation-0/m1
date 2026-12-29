@@ -1,0 +1,1 @@
+g2: 20 windows, predicted -15.84 to -14.18, measured -17.34 to -12.22;  within 0.5 ppm: 15%  mean |err| 1.201  (guessing the mean: 0.764)  mean err -0.885  r=+0.243

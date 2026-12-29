@@ -1,0 +1,9 @@
+P13, written 29 Dec before looking at these recordings for it. The idea comes from unmarked windows
+of the third check's data (notes/burst_shape.txt, notes/handover.txt). Test data: the fourth
+checker's recordings s1, s2, s4, s5, first thread (its recorder, not mine or the third check's).
+s3 is left out (its false combs). Burst finder and offsets as before (-8.5 us A, -7.35 us B).
+P13a: a short load (0.29 to 1.25 us) starting within 1.5 us of -133 us from a burst's start is in
+20% or more of bursts, for A and for B.
+P13b: B bursts after an A burst, grids more than 4 us apart: the old grid's rate from -120 to 0 us
+is below a quarter of its rate from -600 to -180 us.
+P13c: its rate from -420 to -180 us is within 30% of its rate from -600 to -420 us.

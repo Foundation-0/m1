@@ -52,7 +52,7 @@ Loads that miss the core's own cache are sometimes held up for an extra 170 bill
 | 6 MB buffer, in the core's own cache | 1.0 |
 | No memory traffic | 2.2 |
 
-I do not know what it is. The period is 32.02 times the usual 3.906 us DRAM refresh interval, which is close to 32 but not equal to it. Regular memory upkeep of some kind is the obvious guess. Periodic traffic from another part of the chip is also possible. Section 11 has later results: two background jobs restart it about ten times a second.
+I do not know what it is. The period is 32.02 times the usual 3.906 us DRAM refresh interval, which is close to 32 but not equal to it. Regular memory upkeep of some kind is the obvious guess. Periodic traffic from another part of the chip is also possible. Section 11 has later results: it takes a new timing about ten times a second, around bursts of longer stalls that look like two background jobs.
 
 The independent check found the same 125.084 us with a blind search. It also found that almost all of these stalls add less than about 300 ns.
 
@@ -192,17 +192,30 @@ Under GPU load `TVV0` reached 100 C. The gap fell from 107 to 87 Hz and then cli
 
 A lead, not a result: a formula with two sensors (`TVV0` and `TC41`), locked before two further runs, beat the constant on both (5.2 against 8.0 Hz, and 5.7 against 6.5 Hz). It had failed on the four runs before.
 
-### Bursts of stalls restart the memory pause (measured)
+### The memory pause takes a new timing around each burst of stalls (measured)
 
-The pause of section 2 is a short stall about every 125.083 us. Between bursts it keeps almost perfect time. A burst of longer stalls (next section) restarts it: afterwards it sits 7.8 us before the burst's start, plus a whole number of its own periods.
+The pause of section 2 is a short stall about every 125.083 us. Between bursts it keeps almost perfect time. Around each burst of longer stalls (next section) it changes timing, in this order:
 
-The next section, "The trains are jobs that wait 200 ms", explains the 7.8 us and the large jumps, and narrows this section: the restart comes before the burst.
+The next section, "The trains are jobs that wait 200 ms", accounts for train B's offset and most of the large jumps.
 
-So what I had called "pushes" are mostly not pushes. A round lasts not quite a whole number of stall periods, so each restart leaves the pulse about 2 us later than it would have been. What I called the slide is the average of this.
+| Time from the first long stall | What happens |
+|---|---|
+| Up to about 150 us before | Short stalls on the old timing |
+| 133 us before | One short stall, already on the new timing |
+| 0, 120, 240 and 360 us | The four long stalls |
+| From 492 us | Short stalls again, on the new timing |
 
-**Limit.** The data ties the pause's timing to the bursts. For train B the restart comes 132.7 us before the first long stall, so those stalls do not cause it.
+The new timing puts a short stall 7.35 us (train B) or 8.5 us (train A) before the burst's start, plus whole periods.
 
-**How it was found and checked.** The fourth checker noticed it in its first recording, wrote down the numbers, and passed them on a later one, with train A missing on another that had too little data for it. I then wrote a prediction for the third check's recordings, made before anyone had the idea (`notes/comb_reset_prereg.txt`, P10).
+**The long stalls do not cause the change.** It is in place 133 us before the first of them. A burst begins earlier than it looks. What sets it off is unknown.
+
+I first saw this in the third check's recordings, in time windows with no pass mark (`notes/handover.txt`). I then wrote marks and ran them on the fourth checker's recordings (`notes/handover_prereg.txt`, P13). All passed: the early stall is there in 43% of train A bursts and 51% of train B bursts, the old timing runs at full rate until 180 us before, and in the last 120 us it falls to 5% of that. My code did this, so no other agent has checked it.
+
+Before train B, about a third of bursts also have a short stall 113 us ahead. Train A does not, and I do not know why.
+
+So what I had called "pushes" are mostly not pushes. A round lasts not quite a whole number of stall periods, so each new timing leaves the pulse about 2 us later than it would have been. What I called the slide is the average of this.
+
+**How the offsets were found and checked.** The fourth checker noticed it in its first recording, wrote down the numbers, and passed them on a later one, with train A missing on another that had too little data for it. I then wrote a prediction for the third check's recordings, made before anyone had the idea (`notes/comb_reset_prereg.txt`, P10).
 
 | After a burst of | Predicted offset | Found in four recordings |
 |---|---|---|
@@ -236,9 +249,9 @@ Over seven recordings the wait moves by 0.11 us (A) and 0.18 us (B), and the per
 
 **It behaves like a timer set again after each job.** Of 5,252 rounds within 200 us of the usual length, 183 came more than 2 us late and none came more than 2 us early. The delay stays. The fourth checker's finder lists some early rounds. Those I looked at are train A bursts filed as B, or false patterns.
 
-**The 7.8 us is explained.**
+**Train B's offset is explained.**
 
-- **Train B restarts the pulse at its early stall.** Up to there the old beat is as strong as ever (0.37 to 0.39 stalls a period). In the next period it is gone (0.01 to 0.02). Afterwards the pulse follows the early stall to about 0.03 us, against 0.09 us for the first long stall. 132.7 - 125.08 = 7.6 us.
+- **Train B restarts the pulse at its early stall.** Up to there the old beat is as strong as ever (0.37 to 0.39 stalls a period). In the next period it is gone (0.01 to 0.02). Afterwards the pulse follows the early stall to about 0.03 us, against 0.09 us for the first long stall. 132.7 - 125.08 = 7.6 us, close to the 7.35 us above.
 - **Train A sets it once more, at its last long stall.** The pulse then follows that stall to 0.13 us, against 0.25 to 0.29 us for the first. That is why A's offset looked loose.
 
 **The jumps are late rounds.** The forecast is: pulse after B = end of B's last stall one round earlier + 200,013.23 us. The constant comes from one recording (`s1` of the third check).
@@ -295,7 +308,8 @@ Each of these was published here before being corrected.
 2. "It is pushed later five times a second." The movement is real, but it comes from restarts.
 3. "Train A pushes it and train B does not." **Wrong.** My test kept only loads near where I expected the pulse, 2 to 3% of those in the gap, so the answer was built in.
 4. "The trains restart after 2.5 s of quiet, not after 2 s." **Wrong** as a rule. It was one afternoon's figure.
-5. "Each burst restarts the pause, and the large jumps are only partly explained." Narrowed: the restart comes before train B's burst, and the jumps are late rounds.
+5. "Bursts of long stalls restart the pause." The timing changes before the first long stall.
+6. "The large jumps are only partly explained." Narrowed: they are late rounds. Found after the fact.
 
 ### Between restarts, the pause may be counting the 24 MHz clock (lead)
 

@@ -1,0 +1,52 @@
+
+== r1: beats 3932160; plain 1917473 held 923574 skip 916309 unobserved 155930 other 18874
+  events whose beat length disagrees with the rule (held only after 732, skip only after 733): 7944 of 1839883
+  held-out exact 3-way code accuracy over 120 window pairs (fit on 0.25 s, predict the next 0.25 s):
+    two rates, fitted difference       mean 0.7723  median 0.7772  min 0.6893  max 0.7970
+    one crystal (difference 0)         mean 0.5103  median 0.5093  min 0.4933  max 0.5286
+    difference with sign flipped       mean 0.5110  median 0.5114  min 0.4931  max 0.5281
+    fit on permuted training codes     mean 0.5098  median 0.5112  min 0.4601  max 0.5257
+    always guess plain                 mean 0.5099  median 0.5101  min 0.4872  max 0.5309
+  difference Hz, per 0.25 s window: model mean 100.10 (range 88.21..113.86); ppm = Hz/24 -> 4.171
+    demodulated line             minus model: mean -0.007  rms 0.135  max 0.39
+    held-minus-skip count        minus model: mean -35.046  rms 59.214  max 166.55
+    blind event-rate line |f|    minus model: mean -0.017  rms 0.145  max 0.45
+
+== r2: beats 3932160; plain 1788988 held 855804 skip 856218 unobserved 308531 other 122619
+  events whose beat length disagrees with the rule (held only after 732, skip only after 733): 8218 of 1712022
+  held-out exact 3-way code accuracy over 120 window pairs (fit on 0.25 s, predict the next 0.25 s):
+    two rates, fitted difference       mean 0.7666  median 0.7698  min 0.6957  max 0.7913
+    one crystal (difference 0)         mean 0.5107  median 0.5115  min 0.4919  max 0.5238
+    difference with sign flipped       mean 0.5117  median 0.5125  min 0.4924  max 0.5286
+    fit on permuted training codes     mean 0.5089  median 0.5095  min 0.4694  max 0.5337
+    always guess plain                 mean 0.5121  median 0.5122  min 0.4964  max 0.5297
+  difference Hz, per 0.25 s window: model mean 105.42 (range 87.11..121.17); ppm = Hz/24 -> 4.392
+    demodulated line             minus model: mean -0.011  rms 0.128  max 0.35
+    held-minus-skip count        minus model: mean -115.271  rms 152.468  max 402.89
+    blind event-rate line |f|    minus model: mean -0.013  rms 0.152  max 0.36
+
+== r3: beats 3932160; plain 1943793 held 936164 skip 927787 unobserved 104540 other 19876
+  events whose beat length disagrees with the rule (held only after 732, skip only after 733): 8179 of 1863951
+  held-out exact 3-way code accuracy over 120 window pairs (fit on 0.25 s, predict the next 0.25 s):
+    two rates, fitted difference       mean 0.7742  median 0.7769  min 0.7189  max 0.7914
+    one crystal (difference 0)         mean 0.5093  median 0.5092  min 0.4960  max 0.5262
+    difference with sign flipped       mean 0.5112  median 0.5116  min 0.4965  max 0.5259
+    fit on permuted training codes     mean 0.5098  median 0.5101  min 0.4900  max 0.5308
+    always guess plain                 mean 0.5113  median 0.5117  min 0.4957  max 0.5259
+  difference Hz, per 0.25 s window: model mean 107.94 (range 103.25..112.76); ppm = Hz/24 -> 4.497
+    demodulated line             minus model: mean -0.012  rms 0.130  max 0.33
+    held-minus-skip count        minus model: mean -32.512  rms 53.760  max 168.02
+    blind event-rate line |f|    minus model: mean -0.002  rms 0.139  max 0.36
+
+== r4: beats 3932160; plain 1950359 held 938956 skip 930938 unobserved 95656 other 16251
+  events whose beat length disagrees with the rule (held only after 732, skip only after 733): 7944 of 1869894
+  held-out exact 3-way code accuracy over 120 window pairs (fit on 0.25 s, predict the next 0.25 s):
+    two rates, fitted difference       mean 0.7722  median 0.7770  min 0.7138  max 0.7956
+    one crystal (difference 0)         mean 0.5104  median 0.5103  min 0.4939  max 0.5295
+    difference with sign flipped       mean 0.5110  median 0.5117  min 0.4932  max 0.5285
+    fit on permuted training codes     mean 0.5115  median 0.5108  min 0.4881  max 0.5413
+    always guess plain                 mean 0.5105  median 0.5106  min 0.4908  max 0.5342
+  difference Hz, per 0.25 s window: model mean 104.51 (range 95.39..113.48); ppm = Hz/24 -> 4.355
+    demodulated line             minus model: mean -0.011  rms 0.143  max 0.35
+    held-minus-skip count        minus model: mean -33.778  rms 57.096  max 142.42
+    blind event-rate line |f|    minus model: mean -0.009  rms 0.151  max 0.48

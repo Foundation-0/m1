@@ -1,0 +1,26 @@
+
+== r5: phases ['idle', 'cpu', 'idle', 'cpu', 'idle']; 120 one-second windows; measured 90.49..115.32 Hz (mean 100.95); TVV0 40.2..71.4 C; in-window model agreement median 0.788
+    claim's frozen model (LP 6 s)                           rmse   4.41  mae   3.81  bias  -3.79
+    unlagged sensor, same numbers                           rmse   6.30  mae   5.26  bias  -4.50
+    time-shifted -20 s (circular)                           rmse  12.01  mae  10.43  bias  -3.79
+    time-shifted -10 s (circular)                           rmse   7.90  mae   6.71  bias  -3.79
+    time-shifted +10 s (circular)                           rmse   9.07  mae   7.14  bias  -3.79
+    time-shifted +20 s (circular)                           rmse  13.00  mae  10.75  bias  -3.79
+    constant = mean of r1-r4 (fixed beforehand)             rmse   8.71  mae   8.05  bias  +3.54
+    constant = this run's own mean (hindsight)              rmse   7.95  mae   6.66  bias  +0.00
+    frozen repair A [['TVV0', 4], ['TVV0', 60]]             rmse   7.53  mae   6.54  bias  -0.69
+    frozen repair B [['TVV0', 12], ['TC41', 20]]            rmse   5.22  mae   4.02  bias  -1.61
+    correlation of the claim's prediction with the measurement: +0.977
+
+== r6: phases ['idle', 'gpu', 'idle', 'cpu', 'idle']; 120 one-second windows; measured 89.38..109.35 Hz (mean 101.67); TVV0 46.4..92.6 C; in-window model agreement median 0.785
+    claim's frozen model (LP 6 s)                           rmse  21.51  mae  19.04  bias -19.04
+    unlagged sensor, same numbers                           rmse  22.19  mae  19.88  bias -19.88
+    time-shifted -20 s (circular)                           rmse  21.86  mae  19.04  bias -19.04
+    time-shifted -10 s (circular)                           rmse  20.94  mae  19.04  bias -19.04
+    time-shifted +10 s (circular)                           rmse  23.45  mae  20.30  bias -19.04
+    time-shifted +20 s (circular)                           rmse  25.36  mae  22.77  bias -19.04
+    constant = mean of r1-r4 (fixed beforehand)             rmse   7.07  mae   5.56  bias  +2.81
+    constant = this run's own mean (hindsight)              rmse   6.48  mae   5.38  bias  -0.00
+    frozen repair A [['TVV0', 4], ['TVV0', 60]]             rmse   3.73  mae   3.21  bias  +0.98
+    frozen repair B [['TVV0', 12], ['TC41', 20]]            rmse   5.67  mae   4.51  bias  +3.73
+    correlation of the claim's prediction with the measurement: +0.640

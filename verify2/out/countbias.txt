@@ -1,0 +1,4 @@
+r1: kept skips in 732-tick beats 66.2/s, kept holds in 733-tick beats 0.0/s, discarded B-1-held-twice in 733-tick beats (estimated from first 4000 rows) 40.5/s
+r2: kept skips in 732-tick beats 68.5/s, kept holds in 733-tick beats 0.0/s, discarded B-1-held-twice in 733-tick beats (estimated from first 4000 rows) 102.7/s
+r3: kept skips in 732-tick beats 68.2/s, kept holds in 733-tick beats 0.0/s, discarded B-1-held-twice in 733-tick beats (estimated from first 4000 rows) 25.6/s
+r4: kept skips in 732-tick beats 66.2/s, kept holds in 733-tick beats 0.0/s, discarded B-1-held-twice in 733-tick beats (estimated from first 4000 rows) 37.3/s

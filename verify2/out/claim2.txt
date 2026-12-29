@@ -1,0 +1,80 @@
+
+######## windows of 0.25 s ########
+  pooled n=1918; spread of measured values: sd 7.578 Hz, mean 104.487
+    frozen model (LP 6 s)                                   rmse 21.507  mae 16.660  median|e| 15.047  bias -16.634
+    unlagged sensor, same numbers                           rmse 21.726  mae 17.166  median|e| 15.126  bias -17.071
+    time-shifted -60 s (circular)                           rmse 23.854  mae 19.791  median|e| 18.204  bias -16.634
+    time-shifted -40 s (circular)                           rmse 22.065  mae 19.333  median|e| 18.403  bias -16.634
+    time-shifted -20 s (circular)                           rmse 21.036  mae 17.986  median|e| 16.783  bias -16.634
+    time-shifted -10 s (circular)                           rmse 20.992  mae 17.156  median|e| 15.789  bias -16.634
+    time-shifted -5 s (circular)                            rmse 21.126  mae 16.816  median|e| 15.714  bias -16.634
+    time-shifted +5 s (circular)                            rmse 22.194  mae 17.062  median|e| 15.238  bias -16.634
+    time-shifted +10 s (circular)                           rmse 22.946  mae 17.789  median|e| 15.781  bias -16.634
+    time-shifted +20 s (circular)                           rmse 24.248  mae 19.475  median|e| 15.855  bias -16.634
+    time-shifted +40 s (circular)                           rmse 24.832  mae 20.514  median|e| 17.976  bias -16.634
+    time-shifted +60 s (circular)                           rmse 23.854  mae 19.787  median|e| 18.188  bias -16.634
+    oracle constant per recording (mean)                    rmse  7.033  mae  5.344  median|e|  4.001  bias +0.000
+    best single constant, fitted on this fresh data (mean)  rmse  7.578  mae  6.088  median|e|  4.920  bias -0.000
+    best single constant for mae (median)                   rmse  7.806  mae  5.928  median|e|  4.375  bias +1.873
+
+######## windows of 1.0 s ########
+  r1: measured   88.22.. 113.92 Hz; TVV0 40.0..71.3 C; frozen: rmse  3.177  mae  2.751  median|e|  2.249  bias -2.640
+  r2: measured   87.32.. 121.16 Hz; TVV0 46.7..100.3 C; frozen: rmse 33.565  mae 27.707  median|e| 24.695  bias -27.707
+  r3: measured  103.30.. 112.72 Hz; TVV0 51.1..76.4 C; frozen: rmse 20.691  mae 20.036  median|e| 19.646  bias -20.036
+  r4: measured   95.43.. 113.03 Hz; TVV0 47.6..84.1 C; frozen: rmse 16.835  mae 16.090  median|e| 14.920  bias -16.090
+  pooled n=479; spread of measured values: sd 7.579 Hz, mean 104.488
+    frozen model (LP 6 s)                                   rmse 21.517  mae 16.675  median|e| 15.036  bias -16.648
+    unlagged sensor, same numbers                           rmse 21.703  mae 17.177  median|e| 15.158  bias -17.076
+    time-shifted -60 s (circular)                           rmse 23.867  mae 19.805  median|e| 18.231  bias -16.648
+    time-shifted -40 s (circular)                           rmse 22.079  mae 19.355  median|e| 18.385  bias -16.648
+    time-shifted -20 s (circular)                           rmse 21.047  mae 18.007  median|e| 16.824  bias -16.648
+    time-shifted -10 s (circular)                           rmse 21.002  mae 17.173  median|e| 15.738  bias -16.648
+    time-shifted -5 s (circular)                            rmse 21.137  mae 16.831  median|e| 15.740  bias -16.648
+    time-shifted +5 s (circular)                            rmse 22.204  mae 17.077  median|e| 15.223  bias -16.648
+    time-shifted +10 s (circular)                           rmse 22.957  mae 17.804  median|e| 15.813  bias -16.648
+    time-shifted +20 s (circular)                           rmse 24.259  mae 19.491  median|e| 15.774  bias -16.648
+    time-shifted +40 s (circular)                           rmse 24.849  mae 20.531  median|e| 17.770  bias -16.648
+    time-shifted +60 s (circular)                           rmse 23.866  mae 19.798  median|e| 18.231  bias -16.648
+    oracle constant per recording (mean)                    rmse  7.032  mae  5.342  median|e|  4.009  bias -0.000
+    best single constant, fitted on this fresh data (mean)  rmse  7.579  mae  6.091  median|e|  4.946  bias -0.000
+    best single constant for mae (median)                   rmse  7.807  mae  5.928  median|e|  4.375  bias +1.871
+
+######## windows of 5.0 s ########
+  pooled n=95; spread of measured values: sd 7.569 Hz, mean 104.499
+    frozen model (LP 6 s)                                   rmse 21.608  mae 16.786  median|e| 15.135  bias -16.757
+    unlagged sensor, same numbers                           rmse 21.628  mae 17.266  median|e| 15.695  bias -17.190
+    time-shifted -60 s (circular)                           rmse 23.961  mae 19.883  median|e| 19.063  bias -16.757
+    time-shifted -40 s (circular)                           rmse 22.210  mae 19.528  median|e| 18.307  bias -16.757
+    time-shifted -20 s (circular)                           rmse 21.132  mae 18.173  median|e| 17.154  bias -16.757
+    time-shifted -10 s (circular)                           rmse 21.087  mae 17.316  median|e| 16.708  bias -16.757
+    time-shifted -5 s (circular)                            rmse 21.224  mae 16.952  median|e| 15.831  bias -16.757
+    time-shifted +5 s (circular)                            rmse 22.293  mae 17.195  median|e| 15.304  bias -16.757
+    time-shifted +10 s (circular)                           rmse 23.048  mae 17.920  median|e| 15.503  bias -16.757
+    time-shifted +20 s (circular)                           rmse 24.357  mae 19.631  median|e| 16.186  bias -16.757
+    time-shifted +40 s (circular)                           rmse 24.996  mae 20.657  median|e| 17.817  bias -16.757
+    time-shifted +60 s (circular)                           rmse 23.958  mae 19.865  median|e| 19.063  bias -16.757
+    oracle constant per recording (mean)                    rmse  7.011  mae  5.309  median|e|  4.173  bias -0.000
+    best single constant, fitted on this fresh data (mean)  rmse  7.569  mae  6.077  median|e|  5.174  bias -0.000
+    best single constant for mae (median)                   rmse  7.826  mae  5.902  median|e|  4.265  bias +1.991
+
+######## by load phase, 1 s windows, frozen model ########
+  idle     n= 258  measured mean  107.71  TVV0 mean  56.4  rmse 19.770  mae 15.032  median|e| 13.639  bias -15.032
+  cpu      n=  94  measured mean   99.31  TVV0 mean  68.9  rmse 15.313  mae 11.961  median|e|  8.739  bias -11.821
+  gpu      n=  78  measured mean   99.10  TVV0 mean  85.1  rmse 31.692  mae 25.861  median|e| 19.335  bias -25.861
+  mem      n=  49  measured mean  106.03  TVV0 mean  69.5  rmse 20.481  mae 19.746  median|e| 19.992  bias -19.746
+
+######## EXPLORATORY (refits; not the frozen claim), 1 s windows ########
+  TVV0, tau 6 refit, train r1+r2 test r3+r4: a=106.655 b=-0.0600  rmse  4.901  mae  4.279  median|e|  4.534  bias -3.396
+     tau chosen on train: 60 s, a=86.125 b=0.2937  test rmse  4.891  mae  4.112  median|e|  3.745  bias -2.490
+  TVV0, tau 6 refit, train r3+r4 test r1+r2: a=130.456 b=-0.3780  rmse 11.457  mae  9.954  median|e|  9.601  bias +3.208
+     tau chosen on train: 4 s, a=115.532 b=-0.1558  test rmse 11.163  mae  9.445  median|e|  8.727  bias +3.931
+  TVV0, tau 6 refit, train r1+r2+r3+r4 test r1+r2+r3+r4: a=112.132 b=-0.1186  rmse  7.424  mae  5.795  median|e|  4.394  bias +0.000
+     tau chosen on train: 0 s, a=88.604 b=0.2725  test rmse  7.204  mae  5.785  median|e|  4.270  bias -0.000
+  all temperature keys, train r1+r2 test r3+r4: 210 usable
+    top 6 chosen by TRAIN error (key, tau, slope, train rmse, test rmse): [('TDEL', 0, 5.788, 7.82, 16.2), ('TDER', 0, 5.548, 7.82, 15.44), ('TaRT', 30, 13.75, 7.83, 18.13), ('TDBP', 0, 8.915, 7.96, 21.45), ('TD03', 0, 28.838, 8.02, 28.75), ('TDeL', 0, 12.226, 8.21, 27.24)]
+    top 4 by TEST error (hindsight): [('TaLP', 20, 3.33), ('TaRF', 20, 3.34), ('TW0P', 30, 3.42), ('TaTP', 30, 3.44)]
+    TVV0 (2 Hz log): tau 30, test rmse 5.36; rank by train 194, by test 155
+  all temperature keys, train r3+r4 test r1+r2: 210 usable
+    top 6 chosen by TRAIN error (key, tau, slope, train rmse, test rmse): [('TC23', 6, -0.548, 2.24, 13.87), ('TC32', 6, -0.497, 2.26, 13.66), ('TC22', 6, -0.494, 2.26, 13.7), ('TC21', 6, -0.563, 2.26, 13.95), ('TC33', 6, -0.545, 2.31, 13.9), ('TC31', 6, -0.56, 2.34, 13.95)]
+    top 4 by TEST error (hindsight): [('TRDa', 30, 8.41), ('TRDe', 30, 8.41), ('TRD1', 30, 8.43), ('TRDj', 30, 8.43)]
+    TVV0 (2 Hz log): tau 4, test rmse 11.04; rank by train 9, by test 113

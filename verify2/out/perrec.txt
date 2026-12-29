@@ -1,0 +1,8 @@
+per recording, 1 s windows: rmse of frozen model / this recording's own mean as a constant / constant = pooled mean
+  r1: frozen   3.18  own-mean constant   8.38  pooled-mean constant   9.47  correlation(prediction, measured) +0.991
+  r2: frozen  33.56  own-mean constant  10.19  pooled-mean constant  10.23  correlation(prediction, measured) +0.036
+  r3: frozen  20.69  own-mean constant   2.52  pooled-mean constant   4.26  correlation(prediction, measured) +0.881
+  r4: frozen  16.84  own-mean constant   4.18  pooled-mean constant   4.18  correlation(prediction, measured) +0.855
+exploratory splits: a constant fitted on the training runs, scored on the test runs
+  train r1+r2 test r3+r4: constant 102.77 -> rmse 5.16 mae 4.42
+  train r3+r4 test r1+r2: constant 106.20 -> rmse 10.30 mae 8.79

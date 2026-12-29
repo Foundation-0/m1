@@ -1,4 +1,4 @@
-# Inside one M1 Max: expedition log, 27 December 2026
+# Inside one M1 Max: expedition log, 27 and 28 December 2026
 
 Machine: MacBook Pro 16-inch, M1 Max (MacBookPro18,2), 64 GB, 4 TB, macOS 27.2.1. No root was used. Camera and microphone were not used. During the exploration nothing left the machine.
 
@@ -11,30 +11,34 @@ How to read the labels:
 
 Code is in `src/`, raw recordings in `data/`, printed results in `notes/`.
 
-## 1. The Mac keeps time with two clocks that disagree, and hides it (rule exact, the rest measured)
+## 1. The Mac keeps time with two rates that disagree, and hides it (measured, with small exceptions to the rule)
 
 Every program on this Mac tells time with a counter that runs at 24 million ticks a second. That counter is being corrected 32,768 times a second, which is the rate of an ordinary watch crystal.
 
-**The rule (exact).** 24,000,000 / 32,768 = 732 + 27/64, so the two rates do not divide evenly. The hardware handles it the way a calendar handles leap years: 27 of every 64 beats get 733 ticks and the other 37 get 732. The counter's value at the start of beat n is exactly floor(n x 46875 / 64).
+**The rule.** 24,000,000 / 32,768 = 732 + 27/64, so the two rates do not divide evenly. The hardware handles it the way a calendar handles leap years: 27 of every 64 beats get 733 ticks and the other 37 get 732. At the start of beat n the counter reads floor(n x 46875 / 64).
+
+The arithmetic is exact. The hardware follows it very closely but not perfectly. A second checker found 98.9 to 99.7% of odd ticks exactly where the rule puts them. About 0.5% break it, which fits an edge that jitters by about 6 billionths of a second. Now and then a tick lasts three ticks, or two are skipped.
 
 There are 64 possible phases for that rule. One phase, and only one, matches the recordings. It was the same one in all seven I tested, spread over 30 minutes.
 
-**How the correction is made (measured).** At each beat the counter is forced to the value the rule demands. If the fast clock has fallen one tick short, a tick value is skipped. If it has run one tick over, a tick lasts double. Independent clocks would give fixed rates for this, with nothing to tune:
+**How the correction is made (measured).** At each beat the counter is forced to the value the rule demands. If the fast clock has fallen one tick short, a tick value is skipped. If it has run one tick over, a tick lasts double. Two unrelated rates would give fixed rates for this, with nothing to tune:
 
 | | Predicted | Four recordings |
 |---|---|---|
 | Tick skipped, when 733 are wanted | 0.578 | 0.564 to 0.573 |
 | Tick doubled, when 732 are wanted | 0.422 | 0.417 to 0.425 |
 
-**The two clocks disagree by about 4 parts per million (measured).** The pattern of skips and doubles slides steadily, about 100 ticks a second. In frequency terms it is one sharp line at 101 to 107 Hz (4.2 to 4.5 ppm). Its strength is above 6,000, against at most 13 for the same data shuffled. If one crystal drove both clocks, the line would sit at 0 Hz, and nothing stands out there.
+**The two rates disagree by about 4 parts per million (measured).** The pattern of skips and doubles slides steadily, about 100 ticks a second. In frequency terms it is one sharp line at 101 to 107 Hz (4.2 to 4.5 ppm). Its strength is above 6,000, against at most 13 for the same data shuffled. If the two ran at a fixed ratio, the line would sit at 0 Hz, and nothing stands out there.
 
 I fixed a range of 95 to 115 Hz before looking at the checker's own recordings, made with different code. Both gave 107.0 Hz.
 
-So these are two independent clocks, most likely two crystals. The watch-rate one is in charge, and the fast one fills in between its beats. That fits another fact: the counter kept counting through 39.6 hours of sleep.
+So there are two rates whose ratio is not fixed. The one near 32,768 a second is in charge, and the faster one fills in between its beats. That fits another fact: the counter kept counting through 39.6 hours of sleep.
 
-**Heat moves the gap (measured).** With 28 seconds of GPU load the gap fell from 106 to 90 Hz, then climbed back to 103 Hz over the next half minute. Processor load pushed it down too. A program that only reads the clock can therefore tell that the Mac is warming up.
+I first wrote "most likely two crystals". The second checker showed that this does not follow. A single crystal with a fixed divider is ruled out, because the gap moves. Firmware retuning one crystal is not ruled out, and nothing here shows that either source is a crystal.
 
-My first try at turning this into a temperature reading failed, with a miss of 18 Hz. Section 11 has the version that works.
+**Heat moves the gap (measured).** With 28 seconds of GPU load the gap fell from 106 to 90 Hz, then climbed back to 103 Hz over the next half minute. Processor load pushed it down too. The second checker saw it range from 87 to 121 Hz. A program that only reads the clock can therefore notice the Mac warming up.
+
+I have no working way to turn that into a temperature. Two tries failed (section 11).
 
 ## 2. The shared memory system pauses about 7,995 times a second (measured)
 
@@ -48,7 +52,7 @@ Loads that miss the core's own cache are sometimes held up for an extra 170 bill
 | 6 MB buffer, in the core's own cache | 1.0 |
 | No memory traffic | 2.2 |
 
-I do not know what it is. The period is 32.02 times the usual 3.906 us DRAM refresh interval, which is close to 32 but not equal to it. Regular memory upkeep of some kind is the obvious guess. Periodic traffic from another part of the chip is also possible. Section 11 shows that it hits all addresses alike and is not a rigid timer.
+I do not know what it is. The period is 32.02 times the usual 3.906 us DRAM refresh interval, which is close to 32 but not equal to it. Regular memory upkeep of some kind is the obvious guess. Periodic traffic from another part of the chip is also possible. Section 11 has later results: it behaves like a steady timer that keeps being pushed later.
 
 The independent check found the same 125.084 us with a blind search. It also found that almost all of these stalls add less than about 300 ns.
 
@@ -101,7 +105,7 @@ About half the regulator readings from the standard sensor interface are nonsens
 - **Keep two chatty threads in one cluster.** Passing a cache line costs about 37 to 42 ns inside a cluster and 154 to 206 ns between clusters.
 - **Stay under 8 MB per thread.** Memory latency is 0.9 ns to 128 KB, 5.5 to 7 ns to 8 MB, then 20 ns at 10 MB, 60 ns at 32 MB and 125 ns in main memory.
 - **Do not trust single timings below about 100 ns.** The clock steps by 41.7 ns, and about 16,000 times a second it skips a step or holds one twice (section 1).
-- **Do not check this clock against the watch crystal.** It is locked to that crystal, so the two always agree. Use outside time instead.
+- **Do not check this clock against a 32,768 Hz source on the same Mac.** The counter is forced to follow one, so the two always agree. Use outside time instead.
 - **A flush does not reach memory.** The cache-clean instruction leaves data in the shared cache, so a "flush and reload" test measures that cache.
 - **Do not log CPU energy from an ordinary program.** Use SMC `PSVR` or `PSTR`, which refresh once a second.
 - SSD, 4 KB random read: 83 us typical, 39 us best. Large reads: 6.4 GB/s.
@@ -116,6 +120,9 @@ About half the regulator readings from the standard sensor interface are nonsens
 - I raced the watch crystal against the counter and got a difference of zero. That test could not have shown anything else, because the counter is locked to the same crystal. It is withdrawn, and the two-clock test in section 1 replaces it.
 - I first wrote that all eight core thermometers heat less under matrix maths than under full load. The checker found `Tp0K` did not clearly do so. The reason is that its matrix thread was running on core 6, the core `Tp0K` sits on.
 - I compiled code during the last seconds of heat-map run 3. It may have slightly disturbed the final blocks.
+- I wrote that the gap works as a thermometer, to about 2 C, after one fresh run. A second checker ran six and it failed. My one run was too mild to show this: its sensor stayed between 40 and 69 C.
+- I wrote "two crystals". The data only show two rates with no fixed ratio.
+- I counted pause "steps" of 3 us and more without asking how many a perfectly steady signal would show. In two 100 s runs the fakes gave about 59 and 37, so much of what I counted was noise.
 
 ## 10. Independent check
 
@@ -128,34 +135,62 @@ A second agent tested the four main claims from their description only. It wrote
 | Data-dependent power | Verified | Flipping / zeros = 1.18 on `PSVR`, 0.98 on `PZC0`. All-ones data gave 0.98, so the cost comes from flipping, not from ones. |
 | Matrix-unit thermometers | Partial | `Tp08` and `Tp0S` behave as claimed. `Tp0K` did not fit. Explained and corrected in section 5. |
 
-The two-clock gap was not independently checked, apart from being found in the checker's recordings with my analysis. The thermometer placement test and sections 4, 6, 7 and 8 were not checked either.
+That first round did not check the two-clock gap, apart from finding it in the checker's recordings with my analysis. The thermometer placement test and sections 4, 6, 7 and 8 were not checked.
+
+**Second round, 28 December.** Another agent wrote its own recorders and analysis for two claims, again without opening my code, notes or data. Its log is `verify2/AUDIT_LOG.md`.
+
+| Claim | Verdict | Result |
+|---|---|---|
+| Counter follows floor(n x 46875 / 64) | Verified, small exceptions | Of all 46,875 possible offsets, zero fits best |
+| Therefore two crystals | Does not follow | Two rates with no fixed ratio is what follows |
+| The gap moves with heat | Verified | Seen, with no working predictor |
+| My locked thermometer formula | Failed | 21.5 Hz miss against 7.6 Hz for one constant |
 
 ## 11. Second round, 28 December
 
-**The two clocks work as a thermometer (measured, one fresh run).** The first attempt compared the gap with sensor temperatures directly. The fix is to delay the sensor reading, because the crystals warm more slowly than the sensors.
+### The thermometer failed
 
-The model is: gap in Hz = 152.75 - 1.007 x (sensor `TVV0` in C, passed through a 6 second lag). I chose the sensor and delay out of 3,743 combinations on two processor recordings, then locked every number.
+My formula was: gap in Hz = 152.75 - 1.007 x (sensor `TVV0` in C, passed through a 6 second lag). I chose it from 3,743 combinations, locked it, and it missed one fresh run by 1.82 Hz. I called that measured.
 
-Then I recorded a new run a day later, with loads the model had not seen: memory reads, GPU and Neural Engine.
+The second checker scored the same locked numbers on six new runs. Pooled over the first four, it missed by 21.5 Hz, while guessing one constant missed by 7.6 Hz.
 
-| Way of predicting the gap | Typical miss |
-|---|---|
-| Locked model, 6 s delay | 1.82 Hz |
-| Same sensor, no delay | 3.93 Hz |
-| Always guess the training average | 5.56 Hz |
-| Always guess the run's first value | 12.39 Hz |
+| Runs | Locked formula | One constant |
+|---|---|---|
+| Cool start, processor load only (two runs) | 3.2 and 4.4 Hz | about 8 Hz |
+| With or after GPU load (four runs) | 17 to 34 Hz | 2.5 to 10 Hz |
 
-Turned around, a program that reads only the clock can estimate that delayed temperature to about 2 C. I do not know where `TVV0` sits.
+Under GPU load `TVV0` reached 100 C. The gap fell from 107 to 87 Hz and then climbed to 121 Hz while the sensor was still rising. One sensor with one lag cannot do that.
 
-As I recall, heat-driven clock drift has been used before to identify computers from far away. I have not looked that up.
+A lead, not a result: a formula with two sensors (`TVV0` and `TC41`), locked before two further runs, beat the constant on both (5.2 against 8.0 Hz, and 5.7 against 6.5 Hz). It had failed on the four runs before.
 
-**The memory pause may not be a rigid timer (lead, needs a quiet repeat).** Another agent was compiling and compressing on this Mac during all the recordings below, so some of the movement may be its doing. I tracked the pause's position for 1 to 2 minutes at a time. It stays one sharp beat, but it slides, and sometimes steps by up to 18 us. A plain counter running off either crystal would not do that.
+### The memory pause looks like a steady timer that gets pushed later (lead, fresh run pending)
+
+I repeated the recordings. The first 100 s run was quiet. macOS search indexing started during the second and used one to two cores.
+
+Steps of 6 us or more are real: 26 and 22 in the two runs, against at most 3 and 2 in 200 fake recordings with a perfectly steady beat. The beat is one pulse about 2 us wide, and the whole pulse moves.
+
+I then fitted a model in which the beat slides at one steady rate and sometimes jumps, either way, with a price for each jump. Fake recordings with jumps both ways, only back, or none at all came out as what they were, so the method does not force a direction.
+
+| Recording, no load added | Jumps forward | Jumps back | Slide between jumps |
+|---|---|---|---|
+| `q1` | 30 | 0 | -4.6 ppm |
+| `q2` | 25 | 0 | -4.3 ppm |
+| `idle1` | 24 | 0 | -4.0 ppm |
+
+Counted jumps are 3 us or more. "Forward" means later. They come at irregular times, about one every 3 seconds, with a middle size near 9 us. Bin widths from 25 to 100 ms and three prices per jump all gave no backward jump.
+
+So the picture is a timer that keeps good time and is now and then held up for a few microseconds. My first guess is the memory changing its clock speed. I have not tested that.
+
+I chose this model after seeing `q1` and `q2`. `idle1` was recorded hours earlier and played no part in the choice. The prediction for two fresh runs is written down in `notes/stair_prereg.txt`.
+
+### Other things about the pause
 
 - It hits addresses alike. Address bits 7 to 13 sit inside one memory page, so they are real hardware bits. In two recordings none made a difference beyond chance (largest z = 2.0 over 14 tries). Memory units picked by higher or scrambled bits would not show this way.
-- The steps did not line up with my own probes starting (0.24 of them, against 0.21 by chance).
-- Heavy memory load may stretch the period by a few parts per million (lead). One run showed about 6. A second run with quiet and busy blocks in turn showed a smaller, noisy difference of 1 to 3.
-- **Failed test.** I meant to learn which crystal times the pause by checking whether its drift follows the clock gap. It drifts several ppm by itself, far more than the gap moves, so the test could not decide.
+- **Memory load: the preset test missed (lead).** I had said a load effect would count only at p < 0.01. It came out at p = 0.035 to 0.05, so it does not count. The two load runs also overlapped the indexing.
+- With the jumps taken out, loaded stretches slid 1.4 to 3.2 ppm later than unloaded ones in three runs. The same labels laid over the quiet runs gave +0.2 and -0.6. This is a second look at the same data.
+- Other work on the machine moves the slide. In the three load runs, even stretches without my load slid between -0.2 and +1.6 ppm, against -4.0 to -4.6 on the quieter ones. It could be the timer, or many pushes too small to see.
+- **Which crystal or rate times the pause is still open.** My first test failed because the jumps swamped the drift. With jumps fitted out, the test can be run again.
 
 ## 12. Files
 
-`src/` holds the probes, `notes/` their printed results, `verify/` the independent check. Small data files are in `data/`. The large raw recordings are attached to the GitHub release.
+`src/` holds the probes, `notes/` their printed results, `verify/` and `verify2/` the independent checks. Small data files are in `data/`. The large raw recordings are attached to the GitHub release.

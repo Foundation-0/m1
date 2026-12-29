@@ -1,0 +1,2 @@
+loads 459667934 slow 719025 median 3 ticks, 287 ns per loop
+loads 450835818 slow 784701 median 3 ticks, 293 ns per loop

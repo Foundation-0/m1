@@ -1,0 +1,10 @@
+Written 28 December about 21:18, before recordings q3 and q4 exist.
+
+Claim: with no load added, the beat of the memory pause slides at a steady rate and only ever jumps later.
+Runs: q3, q4 = bin/heart alone for 100 s, started only once no process has used 30% of a core or more for one minute.
+Analysis: src/stair2.py, unchanged.
+Confirmed only if each run shows all three:
+  at least 10 forward jumps of 3 us or more,
+  backward jumps of 3 us or more are at most 1 in 10 of all such jumps,
+  slide between jumps from -5.5 to -3.0 ppm.
+Otherwise not confirmed.

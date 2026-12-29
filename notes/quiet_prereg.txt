@@ -1,0 +1,15 @@
+Written before the recordings, 28 December, after the second checker had finished.
+
+Runs: q1, q2 = bin/heart alone for 100 s. d2, d3 = src/dose.py (quiet and memory-load blocks in turn).
+No other agent working. Load and busiest processes are saved before and after each run.
+
+Test 1, is the pause rigid when the machine is quiet (q1, q2):
+  Count phase steps of 3 us or more with the same detector as src/jumps.py.
+  Control: 200 fake recordings with the same event times and a perfectly steady phase, the scatter
+  around it drawn from the run's own scatter. src/rigid.py.
+  "Rigid" survives if the real count is inside the fake counts and 20 s drift values differ by under 1 ppm.
+  "Steps are real" if the real count is above the largest of the 200 fakes.
+
+Test 2, does memory load stretch the period (d2, d3):
+  Drift in load blocks minus drift in quiet blocks, pooled over both runs.
+  Control: shuffle which blocks are called "load", 100,000 times. Real only if p < 0.01, two-sided.

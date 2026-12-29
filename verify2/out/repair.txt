@@ -1,0 +1,19 @@
+gaps between sensor logs (s): [0.3, 0.3, 0.3]
+
+family A: TVV0 twice (two lags): 40 candidates
+   held-out r1: rmse   9.91   chosen on the other three: (('TVV0', 4), ('TVV0', 60))
+   held-out r2: rmse  15.31   chosen on the other three: (('TVV0', 8), ('TVV0', 120))
+   held-out r3: rmse   2.97   chosen on the other three: (('TVV0', 4), ('TVV0', 45))
+   held-out r4: rmse   4.19   chosen on the other three: (('TVV0', 2), ('TVV0', 90))
+   pooled held-out rmse 9.47  mae 6.04
+   fitted on all four: (('TVV0', 4), ('TVV0', 60)) a=90.2111 b1=-0.4331 b2=0.7037 in-sample rmse 5.51
+
+family B: TVV0 + one other sensor: 5325 candidates
+   held-out r1: rmse   8.69   chosen on the other three: (('TVV0', 4), ('TPD0', 0))
+   held-out r2: rmse  15.48   chosen on the other three: (('TVV0', 12), ('TPD4', 20))
+   held-out r3: rmse   6.68   chosen on the other three: (('TVV0', 6), ('TC22', 30))
+   held-out r4: rmse   3.23   chosen on the other three: (('TVV0', 12), ('TC41', 20))
+   pooled held-out rmse 9.62  mae 6.51
+   fitted on all four: (('TVV0', 12), ('TC41', 20)) a=80.2132 b1=-0.9358 b2=1.5537 in-sample rmse 4.63
+
+constant fitted on the other three runs: pooled held-out rmse 7.98  mae 6.52

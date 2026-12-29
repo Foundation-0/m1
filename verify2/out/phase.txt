@@ -1,0 +1,32 @@
+
+== r1: 478 quarter-second windows; unwrapped slip 11980.7 ticks in 119.8 s = 100.047 Hz
+  step-to-step phase surprise: rms 0.0304 tick, max 0.087; in-window agreement median 0.7882
+  difference between neighbouring windows: rms 0.260 Hz, max 0.81 Hz  (two-sample deviation 7.67e-09)
+  event fraction by distance from the predicted edge (tick; positive = inside):
+    -0.15: 0.147 (n=75145)
+    -0.08: 0.286 (n=74803)
+    -0.05: 0.355 (n=75350)
+    -0.03: 0.401 (n=74427)
+    -0.02: 0.442 (n=75249)
+    -0.01: 0.429 (n=74531)
+    +0.00: 0.508 (n=75145)
+    +0.01: 0.570 (n=74867)
+    +0.02: 0.558 (n=74649)
+    +0.03: 0.604 (n=75625)
+    +0.05: 0.645 (n=75004)
+    +0.08: 0.713 (n=75226)
+    +0.15: 0.857 (n=75319)
+  overall disagreement: 0.2125
+  strongest residual lines (Hz, power / median): [(13935.8, 2831.6), (13936.0, 2556.3), (13936.5, 1740.8), (13937.5, 1129.2), (13937.2, 979.5), (13936.8, 927.0)]
+
+== r2: 480 quarter-second windows; unwrapped slip 12623.7 ticks in 119.8 s = 105.417 Hz
+  step-to-step phase surprise: rms 0.0314 tick, max 0.087; in-window agreement median 0.7835
+  difference between neighbouring windows: rms 0.281 Hz, max 0.86 Hz  (two-sample deviation 8.27e-09)
+
+== r3: 480 quarter-second windows; unwrapped slip 12921.8 ticks in 119.8 s = 107.907 Hz
+  step-to-step phase surprise: rms 0.0315 tick, max 0.101; in-window agreement median 0.7870
+  difference between neighbouring windows: rms 0.226 Hz, max 1.00 Hz  (two-sample deviation 6.67e-09)
+
+== r4: 480 quarter-second windows; unwrapped slip 12510.3 ticks in 119.8 s = 104.470 Hz
+  step-to-step phase surprise: rms 0.0301 tick, max 0.090; in-window agreement median 0.7874
+  difference between neighbouring windows: rms 0.256 Hz, max 0.82 Hz  (two-sample deviation 7.54e-09)

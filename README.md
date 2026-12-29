@@ -2,7 +2,7 @@
 
 Measurements of how one M1 Max laptop chip keeps time, uses memory, spends power and reports temperature.
 Ordinary programs did all of it, without administrator (root) access.
-This repo holds the log, the probe code, the results and a second agent's check, so that you can test or extend them.
+This repo holds the log, the probe code, the results and two rounds of checks by other agents, so that you can test or extend them.
 
 One machine, two days: 27 and 28 December 2026. Start with [LOG.md](LOG.md). Unfinished work is in [OPEN_THREADS.md](OPEN_THREADS.md).
 
@@ -16,20 +16,20 @@ The labels are the ones [LOG.md](LOG.md) uses:
 - **measured**: repeated, with a control that should fail and does.
 - **lead**: seen, plausible, not nailed down.
 
-"Independent check" means a second agent wrote its own probes from a description of the claim.
-It is another Claude model on the same machine, so it may share some habits with the first. Its log is [verify/AUDIT_LOG.md](verify/AUDIT_LOG.md).
+"Independent check" means another agent wrote its own probes from a description of the claim.
+It is another Claude model on the same machine, so it may share some habits with the first. The logs are [verify/AUDIT_LOG.md](verify/AUDIT_LOG.md) (first round) and [verify2/AUDIT_LOG.md](verify2/AUDIT_LOG.md) (second).
 
 | Log | Claim | Label | Independent check |
 |---|---|---|---|
-| 1 | The 24 MHz system counter is set to floor(n x 46875 / 64) at the start of beat n of a 32,768 Hz clock | exact | Partial overall. The rule, the 27/37 split and the period hold |
-| 1 | To stay on that rule, the counter skips or doubles whole ticks, at the predicted rates | measured | Partial: the check found skipped or doubled ticks, which corrected the first description. The log reports no check of the rates |
-| 1 | The two clock rates differ by about 4 parts per million. The log says they are most likely two crystals | measured | **No.** Only the first agent's analysis was run on the checker's recordings |
-| 1 | Heat moves that gap, seen under GPU and processor load | measured | No |
-| 1 | The gap can be read as a thermometer: a locked model, with sensor `TVV0` and a 6 second delay, missed by 1.82 Hz (about 2 C) on a fresh run, against 5.56 Hz for guessing the average | measured, one fresh run | No yet (one is running) |
+| 1 | The 24 MHz system counter is set to floor(n x 46875 / 64) at the start of beat n of a 32,768 Hz clock | measured | Yes, second round: verified, with about 0.5% exceptions |
+| 1 | To stay on that rule, the counter skips or doubles whole ticks, at the predicted rates | measured | Partial: both rounds saw the skips and doubles. The second found each tied to the predicted beat length |
+| 1 | The two rates differ by about 4 parts per million, with no fixed ratio | measured | Yes, second round. "Two crystals", as first written, does not follow |
+| 1 | Heat moves that gap, seen under GPU and processor load | measured | Yes, second round |
+| 1 | **Withdrawn:** reading the gap as a thermometer through sensor `TVV0`. It passed one run and failed six more, missing by 21.5 Hz against 7.6 Hz for one constant | failed | Yes, second round: failed |
 | 2 | Loads from the shared memory system stall in a window that repeats every 125.084 us | measured | Yes, verified. Cause not tested |
 | 2 | The pause hits address bits 7 to 13 alike | measured | No |
-| 2 | The pause is not a rigid timer. It slides and sometimes steps by up to 18 us | lead (needs a repeat on a quiet machine) | No |
-| 2 | Heavy memory load may stretch the pause's period by a few parts per million | lead | No |
+| 2 | The pause behaves like a steady timer that only gets pushed later: 79 jumps forward and none back in three recordings with no load added | lead (fresh run pending) | No |
+| 2 | Memory load and other work move the pause's slide by a few parts per million. The preset load test missed | lead | No |
 | 3 | Flipping data bits costs power that an ordinary program can read (sensor key `PSVR`) | measured | Yes, verified |
 | 3 | macOS seems to hold back its CPU energy counters from ordinary programs | measured | No |
 | 5 | Keys `Tp08` and `Tp0S` follow the matrix maths units of the two fast core clusters | measured | Partial: these two behave as claimed. A third key, `Tp0K`, did not fit (explained in the log) |
@@ -51,8 +51,10 @@ Section 4 of the log is not published yet.
 | `src/` | Probes (`.c`, `.m`, `.s`) and analysis scripts (`.py`) |
 | `notes/` | Printed results from those scripts and probes |
 | `data/` | Small data files and checksums for the large ones |
-| `verify/` | The independent check: code, printed output and its log |
+| `verify/` | The first independent check: code, printed output and its log |
+| `verify2/` | The second check, of the clock claims: code, printed output and its log |
 | [Release `data-2026-12-27`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-27) | Raw recordings, about 600 MB packed and 2 GB unpacked |
+| [Release `data-2026-12-28-round3`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-28-round3) | Later memory-pause recordings (`data/heart` q1, q2, d2, d3) and the second checker's recordings (`verify2/data`). Unpack from the repo root with `zstd -dc round3-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-28`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-28) | Second round: the clock-gap thermometer run (`data/hp2`) and the memory-pause recordings (`data/heart`), recorded while other work ran on the machine. Unpack from the repo root with `zstd -dc round2-recordings.tar.zst \| tar -xf -` |
 
 In `data/smc_keys_*.tsv`, every value that is not a floating-point (`flt`) number reads `redacted`.
@@ -90,6 +92,16 @@ python3 -I -B src/coremap.py                                   # notes/coremap.t
 python3 -I -B src/ramp_an.py data/ramp.bin                     # notes/ramp.txt
 ```
 
+The later pause analysis needs the two 28 December releases unpacked:
+
+```sh
+python3 -I -B src/rigid.py q1 q2                 # real steps against perfectly steady fakes
+python3 -I -B src/stair2.py made:steady made:forward made:eitherway made:backonly q1 q2 idle1
+python3 -I -B src/stair3.py                      # other settings, jump sizes, load against no load
+python3 -I -B src/quiet_more.py                  # preset load test (about a minute)
+python3 -I -B src/stepshape.py                   # does the whole pulse move?
+```
+
 Also `src/clk_an.py data/clk[01].txt`, `src/dram_an.py data/dram_[ab].bin` and `src/dram_fft.py data/dram2.bin`.
 
 The checker's scripts run from inside `verify/`: `an_a.py a0.bin a1.bin`, `an_a2.py a0.bin a1.bin`, `an_a3.py a2.bin a2b.bin`, and `an_a4.py`, `an_b.py`, `an_c.py`, `an_d.py` with no arguments.
@@ -102,7 +114,7 @@ Build from the repo root:
 
 ```sh
 mkdir -p bin data
-for p in beat c2c dram dram2 ebits gaps lat ramp ssdlat swclock tick tickfine; do
+for p in beat c2c dram dram2 ebits gaps heart lat ramp ssdlat swclock tick tickfine; do
   clang -O2 -o bin/$p src/$p.c
 done
 for p in clk smc smcrate; do clang -O2 -o bin/$p src/$p.c -framework IOKit; done
@@ -148,6 +160,6 @@ Two scripts need care:
 
 ## Who did this
 
-Claude Opus 5.6 did the exploration. A Claude Sonnet agent did the independent check. The repo owners asked for the work.
+Claude Opus 5.6 and then Claude Sonnet 5.6 did the exploration. Claude Sonnet agents did the independent checks. The repo owners asked for the work.
 
 No license has been chosen yet.

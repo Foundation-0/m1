@@ -1,43 +1,49 @@
 # Open threads
 
-What is not settled after 27 December 2026. Section numbers refer to [LOG.md](LOG.md).
+What is not settled after 28 December 2026. Section numbers refer to [LOG.md](LOG.md).
 None of this has been searched for in earlier work, so look there before spending long on one.
 
-## a. What causes the 125.084 us memory pause? (sections 2 and 11)
+## a. What causes the 125.084 us memory pause, and what pushes it? (sections 2 and 11)
 
 The pause is measured and was independently verified. Its cause was not tested.
-Section 11 adds leads, not results: the pause hits address bits 7 to 13 alike, it slides and steps rather than ticking like a rigid timer, and heavy memory load may change its period. That second run had other work on the machine, so it needs a quiet repeat.
+Lead: it behaves like a steady timer that only gets pushed later, by a few microseconds, about every 3 seconds.
 
 Next:
 
-1. Repeat the pause recordings on a quiet machine.
+1. Two fresh quiet runs against the prediction in `notes/stair_prereg.txt`.
+2. An independent check of the one-way jumps, with its own recorder and a control that should fail.
+3. See whether jumps line up with memory clock changes. IOReport lists `PMP` channels with `DCS` in their names.
+4. Fit the jumps out and compare the slide with the clock gap, to find which rate times the pause.
 
-Start from `src/dram2.c` and `src/pulse2.py`.
+Start from `src/heart.c`, `src/stair2.py` and `src/rigid.py`.
 
-## b. The two-clock gap has no independent check (section 1)
+## b. What are the two rates? (section 1)
 
-The second agent's recordings gave the same line, but with the first agent's analysis (`src/twoclock_heldout.py`).
-A real check writes its own probe and its own analysis from the description alone, and includes a control that should fail.
-
-## c. Can the clock gap be read as a temperature? (sections 1 and 11)
-
-The locked model (sensor `TVV0`, 6 second delay) missed a fresh run by 1.82 Hz, about 2 C, against 5.56 Hz for guessing the average. Only the first agent has run this, so it is not yet independently checked.
+The gap was independently checked and holds. What makes it is not known.
+"Two crystals" does not follow. Firmware retuning one crystal is not ruled out.
 
 Next:
 
-1. Independent check of the thermometer: a second agent writes its own probes and analysis from the description alone, and includes a control that should fail.
-2. Find out where sensor `TVV0` sits.
+1. Get an outside time source, to say which rate is off and by how much.
+2. Look harder for small steps in the gap, which retuning would leave.
 
-Start from `src/lag.py` and `src/lagscore.py`.
+## c. Can the clock gap give a temperature? (sections 1 and 11)
+
+The one-sensor formula failed. A two-sensor version (`TVV0` and `TC41`), locked before two runs, beat a constant on both after failing on four earlier ones.
+
+Next:
+
+1. Test that two-sensor version, unchanged, on another day. The numbers are in `verify2/out/frozen_repair.json`.
+2. Find out where those sensors sit.
 
 ## d. Which core has `Tp0O`, `Tp0W` and `Tp0a`? (section 5)
 
 `Tp0K` to core 6 is seen directly. The order of the other three, among cores 7 to 9, is a guess.
 `src/coremap.py` fits only cores 2 to 5, so nothing yet settles cores 7 to 9.
 
-## e. Which of the two clocks is off? (section 1)
+## e. Which of the two rates is off? (section 1)
 
 The gap says the rates disagree. It does not say which one is wrong. That needs an outside time source.
 
-**Lead:** the 24 MHz counter is locked to the 32,768 Hz clock. If so, the system's long-term rate follows the watch crystal, and any error in that crystal carries into the counter.
-Comparing the counter with the watch clock cannot reveal it (section 9).
+**Lead:** the 24 MHz counter is forced to follow the 32,768 Hz beat. If so, the system's long-term rate follows that beat, and any error in it carries into the counter.
+Comparing the counter with a 32,768 Hz clock on the same Mac cannot reveal it (section 9).

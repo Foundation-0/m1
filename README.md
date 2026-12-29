@@ -4,6 +4,8 @@ Measurements of how one M1 Max laptop chip keeps time, uses memory, spends power
 Ordinary programs did all of it, without administrator (root) access.
 This repo holds the log, the probe code, the results and four rounds of checks by other agents, so that you can test or extend them.
 
+The illustrated version is at <https://foundation-0.github.io/m1/>. Its files are in `docs/`.
+
 One machine, three days: 27 to 29 December 2026. Start with [LOG.md](LOG.md). Unfinished work is in [OPEN_THREADS.md](OPEN_THREADS.md).
 
 **No search for earlier work was done. Treat every claim here as already known until someone checks.**
@@ -59,6 +61,7 @@ Section 4 of the log is not published yet.
 | `OPEN_THREADS.md` | What to do next |
 | `src/` | Probes (`.c`, `.m`, `.s`) and analysis scripts (`.py`) |
 | `notes/` | Printed results from those scripts and probes |
+| `docs/` | The website: plain HTML, CSS and JavaScript, no build step. `src/site_data.py` makes `docs/data.js`, `src/site_font.py` makes the fonts |
 | `data/` | Small data files and checksums for the large ones |
 | `verify/` | The first independent check: code, printed output and its log |
 | `verify2/` | The second check, of the clock claims: code, printed output and its log |

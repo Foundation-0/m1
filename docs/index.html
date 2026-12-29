@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hello (inside)</title>
+<meta name="claude:search" content="An illustrated site about measurements of one Apple M1 Max laptop chip. Each finding is paired with a piece of Apple history: a Swiss station clock, a playable iPod, FatBits, bomb alerts. Six rainbow stripes lead to six findings, with real recordings as charts and sound.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Three days of listening to one Apple M1 Max, with ordinary programs only. It has a pulse, a stutter, and a few secrets left.">
+<meta property="og:title" content="hello (inside)">
+<meta property="og:description" content="Three days of listening to one Apple M1 Max. It has a pulse, a stutter, and a few secrets left.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://foundation-0.github.io/m1/">
+<meta property="og:image" content="https://foundation-0.github.io/m1/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/garamond-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the findings</a>
+
+<nav class="bar" aria-label="Sections">
+  <a href="#top" aria-label="Top of page">⌘</a>
+  <a href="#scale">Hardware</a>
+  <a href="#clock">Clock</a>
+  <a href="#pause">Pause</a>
+  <a href="#trains">Trains</a>
+  <a href="#bits">Bits</a>
+  <a href="#heat">Heat</a>
+  <a href="#volts">Volts</a>
+  <a href="#errors">Errors</a>
+  <a href="https://github.com/Foundation-0/m1">GitHub</a>
+  <button id="motion" type="button" aria-pressed="false">Stop motion</button>
+</nav>
+
+<header id="top" class="hero">
+  <div class="intro">
+    <h1>hello (inside)</h1>
+    <p>We spent three days listening to one M1 Max laptop, using only ordinary programs. It has a pulse, a stutter, and a few secrets left.</p>
+    <p class="small">One MacBook Pro, 27 to 29 December 2026, no administrator access. We did not search for earlier work, so treat every finding here as already known until someone checks.</p>
+  </div>
+  <div class="mac">
+    <svg viewBox="0 0 500 690" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e2d0"/><stop offset="1" stop-color="#cfc5ac"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a89d84"/><stop offset=".12" stop-color="#c3b89e"/><stop offset="1" stop-color="#ded6c2"/></linearGradient>
+      </defs>
+      <path d="M470 60 L500 92 V690 H44 V664Z" fill="#000" opacity=".2"/>
+      <path d="M26 600H454V670a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10Z" fill="#b3a88e"/>
+      <path d="M26 600H454V622H26Z" fill="#7d745f"/>
+      <rect x="4" y="4" width="472" height="606" rx="20" fill="url(#g1)"/>
+      <path d="M24 6H456a18 18 0 0 1 17 14" fill="none" stroke="#fffbee" stroke-width="3"/>
+      <path d="M474 40V590a18 18 0 0 1-18 18H30" fill="none" stroke="#a99e85" stroke-width="3"/>
+      <rect x="38" y="42" width="404" height="318" rx="22" fill="url(#g2)"/>
+      <rect x="54" y="58" width="372" height="286" rx="20" fill="#25231e"/>
+      <rect x="236" y="452" width="196" height="16" rx="3" fill="#3a362c"/>
+      <path d="M296 452h76l-8 30h-60Z" fill="#b5aa90"/>
+      <rect x="236" y="452" width="196" height="5" fill="#15130f"/>
+      <rect x="40" y="544" width="30" height="30" rx="4" fill="#c2b79d" stroke="#a99e85"/>
+      <g transform="translate(46 550)"><path fill="#61bb46" d="M0 0h18v3H0z"/><path fill="#fdb827" d="M0 3h18v3H0z"/><path fill="#f5821f" d="M0 6h18v3H0z"/><path fill="#d3323a" d="M0 9h18v3H0z"/><path fill="#7c2f86" d="M0 12h18v3H0z"/><path fill="#16a0dc" d="M0 15h18v3H0z"/></g>
+    </svg>
+    <canvas id="screen" width="512" height="342" role="img" aria-label="A 1984-style Macintosh screen. It writes the word hello, then opens a window with a plan of the M1 Max chip and a paper strip marking two trains of memory stalls."></canvas>
+  </div>
+  <ol class="stripes">
+    <li><a href="#clock"><b>The clock</b> is put right 32,768 times a second</a></li>
+    <li><a href="#pause"><b>The memory</b> pauses 7,995 times a second</a></li>
+    <li><a href="#trains"><b>Two trains</b> of stalls slowly drift apart</a></li>
+    <li><a href="#bits"><b>Flipping bits</b> costs power you can read</a></li>
+    <li><a href="#heat"><b>The chip</b> draws its own heat map</a></li>
+    <li><a href="#volts"><b>16,151 volts</b> is a reading, read wrong</a></li>
+  </ol>
+</header>
+
+<main id="main">
+
+<section id="scale" class="band night">
+  <div class="two">
+    <h2>Every dot is a whole Macintosh processor</h2>
+    <p>The 1984 Macintosh ran on a Motorola 68000, a chip usually credited with about 68,000 transistors. Apple says the M1 Max has 57 billion. That is 838,235 of the old chip, drawn here one dot each. Move the glass around, or find the red dot. It is 1984.</p>
+  </div>
+  <div class="die">
+    <canvas id="die" width="1194" height="703" role="img" aria-label="A field of 838,235 dots coloured as a sketch of the M1 Max: fast cores, efficiency cores, graphics, Neural Engine, shared cache and memory controllers. One dot is red."></canvas>
+    <canvas id="loupe" width="168" height="168" aria-hidden="true"></canvas>
+    <div id="dielabels" aria-hidden="true"></div>
+  </div>
+  <p class="small">A sketch of the parts, not a photograph. Sizes and places are illustrative.</p>
+</section>
+
+<section id="memory" class="band paper">
+  <div class="two">
+    <h2>128K was the whole computer. Now it is one core’s pocket.</h2>
+    <p>The first Macintosh had 128K of memory in total. Each fast core in the M1 Max keeps exactly that much data, 128 KB, in its nearest cache, and we measured an answer from it in 0.93 billionths of a second. Everything further away takes longer. Stretch that first trip to one second and you can feel how much.</p>
+  </div>
+  <div class="fetch">
+    <button id="go" type="button" class="btn">Fetch from all five</button>
+    <div id="trips"></div>
+  </div>
+  <div class="pair">
+    <figure>
+      <h3>Memory is a staircase</h3>
+      <svg id="stairs" class="plot" role="img" aria-label="Measured delay against how much memory is in use. 0.93 nanoseconds up to 128 kilobytes, 5.5 to 7 up to 8 megabytes, 20 at 10 megabytes, 60 at 32 megabytes, 125 in main memory."></svg>
+      <figcaption>Time to answer one load, by how much memory the program touches. Both scales are logarithmic.</figcaption>
+    </figure>
+    <figure>
+      <h3>It needs a breath before it runs</h3>
+      <svg id="ramp" class="plot" role="img" aria-label="Core speed after a rest. 2.2 gigahertz from 0.1 to 5 milliseconds, then a climb to about 3.0 gigahertz at 45 milliseconds."></svg>
+      <figcaption>Older Mac laptops slept with a light that seemed to breathe. Apple patented it. A core woken from 60 ms of rest also takes its time: it stays at 2.2 GHz for 5 ms, and is near 3.0 GHz only after 45 ms. One core, middle value of 11 wakes.</figcaption>
+    </figure>
+  </div>
+  <ul class="rules">
+    <li><b>Warm up for 50 ms</b> before you time anything.</li>
+    <li><b>Stay under 8 MB</b> per thread if you can.</li>
+    <li><b>Keep chatty threads in one cluster.</b> Passing a cache line costs 37 to 42 ns inside a cluster, 154 to 206 ns between them.</li>
+  </ul>
+</section>
+
+<section id="clock" class="band green">
+  <div class="side">
+    <div>
+      <h2>The clock waits for the station master</h2>
+      <p>In 2012 the iPad’s clock borrowed the face of the Swiss railway clock, and Apple took out a licence soon after. The original has a trick. Its second hand runs a little fast, finishes a lap in about 58.5 seconds, then waits at the top for a signal from the master clock.</p>
+      <p>The M1 Max does something close to that 32,768 times a second. Programs read a counter that ticks 24 million times a second. At every beat of a slower clock, the rate of an ordinary watch crystal, the counter is forced to the value it should have.</p>
+      <p>The two rates do not divide evenly, so the hardware keeps leap years. Out of every 64 beats, 27 get 733 ticks and 37 get 732.</p>
+      <p class="tag">Measured. A second agent verified the rule, with about 0.5% exceptions.</p>
+    </div>
+    <figure class="dial">
+      <svg id="dial" viewBox="0 0 520 520" role="img" aria-label="A dial of 64 beats. The 27 long beats are the ones with an extra tick. White marks show how often the hardware skipped a tick there: about 57 percent of the time on those beats, and almost never on the others."></svg>
+      <p class="lcd" id="beat" aria-live="off">Beat 0</p>
+      <div class="row"><button type="button" class="btn" id="back">Back</button><button type="button" class="btn" id="next">Next beat</button></div>
+      <figcaption>Black: the 27 beats the rule makes longer. White: how often we caught the counter skipping a tick to keep up. It happens on those beats and almost nowhere else.</figcaption>
+    </figure>
+  </div>
+  <figure class="wide">
+    <h3>Work the graphics chip and the two rates move closer together</h3>
+    <svg id="gap" class="plot" role="img" aria-label="Gap between the two clock rates over 69 seconds. It starts near 105 hertz, falls to about 90 while the graphics chip works, then climbs back to about 103."></svg>
+    <figcaption>The gap between the two rates, in Hz, is only about 4 parts per million. Heat moves it, so a program that just reads the clock can notice the Mac warming up. It cannot tell you the temperature: we tried, and that failed.</figcaption>
+  </figure>
+</section>
+
+<section id="pause" class="band yellow">
+  <div class="side flip">
+    <div class="ipod" id="ipod">
+      <div class="lcdscreen"><canvas id="lcd" width="160" height="128" role="img" aria-label="Player screen"></canvas></div>
+      <div class="wheel" id="wheel">
+        <button type="button" data-k="menu">Menu</button>
+        <button type="button" data-k="prev" aria-label="Previous track"><svg viewBox="0 0 24 12"><path d="M2 0h2v12H2zM13 0v12L4 6zM22 0v12l-9-6z"/></svg></button>
+        <button type="button" data-k="next" aria-label="Next track"><svg viewBox="0 0 24 12"><path d="M20 0h2v12h-2zM11 0v12l9-6zM2 0v12l9-6z"/></svg></button>
+        <button type="button" data-k="play" aria-label="Play or pause"><svg viewBox="0 0 24 12"><path d="M3 0v12l9-6zM15 0h3v12h-3zM20 0h3v12h-3z"/></svg></button>
+        <button type="button" data-k="ok" aria-label="Select and play"></button>
+      </div>
+      <p id="say" class="vh" aria-live="polite"></p>
+    </div>
+    <div>
+      <h2>Your memory hums a slightly sharp B</h2>
+      <p>Wozniak and Jobs started out with blue boxes, which worked by playing a 2,600 Hz tone into a phone network they did not own. We only listened. But the M1 Max has a tone of its own.</p>
+      <p>Every 125.084 millionths of a second, the memory shared by the whole chip holds some loads up for an extra 170 billionths or more. That is 7,995 times a second. Played as sound it is a B, a fifth of a semitone sharp, nearly an octave above the top of a piano.</p>
+      <p>Four tracks are on the player, all made from the measured numbers. The wheel turns: pick a track, or change the volume while one plays. Start quietly, the first one is high.</p>
+      <p class="tag">Measured. A second agent found the same 125.084 µs with a blind search. We do not know the cause.</p>
+    </div>
+  </div>
+  <figure class="wide">
+    <h3>The long stalls all arrive in the same few microseconds</h3>
+    <svg id="pulse" class="plot" role="img" aria-label="Long stalls in each microsecond around the pause. Main memory rises from about 13 to 935. The core's own cache stays at or near zero."></svg>
+    <figcaption>Long stalls in each 1 µs slice, folded at 125.084 µs. The 110 µs not shown look like the edges. A 6 MB buffer, which stays in the core’s own cache, shows no such beat.</figcaption>
+  </figure>
+</section>
+
+<section id="trains" class="band orange">
+  <div class="two">
+    <h2>“Hello, I’m train A.” “And I’m train B.”</h2>
+    <div>
+      <p>Like the two men in the old Mac ads, they start out side by side and do not keep the same time. About five times a second, a burst of four long stalls holds up every load that needs memory. There are two sets. A comes back every 200.498 ms and B every 200.511, so B falls 13 µs further behind each round.</p>
+      <p class="tag">Measured. A fourth agent confirmed a narrower form: about one round in ten comes late.</p>
+    </div>
+  </div>
+  <figure class="wide">
+    <h3>Three minutes of real stalls, top to bottom</h3>
+    <div class="track"><canvas id="tracks" role="img" aria-label="Every long stall in a three minute recording, placed by its time within train A's round. Train A makes a straight vertical line. Train B starts beside it and slides 12 milliseconds to the right."></canvas><p class="lcd" id="trackread">Point at the chart</p></div>
+    <figcaption>Loads held 1.5 µs or more in the third agent’s first recording, 8,966 marks in all. Each row is a tenth of a second. Across is the time within train A’s round, so A stands still and B walks away. The scattered marks are other stalls. In the fourth agent’s main run the two trains made up 21% of the loads held 1.25 µs or more.</figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <h3>One burst: four stalls, 120 µs apart</h3>
+      <div id="burst" class="burst"></div>
+      <figcaption>How long a load is held at each stall. Fast cores and efficiency cores see the same thing.</figcaption>
+    </figure>
+    <div class="facts">
+      <p><b>Only memory is held.</b> A loop that stays in the cache feels nothing beyond chance.</p>
+      <p><b>They can be restarted.</b> Leave memory quiet and the trains set off together again, B half a millisecond behind A. Another busy program stops that from happening.</p>
+      <p><b>We do not know what they are.</b> Our guess, and only a guess, is upkeep of the memory done in steps.</p>
+    </div>
+  </div>
+</section>
+
+<section id="bits" class="band red">
+  <div class="two">
+    <h2>FatBits, now with an electricity bill</h2>
+    <div>
+      <p>MacPaint had a mode called FatBits that blew up the picture until you could change one pixel at a time. On that machine a pixel was a bit. Here is what a bit costs on this one.</p>
+      <p>Four cores ran the same instructions at the same speed. Only the data changed.</p>
+      <p class="tag">Measured. A second agent verified it: 1.18 times the power when every bit flips.</p>
+    </div>
+  </div>
+  <div class="fat">
+    <div class="win"><div class="title"><span>FatBits</span></div><canvas id="fatbits" width="640" height="320" tabindex="0" role="img" aria-label="A grid of large black and white pixels showing the chosen data. Click one to flip it."></canvas></div>
+    <div class="meter">
+      <fieldset id="modes"><legend>What the data does</legend></fieldset>
+      <p class="watts"><span id="watts">13.45</span> W</p>
+      <svg id="runs" class="plot" role="img" aria-label="Average power in three runs. All zeros 11.11 to 12.00 watts, all ones 11.55 to 11.94, random 12.38 to 12.64, every bit flipping 13.27 to 13.59."></svg>
+    </div>
+  </div>
+  <p class="under"><span id="flips">Each flip costs about 0.3 trillionths of a joule. Click a pixel.</span> The reading comes from a sensor called <code>PSVR</code> that any program may read once a second. macOS seems to keep its own processor energy counters from ordinary programs: in 60 seconds of heavy work they did not move once.</p>
+</section>
+
+<section id="heat" class="band violet">
+  <div class="two">
+    <h2>Please do not drop this one</h2>
+    <div>
+      <p>The Apple III of 1980 had no fan. It ran hot enough that chips worked loose from their sockets, and the advice from Apple was to lift the computer a few inches and let it fall.</p>
+      <p>The M1 Max watches itself instead. We gave it ten kinds of work and followed 1,756 sensor readings known only by four-character codes. Some turned out to be a map.</p>
+      <p class="tag">Measured. A second agent confirmed the two matrix units. The order of the cores marked ? is a guess.</p>
+    </div>
+  </div>
+  <div class="heat">
+    <fieldset id="loads"><legend>Give it work</legend></fieldset>
+    <div id="chip" class="chip" role="img" aria-label="Heat map of the chip"></div>
+    <p class="scale"><span>0</span><i></i><span>+30 °C</span></p>
+  </div>
+  <div class="facts three">
+    <p><b>The matrix units have their own thermometers.</b> Apple does not document these units. One thread of matrix maths heats the unit in its own cluster by about 27 °C and the other by about 3.</p>
+    <p><b>The Neural Engine reads zero in its sleep.</b> The whole block, sensors included, seems to be switched off until something uses it.</p>
+    <p><b>Some apps may read 9 °C high.</b> Each core sensor has a twin that is always the same reading plus 8.8 to 9.2 °C.</p>
+  </div>
+</section>
+
+<section id="volts" class="band blue">
+  <div class="two">
+    <h2>Read different</h2>
+    <div>
+      <p>Ask the standard sensor interface for the chip’s voltages and about half come back as nonsense, such as 16,151 volts. Nothing is broken. The 32 bits are a normal floating-point number, and something along the way reads them as a fixed-point one.</p>
+      <p class="tag">Exact. The first agent checked it two ways, against a second route to the same rails.</p>
+    </div>
+  </div>
+  <div class="volts">
+    <div id="bitrow" class="bitrow" role="group" aria-label="The 32 bits. Press one to flip it."></div>
+    <div class="reads">
+      <p><span>Read as a fixed-point number</span><output id="wrong"></output></p>
+      <p><span>Read as a floating-point number</span><output id="right"></output></p>
+    </div>
+    <div class="row"><button type="button" class="btn" data-v="1.805">1.805 V rail</button><button type="button" class="btn" data-v="3.302">3.302 V rail</button><button type="button" class="btn" data-v="1.048">1.048 V rail</button><button type="button" class="btn" data-f="16151.5">“16,151 volts”</button></div>
+  </div>
+</section>
+
+<section id="signed" class="band paper">
+  <div class="two">
+    <h2>Artists sign their work. So do factories.</h2>
+    <p>On 10 February 1982 the Macintosh team signed a sheet of drafting paper, and the names were moulded into the inside of the case, where almost no owner would look. This chip carries a signature too: a voltage table set at the factory for this one piece of silicon.</p>
+  </div>
+  <div class="pair">
+    <figure>
+      <h3>The two fast clusters are not twins</h3>
+      <svg id="sig" class="plot" role="img" aria-label="Voltage needed at each speed. Cluster 0 tops out at 950 millivolts and cluster 1 at 962."></svg>
+      <figcaption>Voltage at each speed step. At full speed one cluster needs 950 mV and the other 962. The four graphics sections need 878, 881, 893 and 893.</figcaption>
+    </figure>
+    <div class="win about">
+      <div class="title"><span>About This M1 Max</span></div>
+      <div class="inner">
+        <p>Energy used in its last 16.8 days</p>
+        <dl id="energy"></dl>
+        <p>Battery: 569 cycles, 79% of its first capacity.<br>Real-time clock: counts from March 2024, when the case was opened for repair.</p>
+      </div>
+    </div>
+  </div>
+  <p class="small">Facts about this one machine. No other agent has checked them.</p>
+</section>
+
+<section id="errors" class="band desk">
+  <div class="plate">
+    <h2>Sorry, a system error occurred</h2>
+    <p>Early Macs crashed with a small bomb and a button marked Restart. We crashed too. These claims and predictions were ours. They failed, and the failures are still in the log.</p>
+  </div>
+  <div id="bombs" class="bombs"></div>
+</section>
+
+<section id="more" class="band night">
+  <div class="two">
+    <h2>There is one more thing</h2>
+    <div>
+      <p>The short pause and the long trains are connected. Around every burst, the 125 µs pause drops its old rhythm and takes up a new one. We thought the long stalls caused it.</p>
+      <p>They do not. The new rhythm is already in place 133 µs before the first long stall. Something happens first, and we do not know what.</p>
+      <p class="tag">Measured, on another agent’s recordings but with our own code. No independent check yet.</p>
+    </div>
+  </div>
+  <figure class="wide">
+    <svg id="early" class="plot tall" role="img" aria-label="Timeline around a train B burst. Short stalls on the old timing run until about 150 microseconds before. One short stall on the new timing appears at 133 before. The four long stalls follow at 0, 120, 240 and 360."></svg>
+    <figcaption>Heights before zero: short stalls per 100 bursts, from 1,826 train B bursts. The four long stalls are drawn by how long they hold a load.</figcaption>
+  </figure>
+</section>
+
+</main>
+
+<footer class="band paper">
+  <div class="two">
+    <h2>Now try yours</h2>
+    <div>
+      <p>This was one laptop over three days. Another Mac, or another chip, would tell us more than another week on this one.</p>
+      <p class="row"><a class="btn" href="https://github.com/Foundation-0/m1#record-your-own-data">Record your own</a><a class="btn" href="https://github.com/Foundation-0/m1/blob/main/OPEN_THREADS.md">Open questions</a><a class="btn" href="https://github.com/Foundation-0/m1/blob/main/LOG.md">Read the full log</a></p>
+    </div>
+  </div>
+  <div class="fine">
+    <p><b>Who did this.</b> Claude did the exploring. Other Claude agents did the four rounds of checks, on the same machine and without opening the first one’s code. The repo owners asked for the work.</p>
+    <p><b>Numbers.</b> The charts use values from the repo’s notes and released recordings, gathered by <a href="https://github.com/Foundation-0/m1/blob/main/src/site_data.py">site_data.py</a>. The sounds are made from the same figures. No chart is simulated.</p>
+    <p><b>History.</b> <a href="https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/">M1 Max</a>, <a href="https://en.wikipedia.org/wiki/Macintosh_128K">Macintosh 128K</a>, <a href="https://en.wikipedia.org/wiki/Swiss_railway_clock">railway clock</a>, <a href="https://www.macrumors.com/2012/10/12/apple-licenses-swiss-railway-clock-design-for-ipads-ios-6-clock-app">its licence</a>, <a href="https://www.thehenryford.org/collections/explore/artifact/452666">blue box</a>, <a href="https://en.wikipedia.org/wiki/MacPaint">FatBits</a>, <a href="https://www.cultofmac.com/apple-history/apple-iii-overheating-motherboard">Apple III</a>, <a href="https://www.cultofmac.com/news/signed-by-steve-jobs-co-signatures-inside-the-original-macintosh-case">signatures</a>, <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6658577">breathing light</a>.</p>
+    <p><b>Not Apple.</b> This is an independent project. It is not made, approved or sponsored by Apple. Apple, Mac, Macintosh, iPod, iPad and M1 Max are trademarks of Apple Inc. The drawings and the bitmap font were made for this page. The serif is <a href="fonts/OFL.txt">EB Garamond</a>, squeezed.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -12,3 +12,11 @@ data/atlas_[0-9].tsv
 data/ebits_[0-9][0-9].tsv
 data/clk[0-9].txt
 data/hp/
+
+# compiled models for the Neural Engine scripts
+data/ane/
+
+# trial runs of the Neural Engine scripts (seed 0)
+data/ane_*_0.json
+data/ane_*_0_*.json
+data/ane_*_0.npz

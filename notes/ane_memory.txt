@@ -1,0 +1,63 @@
+=== First set, seeds 101 to 103, scripts as of commit 1368128 ===
+$ python3 -B src/ane_memory.py limit 101
+data between two layers, in MiB: largest size that stays and smallest that does not
+  112 channels, width  96: every other piece goes out from 0.984-1.005, every piece from 1.887-1.907   (pieces out of 5: 0.0, 2.0, 2.0, 5.0)
+  160 channels, width  64: every other piece goes out from 0.996-1.016, every piece from 1.855-1.875   (pieces out of 5: 0.0, 2.0, 3.0, 5.0)
+   48 channels, width 256: every other piece goes out from 0.984-1.008, every piece from 1.945-1.969   (pieces out of 5: 0.0, 2.0, 2.0, 5.0)
+   80 channels, width 160: every other piece goes out from 0.977-1.001, every piece from 1.855-1.880   (pieces out of 5: 0.0, 2.0, 2.0, 5.0)
+other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them
+$ python3 -B src/ane_memory.py packed 101
+8 layers, 1024 channels, 8x8 picture, 16.8 MB of 16-bit weights, run back to back
+  16 bit                reads 1.04 of the 16-bit size,   565 us, 1.00 times as fast, 30.7 GB/s
+  8 bit                 reads 0.54 of the 16-bit size,   347 us, 1.63 times as fast, 26.0 GB/s
+  4 bit                 reads 0.29 of the 16-bit size,   396 us, 1.43 times as fast, 12.6 GB/s
+  4 bit, blocks of 32   Core ML used the processor instead
+  table of 256 values   reads 0.55 of the 16-bit size,   332 us, 1.70 times as fast, 26.8 GB/s
+  table of 64 values    reads 0.42 of the 16-bit size,   306 us, 1.85 times as fast, 21.4 GB/s
+  table of 16 values    reads 0.30 of the 16-bit size,   782 us, 0.72 times as fast,  6.4 GB/s
+  table of 4 values     reads 0.16 of the 16-bit size,   306 us, 1.85 times as fast,  8.4 GB/s
+  table of 2 values     reads 0.10 of the 16-bit size,   353 us, 1.60 times as fast,  4.6 GB/s
+  a quarter zeros       reads 0.86 of the 16-bit size,   507 us, 1.11 times as fast, 28.2 GB/s
+  half zeros            reads 0.61 of the 16-bit size,   364 us, 1.55 times as fast, 27.3 GB/s
+  three quarters zeros  reads 0.35 of the 16-bit size,   276 us, 2.05 times as fast, 20.9 GB/s
+  90% zeros             reads 0.20 of the 16-bit size,   237 us, 2.39 times as fast, 13.9 GB/s
+other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them
+
+=== Second set, seeds 201 to 203, scripts as of commit 44b2a4f ===
+$ python3 -B src/ane_memory.py packed 201
+8 layers, 1024 channels, 8x8 picture, 16.8 MB of 16-bit weights, run back to back
+  16 bit                reads 1.04 of the 16-bit size,   567 us, 1.00 times as fast, 30.5 GB/s
+  8 bit                 reads 0.54 of the 16-bit size,   340 us, 1.67 times as fast, 26.1 GB/s
+  4 bit                 reads 0.29 of the 16-bit size,   274 us, 2.07 times as fast, 17.2 GB/s
+  4 bit, blocks of 32   Core ML used the processor instead
+  table of 256 values   reads 0.54 of the 16-bit size,   322 us, 1.76 times as fast, 27.6 GB/s
+  table of 64 values    reads 0.42 of the 16-bit size,   298 us, 1.90 times as fast, 22.4 GB/s
+  table of 16 values    reads 0.29 of the 16-bit size,   276 us, 2.05 times as fast, 17.1 GB/s
+  table of 4 values     reads 0.16 of the 16-bit size,   297 us, 1.91 times as fast,  8.9 GB/s
+  table of 2 values     reads 0.10 of the 16-bit size,   340 us, 1.67 times as fast,  4.8 GB/s
+  a quarter zeros       reads 0.86 of the 16-bit size,   477 us, 1.19 times as fast, 29.6 GB/s
+  half zeros            reads 0.60 of the 16-bit size,   361 us, 1.57 times as fast, 27.5 GB/s
+  three quarters zeros  reads 0.35 of the 16-bit size,   271 us, 2.09 times as fast, 21.2 GB/s
+  90% zeros             reads 0.20 of the 16-bit size,   225 us, 2.52 times as fast, 14.8 GB/s
+other programs on the engine: 0 runs thrown away and repeated, 1 s spent waiting for them
+
+=== Fourth set, seed 401, scripts as of commit a75cd48 ===
+$ python3 -B src/ane_memory.py size 401
+8x8 picture, 1x1 layers, back to back. Time for a request in us: best of five rounds (middle one)
+   8 layers of  512 channels,  4.2 MB: 16 bit 671 (713) | 8 bit 519 (538), 1.29x | 4 bit 232 (464), 2.89x | table of 16 values 236 (472), 2.84x | half zeros 252 (523), 2.66x
+   4 layers of  768 channels,  4.7 MB: 16 bit 714 (765) | 8 bit 428 (493), 1.67x | 4 bit 459 (466), 1.56x | table of 16 values 321 (520), 2.23x | half zeros 517 (531), 1.38x
+  32 layers of  512 channels, 16.8 MB: 16 bit 614 (1137) | 8 bit 585 (1004), 1.05x | 4 bit 267 (863), 2.30x | table of 16 values 516 (817), 1.19x | half zeros 609 (1086), 1.01x
+   8 layers of 1024 channels, 16.8 MB: 16 bit 543 (1582) | 8 bit 917 (1066), 0.59x | 4 bit 848 (874), 0.64x | table of 16 values 824 (849), 0.66x | half zeros 1041 (1083), 0.52x
+   8 layers of 1536 channels, 37.7 MB: 16 bit 925 (935) | 8 bit 579 (660), 1.60x | 4 bit 426 (1472), 2.17x | table of 16 values 834 (1345), 1.11x | half zeros 637 (682), 1.45x
+other programs on the engine: 0 runs thrown away and repeated, 3 s spent waiting for them
+
+=== Fifth set, seed 402, scripts as of commit f6601dc ===
+$ python3 -B src/ane_memory.py size 402
+8x8 picture, 1x1 layers, three requests in flight. Time for each request in us, middle of ten rounds.
+Then the speed against 16 bit, and how often a round beats a 16-bit round
+   8 layers of  512 channels,  4.2 MB: 16 bit 324 | 8 bit 271, 1.19x, 79% | 4 bit 281, 1.15x, 75% | table of 16 values 284, 1.14x, 73% | half zeros 251, 1.29x, 92%
+   4 layers of  768 channels,  4.7 MB: 16 bit 295 | 8 bit 243, 1.22x, 75% | 4 bit 263, 1.12x, 78% | table of 16 values 279, 1.06x, 70% | half zeros 255, 1.16x, 71%
+  32 layers of  512 channels, 16.8 MB: 16 bit 559 | 8 bit 391, 1.43x, 100% | 4 bit 291, 1.92x, 100% | table of 16 values 334, 1.68x, 100% | half zeros 417, 1.34x, 90%
+   8 layers of 1024 channels, 16.8 MB: 16 bit 534 | 8 bit 380, 1.40x, 97% | 4 bit 327, 1.63x, 90% | table of 16 values 356, 1.50x, 100% | half zeros 410, 1.30x, 100%
+   8 layers of 1536 channels, 37.7 MB: 16 bit 898 | 8 bit 586, 1.53x, 100% | 4 bit 486, 1.85x, 100% | table of 16 values 469, 1.91x, 100% | half zeros 605, 1.49x, 100%
+other programs on the engine: 0 runs thrown away and repeated, 6 s spent waiting for them

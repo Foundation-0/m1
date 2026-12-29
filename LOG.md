@@ -1,4 +1,4 @@
-# Inside one M1 Max: expedition log, 27 and 28 December 2026
+# Inside one M1 Max: expedition log, 27 to 29 December 2026
 
 Machine: MacBook Pro 16-inch, M1 Max (MacBookPro18,2), 64 GB, 4 TB, macOS 27.2.1. No root was used. Camera and microphone were not used. During the exploration nothing left the machine.
 
@@ -7,7 +7,7 @@ How to read the labels:
 - **Exact**: checked with whole-number arithmetic.
 - **Measured**: repeated, with a control that should fail and does.
 - **Lead**: seen, plausible, not nailed down.
-- No search of earlier work was done, by request. "New to me" is not "new to the world".
+- No search of earlier work was done, by request, except for the Neural Engine (section 12). "New to me" is not "new to the world".
 
 Code is in `src/`, raw recordings in `data/`, printed results in `notes/`.
 
@@ -176,6 +176,19 @@ That first round did not check the two-clock gap, apart from finding it in the c
 | Restart after 2.5 s of quiet, not after 2 s | Failed as written | Restarts after 250 ms were seen. The restart and the second-program control hold |
 | A short stall about every 125.08 us | Verified | 125.0826 us |
 | Train A moves it and train B does not | Failed | Every burst restarts it |
+
+**Fifth round, 29 December.** A fifth agent got eight claims about the Neural Engine (section 12) and wrote its own runner, models and predictor. Its log is `verify5/AUDIT_LOG.md`.
+
+| Claim | Verdict | Result |
+|---|---|---|
+| The adding rule | Verified | 0 wrong of 472,000 outputs, matmul, convolution and linear. Six altered rules all failed. Bias and one-channel-each layers not tested |
+| Background priority is slower, and long work gives way | Verified | 4.6 and 4.8 times. A short request took 3.7 to 3.8 ms behind "utility" work, 9.6 to 9.9 at equal priority. It did not read the clock |
+| Requests every 20 ms take 3 times as long or more | Narrowed | 5.0 times for a 1.55 ms request, 2.4 to 2.5 for a 10.3 ms one. A busy graphics chip removes most of it |
+| Channels go in blocks of 32 | Narrowed | Output channels do. Input channels do not |
+| Switches off after about 6 s | Verified | Between 5.8 and 6.05 s. The next request takes 46 to 50 ms |
+| About 2 MiB of its own memory | Verified | Pieces start to go out at 1,024 KiB, all of them from 1,984 or 2,048 |
+| Squeezed weights | Bytes verified | 8 bit reads 0.53 to 0.54, 4 bit 0.31. Its 8-bit network ran slower, one request at a time |
+| Layers sent to the processor | Verified | From Core ML's plan. It did not run them |
 
 ## 11. Second round, 28 December
 
@@ -359,6 +372,210 @@ Twelve of the 20 windows are loaded, so the contrast is weak by design. The clai
 - **Memory load: the preset test missed (lead).** I had said a load effect would count only at p < 0.01. It came out at p = 0.035 to 0.05, so it does not count. The two load runs also overlapped macOS search indexing.
 - With the jumps taken out, stretches with memory load slid 1.4 to 3.2 ppm later than stretches without, in three runs. The same labels laid over quiet runs gave +0.2 and -0.6. This is a second look at the same data.
 
-## 12. Files
+## 12. The Neural Engine, 29 December
 
-`src/` holds the probes, `notes/` their printed results, `verify/`, `verify2/`, `verify3/` and `verify4/` the independent checks. Small data files are in `data/`. The large raw recordings are attached to the GitHub release.
+The Neural Engine is the part of the chip built for neural networks. This Mac has one, with 16 cores. Apple calls the type `h13g`.
+Programs cannot talk to it directly. They hand a network to Core ML, Apple's library, and Core ML decides which part of the chip runs each step.
+
+All of this used ordinary Core ML calls, without root, on networks I made with random weights. Numbers go in and out as 16-bit floating point (float16).
+
+I explored first, then wrote pass marks (`notes/ane_prereg.txt`) and ran each test on new random seeds. There were six sets. **Nine of the tests failed their marks.** They are listed at the end of this section. Scripts are `src/ane_*.py`, results `notes/ane_*.txt`.
+
+### How it adds (exact, on 2,224,704 fresh outputs)
+
+A layer that multiplies and adds works in three steps:
+
+1. Each product is rounded to a whole number of steps of 1/65,536. Halves round away from zero.
+2. The steps are added as whole numbers, one input channel at a time.
+3. The total is rounded to float16, again with halves away from zero.
+
+There are three special cases:
+
+- If the exponents of the two factors add up to -17 or less, the product counts as 0.
+- If a product or the running total reaches 32,768 in size, the total becomes infinite and stays so, even if later numbers would have brought it back.
+- If an infinite product then meets an infinite product or total of the other sign, the result is 0 and stays 0.
+
+**A plain sum over channels is different.** 4096 and then 1,024 ones gives 5120 in a layer with weights, which is right, and 5116 in a `reduce_sum`. I have not worked out the rule for `reduce_sum`.
+
+Plain adding and multiplying of two arrays do not use the steps. They round the exact answer once, with halves away from zero. That matched all of another 50,331,648 fresh outputs. Only my own script has checked this part.
+
+I wrote this rule in whole-number arithmetic (`src/ane_rule.py`) and compared it with the engine bit by bit, over 14 kinds of layer: several kernel sizes, matmul, linear, bias, large numbers and tiny ones. In the fresh runs it was wrong on none of 2,224,704 outputs.
+
+A second script that shares no code found 0 wrong in the 4,860 saved outputs of these layers. Three rival rules (no special case for small products, halves to even, products cut off instead of rounded) were all wrong somewhere.
+
+**What this means in practice:**
+
+| Sum | Right answer | Neural Engine | Processor | Graphics |
+|---|---|---|---|---|
+| 4096 + 1 - 4096 | 1 | 1 | 0 | 1 |
+| 200 x 200 | 40,000 | infinity | 40,000 | 40,000 |
+| 1,020 x 0.25 | 255 | 255 | 255 | 255 |
+
+- Long sums do not lose small numbers next to big ones.
+- Products below about 0.0000076 vanish, however many there are. Because of the first special case, some up to 0.00003 vanish too. Adding 1,024 copies of a tiny number gives a staircase where the graphics chip gives a straight line.
+- Keep totals well under 32,768. float16 itself goes up to 65,504, so a network that is fine elsewhere can overflow here.
+- In layers fed small numbers, only 1 or 2% of outputs matched the correctly rounded answer. With numbers near 1 it was 97%.
+
+### Speed and clock (measured)
+
+**Top speed.** Kept busy, each added layer ran at 5.89 and 6.02 trillion multiply-adds a second in two shapes. That is 96% and 98% of 4,096 multiply-adds a cycle at 1500 MHz. Counting the multiply and the add separately it is 12 trillion a second. Apple's figure for the M1 is 11 trillion operations.
+
+**The clock moves in steps.** The firmware's table lists six speeds: 300, 540, 780, 1020, 1260 and 1500 MHz. I sent requests without pause from a cold start and turned the time between finished requests into a clock speed, fitting one fixed cost per network (0.25 to 0.29 ms).
+
+In two fresh shapes 79% and 62% of steady stretches fell within 2% of a listed speed. Of 1,000 made-up tables of six speeds, 0 and 3 did as well (p = 0.001 and 0.004). I never saw 300 MHz this way.
+
+**The pace of requests sets the clock.** The same request, an eight-layer network:
+
+| Sent | Time for each |
+|---|---|
+| Back to back | 1.29 ms |
+| Every 2 ms | 1.54 ms |
+| Every 5 ms | 3.84 ms |
+| Every 10 ms | 6.00 ms |
+| Every 20 ms | 6.29 ms |
+| Every 33 ms | 6.40 ms |
+| Every 100 ms | 6.64 ms |
+
+So a benchmark that runs back to back flatters an app that sends 30 requests a second, here about five times.
+
+The penalty shrinks as requests grow, because the clock climbs during a long one. The independent check found 5.0 times for a request of 1.55 ms and 2.4 to 2.5 times for one of 10.3 ms.
+
+- **A busy neighbour helps.** One request every 20 ms took 6.25 ms alone, 5.34 with one processor core busy and 1.67 with the graphics chip busy, in five rounds of five. Why is not known.
+- **Two requests in flight help the clock climb.** With a 12-layer network it reached near full speed in 67 ms instead of 186. The engine still runs one request at a time. With shorter requests I saw no gain.
+- **Background priority is slow.** A layer took 4.86 times as long as at normal priority, even back to back. 1500 / 300 is 5, so the clock probably stays at its lowest speed. "Utility" priority ran at full speed.
+
+**Slow is cheaper (measured, one run).** These are readings of the chip's own energy counter, which is Apple's estimate and not a meter. It changes only every 5 to 11 minutes, so each row covers one gap between changes. The load was a 32-layer network, back to back.
+
+| Priority | Time for each request | Power | Energy for one multiply-add |
+|---|---|---|---|
+| Normal | 4.64 ms | 6.53 W | 1.20 pJ |
+| Background | 22.16 ms | 0.55 W | 0.48 pJ |
+
+A pJ is a trillionth of a joule. The background run used 0.40 of the energy for the same work. The firmware's table gives 550 mV at 300 MHz and 884 mV at 1500, and energy should go roughly as voltage squared, which predicts 0.39. I wrote that down first. It is a second sign that background work runs at 300 MHz. Switched on with almost nothing to do, the engine used under a thousandth of a watt by the same counter.
+
+### Sleep and waking (measured)
+
+The engine switches itself off 5.7 to 5.8 s after its last request. The first request after that took 38.6 ms (36.5 to 43.4). The independent check got 46 to 50 ms with its own network. After 3 s of rest, still switched on, it took 8.8 ms.
+
+### Feeding it
+
+**Output channels go in blocks of 32 (lead).** The time for a layer climbs in steps. 36 channels cost about as much as 64, so nearly half the work is wasted.
+
+From 20 channels up every run fits this, but it missed its marks in all three tests, the last by a hair (15.4% against 15%). Smaller layers are uneven. Sixteen channels cost as much as 32 with a 7x7 kernel (616 against 609 us) and 0.63 as much with 5x5. Eight cost less with both.
+
+My layers had as many channels going in as coming out. The independent check varied them apart: time jumps every 32 output channels and rises smoothly with input channels. It narrowly missed its own mark too (a step of 0.65 where 0.70 was needed).
+
+**Kernel size hardly matters (lead: one run, which missed its mark).** With 64 channels, kernels from 2x2 to 13x13 ran at 86 to 103% of 4,096 multiply-adds a cycle. 1x1 ran at 68%. There was no sign of the usual shortcut for 3x3 kernels (Winograd), which would show as well over 100%. Layers that treat each channel on its own are far less efficient: 5% of the top speed at 3x3, 17% at 7x7 and 56% at 13x13.
+
+**It has about 2 MB of its own memory (measured).** I raised the size of the data passed between layers and counted bytes on the way to shared memory. Below about 1 MiB nothing went out. From 0.98 to 1.02 MiB every other piece did, and from 1.86 to 1.97 MiB every piece. That fits a 2 MiB store that must hold a layer's input and output together. Four shapes agreed.
+
+**Squeezed weights cut the reading, all kinds (measured).** Bytes read, as a share of the 16-bit size, for a network of 16.8 MB:
+
+| 16 bit | 8 bit | 4 bit | Table of 16 values | Table of 4 | Half zeros | 90% zeros |
+|---|---|---|---|---|---|---|
+| 1.04 | 0.54 | 0.29 | 0.29 | 0.16 | 0.60 | 0.20 |
+
+Weights of 4 bits with a scale for each block of 32 went to the processor instead.
+
+**They also save time (measured).** These are networks of 1x1 layers on a tiny picture, so reading weights is most of the work. Speed against 16 bit:
+
+| Network | 8 bit | 4 bit | Table of 16 values | Half zeros |
+|---|---|---|---|---|
+| 8 layers of 512 channels, 4.2 MB | 1.19 | 1.15 | 1.14 | 1.29 |
+| 4 layers of 768, 4.7 MB | 1.22 | 1.12 | 1.06 | 1.16 |
+| 32 layers of 512, 16.8 MB | 1.43 | 1.92 | 1.68 | 1.34 |
+| 8 layers of 1,024, 16.8 MB | 1.40 | 1.63 | 1.50 | 1.30 |
+| 8 layers of 1,536, 37.7 MB | 1.53 | 1.85 | 1.91 | 1.49 |
+
+In the two small networks the order was less reliable: comparing rounds pair by pair, 16 bit won 8 to 30% of the time. A network that is mostly arithmetic has less to gain.
+
+This took three tries. With one request at a time these networks are too short to keep the clock up, and the same test gave anything from 0.5 to 2.9 times. The independent check, timing one at a time, saw its 8-bit network run slower. Three requests in flight gave steady times.
+
+### Refusals and detours (measured)
+
+I put 66 kinds of layer between convolutions and read Core ML's plan. The engine took 46. These 20 went to the processor: `sin`, `cos`, `tan`, `asin`, `sinh`, `reduce_prod`, `cumsum`, `argmax`, `argsort`, `topk`, `gather`, `gather_along_axis`, `band_part`, `mod`, and convolutions of 14x14, 15x15 and 17x17, with and without shared channels. A 13x13 kernel is fine.
+
+Each trip to the processor and back costs about 0.16 ms (0.12 to 0.18). A network with 16 such steps took twice as long.
+
+Core ML can also move a whole small network to the processor when you asked for the engine, without an error. Read `MLComputePlan`, or watch the engine's own counters.
+
+### Sharing (measured)
+
+- 1, 2, 4 and 8 threads got 711, 736, 737 and 731 requests a second. More threads do not help.
+- A short request took 2.1 ms with the engine to itself. Behind another program's long ones (17.7 ms each) it took 9.9 to 11.6 ms.
+- With the long ones marked "utility" the short one took 3.5 to 3.6 ms. That is far less than one long request, so the engine must put long work aside partway.
+- Marking the long ones "background" is worse for both. The short one took 15.7 to 15.9 ms.
+
+### Loading (measured)
+
+The first load of a model costs about 60 ms plus 4.3 ms for each MB of weights, because Core ML compiles it for the engine. Loading again takes about 10 ms, or 17 to 24 ms from a new program. Moving the file to another place loses most of that saving.
+
+### Whole networks (measured, one run)
+
+Milliseconds for one request. The networks have the usual shapes and random weights. The first number is back to back (best of three rounds), the second is 30 times a second.
+
+| Network | Neural Engine | Graphics | Processor |
+|---|---|---|---|
+| ResNet-50, one 224x224 picture | 1.67 / 6.72 | 9.77 / 10.30 | 6.44 / 12.23 |
+| Text network, 128 words | 1.10 / 5.09 | 5.64 / 8.43 | 3.31 / 13.74 |
+| Text network, 512 words | 7.04 / 17.60 | 5.09 / 15.54 | 11.85 / 13.30 |
+
+At 512 words sent 30 times a second, the processor was quickest. The graphics chip was also drawing the screen, and its times moved between runs.
+Writing the text network's linear layers as convolutions, a common tip, changed the engine's time by 5% at most back to back.
+
+### Advice for running networks on it
+
+1. Measure at the pace your app will use. Back-to-back times mislead.
+2. Batch requests up, or keep two in flight.
+3. Do not run them from a background thread if anyone is waiting. If nobody is, it takes five times as long for 40% of the engine's energy. Use "utility" for long work that should give way.
+4. Before a request that must be quick, send a throwaway one. After 6 s of quiet the engine is off.
+5. Use output channel counts that are multiples of 32.
+6. Keep the data between layers under 1 MiB where you can.
+7. If a network is mostly weights, store them in 8 or 4 bits, or prune them. Check afterwards that it still runs on the engine.
+8. Scale sums to stay under 32,768, and products above 0.00003.
+9. Check the plan for layers sent to the processor, and gather them at the start or the end.
+10. Keep the compiled model in one place.
+
+### Compared with earlier work
+
+This is the only part of the log where I looked. [notes/ane_prior_work.md](notes/ane_prior_work.md) has the sources. The fullest is a 2026 paper by S. H. Bryngelson ([arXiv 2606.22283](https://arxiv.org/abs/2606.22283)).
+
+**Already known, and seen again here:** the 2 MB of memory, one request at a time, overflow at 32,768, infinity minus infinity giving 0, refusal of kernels over 13, and small tables and zeros saving traffic.
+
+**Both right, for different operations.** He reports that sums are rounded in groups of four, so that 4096 and 1,024 ones give 5116. A plain sum over channels gives 5116 here too. In layers with weights I found whole steps of 1/65,536, one channel at a time, and 5120.
+
+**Different here:**
+
+| Subject | Bryngelson | This Mac |
+|---|---|---|
+| Rounding of ties | To even (one case tested) | Away from zero |
+| 8-bit weights | No saving in traffic | Read 0.54 of the bytes |
+| Clock | One speed, about 1.14 GHz | Steps up to 1500 MHz |
+| First request after sleep | About 260 ms (one report) | 38.6 ms |
+| 3x3 shortcut | The compiler uses it | No sign of it in the timing |
+
+Different macOS versions or routes to the engine may explain some of these. That paper used private calls, and I used Core ML.
+
+I found no earlier source for the rule in full, for the background slowdown or for the six seconds. That is not proof that there is none.
+
+### Independent check
+
+A fifth agent tested eight of these claims from a description, with its own code. It confirmed five and narrowed two. For squeezed weights it confirmed the bytes and not the time. The table is in section 10.
+### What failed
+
+1. **The first adding rule.** It missed 3 of 2,028,096 outputs from layers that multiply and add. In each, infinity had met infinity of the other sign. I added that case and passed on new seeds.
+2. **Clock steps, first try.** The marks asked for more than the noise allowed (56% and 49% of spacings where 60% was needed).
+3. **Channel groups, three times.** The clock was still climbing in the first. I had also claimed that 16 channels make a smaller block. The second and third missed as described above.
+4. **Sleep, first try.** My guard against other programs took the wake-up for one and threw away the request I wanted.
+5. **Squeezed weights, twice.** First one of twelve kinds was timed at a low clock. Then a test over five sizes gave 0.59 times the speed where 1.2 was needed, for the same reason. The repair keeps three requests in flight.
+6. **Kernel sizes.** 1x1 ran at 68% where 75% was needed, and 2x2 at 103% where 102% was the most allowed. I did not run it again.
+
+These are tests 1, 2, 4, 8 and 10 of the first set, D and E of the second, I of the third and J of the fourth. The timings in G, which passed, had the same weakness, so I use only its byte counts.
+
+### Limits
+
+One Mac and one macOS version. Clock speeds are worked out from timing, not read from a sensor. Other programs use the engine now and then. My scripts watch the engine's own interrupt counter and throw such runs away, but a quiet one could slip through.
+
+## 13. Files
+
+`src/` holds the probes, `notes/` their printed results, `verify/` and `verify2/` to `verify5/` the independent checks. Small data files are in `data/`. The large raw recordings are attached to the GitHub release.

@@ -1,0 +1,132 @@
+=== First set, seeds 101 to 103, scripts as of commit 1368128 ===
+$ python3 -B src/ane_arith.py 101
+seed 101. "rule wrong on" should be 0
+1x1, numbers near 1                   65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  97.44% | no skip rule 100.00% | halves to even 98.54% | products cut off 95.19%
+1x1, small numbers                    65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer   1.58% | no skip rule 16.80% | halves to even 99.82% | products cut off 7.59%
+1x1, tiny weights                     65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer   2.13% | no skip rule 24.89% | halves to even 99.91% | products cut off 7.34%
+1x1, large, some overflow             65536 outputs,  20082 infinite | rule wrong on 1 | correctly rounded answer  70.18% | no skip rule 100.00% | halves to even 100.00% | products cut off 100.00%
+1x1, 512 channels                     32768 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  75.24%
+1x1 with bias                         65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  11.07%
+3x3                                   24192 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  38.01%
+3x3, stride 2                         24384 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.09%
+5x5                                   15872 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  36.69%
+7x7                                   15616 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.65%
+3x3, one channel at a time           129024 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.47%
+matmul of two inputs                  65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.67%
+linear, fixed weights                 40960 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.87%
+plain add, size 1.0                 4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  89.36%
+plain multiply, size 1.0            4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  99.82%
+plain add, size 0.01                4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  89.36%
+plain multiply, size 0.01           4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  91.98%
+TOTAL: rule wrong on 1 of 17453248 engine outputs
+other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them
+$ python3 -B src/ane_arith.py 102
+seed 102. "rule wrong on" should be 0
+1x1, numbers near 1                   65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  97.28% | no skip rule 100.00% | halves to even 98.35% | products cut off 94.91%
+1x1, small numbers                    65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer   1.46% | no skip rule 16.67% | halves to even 99.95% | products cut off 7.61%
+1x1, tiny weights                     65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer   1.95% | no skip rule 24.73% | halves to even 99.94% | products cut off 7.37%
+1x1, large, some overflow             65536 outputs,  16656 infinite | rule wrong on 0 | correctly rounded answer  75.05% | no skip rule 100.00% | halves to even 100.00% | products cut off 100.00%
+1x1, 512 channels                     32768 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  74.07%
+1x1 with bias                         65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  11.36%
+3x3                                   24192 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.48%
+3x3, stride 2                         24384 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.97%
+5x5                                   15872 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  38.14%
+7x7                                   15616 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  38.61%
+3x3, one channel at a time           129024 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  38.55%
+matmul of two inputs                  65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.61%
+linear, fixed weights                 40960 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.25%
+plain add, size 1.0                 4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  89.38%
+plain multiply, size 1.0            4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  99.82%
+plain add, size 0.01                4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  89.34%
+plain multiply, size 0.01           4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  91.96%
+TOTAL: rule wrong on 0 of 17453248 engine outputs
+other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them
+$ python3 -B src/ane_arith.py 103
+seed 103. "rule wrong on" should be 0
+1x1, numbers near 1                   65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  97.57% | no skip rule 100.00% | halves to even 98.47% | products cut off 95.35%
+1x1, small numbers                    65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer   1.59% | no skip rule 17.85% | halves to even 99.67% | products cut off 7.32%
+1x1, tiny weights                     65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer   2.13% | no skip rule 22.95% | halves to even 99.96% | products cut off 7.47%
+1x1, large, some overflow             65536 outputs,  17920 infinite | rule wrong on 2 | correctly rounded answer  73.30% | no skip rule 100.00% | halves to even 100.00% | products cut off 100.00%
+1x1, 512 channels                     32768 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  74.53%
+1x1 with bias                         65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  11.82%
+3x3                                   24192 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  38.64%
+3x3, stride 2                         24384 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  38.15%
+5x5                                   15872 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  36.95%
+7x7                                   15616 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.46%
+3x3, one channel at a time           129024 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  33.60%
+matmul of two inputs                  65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  38.10%
+linear, fixed weights                 40960 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.29%
+plain add, size 1.0                 4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  89.36%
+plain multiply, size 1.0            4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  99.82%
+plain add, size 0.01                4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  89.36%
+plain multiply, size 0.01           4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  91.97%
+TOTAL: rule wrong on 2 of 17453248 engine outputs
+other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them
+
+=== Second set, seeds 201 to 203, scripts as of commit 44b2a4f ===
+$ python3 -B src/ane_arith.py 201
+seed 201. "rule wrong on" should be 0
+1x1, numbers near 1                   65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  97.37% | no skip rule 99.98% | halves to even 98.45% | products cut off 95.04%
+1x1, small numbers                    65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer   1.49% | no skip rule 16.30% | halves to even 99.95% | products cut off 7.62%
+1x1, tiny weights                     65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer   1.86% | no skip rule 24.04% | halves to even 99.86% | products cut off 7.39%
+1x1, large, some overflow             65536 outputs,  18286 infinite | rule wrong on 0 | correctly rounded answer  72.69% |     0 finite where the true sum is infinite | no skip rule 100.00% | halves to even 100.00% | products cut off 100.00%
+1x1, large, many infinite products    65536 outputs,  52122 infinite | rule wrong on 0 | correctly rounded answer  30.93% |  3329 finite where the true sum is infinite | no skip rule 100.00% | halves to even 100.00% | products cut off 100.00%
+1x1, 512 channels                     32768 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  74.59%
+1x1 with bias                         65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  11.34%
+3x3                                   24192 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.72%
+3x3, stride 2                         24384 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.88%
+5x5                                   15872 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  36.71%
+7x7                                   15616 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  38.03%
+3x3, one channel at a time           129024 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  36.88%
+matmul of two inputs                  65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.71%
+linear, fixed weights                 40960 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.36%
+plain add, size 1.0                 4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  89.37%
+plain multiply, size 1.0            4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  99.82%
+plain add, size 0.01                4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  89.35%
+plain multiply, size 0.01           4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  91.98%
+TOTAL: rule wrong on 0 of 17518784 engine outputs
+other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them
+$ python3 -B src/ane_arith.py 202
+seed 202. "rule wrong on" should be 0
+1x1, numbers near 1                   65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  97.37% | no skip rule 100.00% | halves to even 98.49% | products cut off 95.03%
+1x1, small numbers                    65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer   1.42% | no skip rule 16.70% | halves to even 99.91% | products cut off 7.54%
+1x1, tiny weights                     65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer   2.04% | no skip rule 24.55% | halves to even 99.61% | products cut off 7.29%
+1x1, large, some overflow             65536 outputs,  19830 infinite | rule wrong on 0 | correctly rounded answer  70.54% |     0 finite where the true sum is infinite | no skip rule 100.00% | halves to even 100.00% | products cut off 100.00%
+1x1, large, many infinite products    65536 outputs,  52761 infinite | rule wrong on 0 | correctly rounded answer  30.94% |  2724 finite where the true sum is infinite | no skip rule 100.00% | halves to even 100.00% | products cut off 100.00%
+1x1, 512 channels                     32768 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  74.07%
+1x1 with bias                         65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  11.54%
+3x3                                   24192 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  38.33%
+3x3, stride 2                         24384 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  38.02%
+5x5                                   15872 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.99%
+7x7                                   15616 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.97%
+3x3, one channel at a time           129024 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.68%
+matmul of two inputs                  65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  38.16%
+linear, fixed weights                 40960 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.57%
+plain add, size 1.0                 4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  89.36%
+plain multiply, size 1.0            4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  99.82%
+plain add, size 0.01                4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  89.37%
+plain multiply, size 0.01           4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  91.95%
+TOTAL: rule wrong on 0 of 17518784 engine outputs
+other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them
+$ python3 -B src/ane_arith.py 203
+seed 203. "rule wrong on" should be 0
+1x1, numbers near 1                   65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  97.40% | no skip rule 99.99% | halves to even 98.43% | products cut off 95.21%
+1x1, small numbers                    65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer   1.70% | no skip rule 17.94% | halves to even 99.66% | products cut off 7.59%
+1x1, tiny weights                     65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer   2.11% | no skip rule 25.17% | halves to even 99.93% | products cut off 7.46%
+1x1, large, some overflow             65536 outputs,  18726 infinite | rule wrong on 0 | correctly rounded answer  72.01% |     0 finite where the true sum is infinite | no skip rule 100.00% | halves to even 100.00% | products cut off 100.00%
+1x1, large, many infinite products    65536 outputs,  53988 infinite | rule wrong on 0 | correctly rounded answer  31.12% |  2864 finite where the true sum is infinite | no skip rule 100.00% | halves to even 100.00% | products cut off 100.00%
+1x1, 512 channels                     32768 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  74.67%
+1x1 with bias                         65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  10.73%
+3x3                                   24192 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  38.29%
+3x3, stride 2                         24384 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.93%
+5x5                                   15872 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  36.90%
+7x7                                   15616 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.17%
+3x3, one channel at a time           129024 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  36.30%
+matmul of two inputs                  65536 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.61%
+linear, fixed weights                 40960 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  37.45%
+plain add, size 1.0                 4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  89.38%
+plain multiply, size 1.0            4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  99.83%
+plain add, size 0.01                4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  89.33%
+plain multiply, size 0.01           4194304 outputs,      0 infinite | rule wrong on 0 | correctly rounded answer  91.97%
+TOTAL: rule wrong on 0 of 17518784 engine outputs
+other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them

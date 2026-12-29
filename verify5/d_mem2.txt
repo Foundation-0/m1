@@ -1,0 +1,13 @@
+d2 piece_KiB=960 plan=ios18.conv=ANE rd_per_piece=3.64 wr_per_piece=1.04
+d2 piece_KiB=1088 plan=ios18.conv=ANE rd_per_piece=6.41 wr_per_piece=4.03
+d2 piece_KiB=1856 plan=ios18.conv=ANE rd_per_piece=6.38 wr_per_piece=4.02
+d2 piece_KiB=1984 plan=ios18.conv=ANE rd_per_piece=9.28 wr_per_piece=8.02
+d3 piece_KiB=960 plan=ios18.conv=ANE rd_per_piece=1.36 wr_per_piece=1.03
+d3 piece_KiB=1088 plan=ios18.conv=ANE rd_per_piece=4.33 wr_per_piece=4.03
+d3 piece_KiB=1856 plan=ios18.conv=ANE rd_per_piece=4.39 wr_per_piece=4.02
+d3 piece_KiB=1984 plan=ios18.conv=ANE rd_per_piece=5.17 wr_per_piece=4.02
+d3 piece_KiB=1024 rd_per_piece=4.36 wr_per_piece=4.03
+d3 piece_KiB=2048 rd_per_piece=8.18 wr_per_piece=8.02
+d3 piece_KiB=2112 rd_per_piece=8.17 wr_per_piece=8.01
+d3 piece_KiB=2304 rd_per_piece=8.15 wr_per_piece=8.01
+d3 piece_KiB=2560 rd_per_piece=8.14 wr_per_piece=8.01

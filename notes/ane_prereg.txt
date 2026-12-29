@@ -1,0 +1,109 @@
+Neural Engine: marks set before the fresh runs. Written 29 December 2026, before any run with a seed above 100.
+
+Everything so far was exploratory, on seed 0. The fresh runs use new random weights and inputs, and new layer shapes where a shape could matter.
+Each test runs once. If another program interrupts a run, the script throws that run away and says so. A test that crashes for a reason
+unrelated to its claim may be run again, and the log will say so.
+
+ 1. Adding rule. ane_arith.py with seeds 101, 102 and 103. Pass: the rule is wrong on 0 outputs, every one of the 17 kinds of layer ran on the
+    engine, and each of the three rival rules is wrong on some outputs. One wrong output fails it. ane_rule_check.py, which shares no code,
+    must also find 0 wrong in the saved outputs, under -I -B, -I -O -B and -I -B -W error.
+ 2. Clock steps. ane_clock.py steps, on 64 channels 56x72 kernel 7 and on 32 channels 104x144 kernel 7, seed 101. Pass: at least 60% of
+    steady spacings lie within 2% of a table speed, and chance p is 0.01 or less against 1000 made-up tables. Both shapes must pass.
+ 3. Top speed. ane_clock.py peak, same shapes and seed. Pass: each added layer runs at 90 to 101% of 4096 multiply-adds a cycle at 1500 MHz.
+ 4. Channel groups. ane_clock.py width, channel list 2, kernel 5, seed 101. Pass: "groups of 32, or one of 16" misses by at most 15%, and
+    every other rule misses by more than that.
+ 5. Pace. ane_clock.py pace, 32 channels 104x144 kernel 7, seed 101. Pass: a request sent every 20 ms takes at least 3 times as long as the same
+    request sent back to back.
+ 6. Neighbours. ane_clock.py near, same shape and seed. Pass: with the graphics processor busy, the same request every 20 ms takes less than
+    half the time it takes alone, in at least 4 of 5 rounds.
+ 7. Queue. ane_clock.py queue, same shape and seed, 12 layers. Pass: two requests in flight reach near full speed sooner than one in at least
+    8 of 10 pairs.
+ 8. Switching off. ane_power.py 101. Pass: the engine switches off 5 to 6.5 s after the last request in all tries, and the first request after
+    that takes at least 25 ms, against less than 20 ms after 3 s of rest.
+ 9. Memory. ane_memory.py limit 101. Pass: for all four shapes, every other piece of data starts to go out between 0.95 and 1.05 MiB, and every
+    piece between 1.75 and 2.0 MiB.
+10. Squeezed weights. ane_memory.py packed 101. Pass: bytes read, as a share of the 16-bit size, are 0.50 to 0.60 for 8 bit, 0.25 to 0.33 for
+    4 bit, and lower for every step from 256 to 2 table values and from a quarter to 90% zeros. Each of these is also faster than 16 bit.
+11. Operations. ane_use.py ops 101. Pass: the same list of operations leaves the engine as in the exploratory run, and convolutions stop at 13x13.
+12. Detours. ane_use.py detour 101. Pass: the middle cost of a trip to the processor and back is 100 to 220 us.
+13. Sharing. ane_use.py share 101. Pass: 2, 4 and 8 threads give at most 15% more requests a second than one. A short request waits less than half
+    as long when the long requests behind it are marked "utility" as when both are marked the same, in every run.
+14. Loading. ane_use.py load 101. Pass: the first load costs 3 to 7 ms for each MB of weights, and loading again takes less than 20 ms at every size.
+
+Whole networks (ane_use.py nets) are reported as measured, with no mark.
+
+
+SECOND SET, written 29 December after the first set was scored and before any run with a seed above 200.
+
+First set: tests 3, 5, 6, 7, 9, 11, 12, 13 and 14 passed. Tests 1, 2, 4, 8 and 10 failed. The output is in notes/ane_*.txt under "First set".
+ 1 failed on the claim. Three of 52 million outputs were wrong: an infinite total had met an infinite product of the opposite sign. The rule now
+   says 0 for that case, found on seed 0 with made-to-order sums.
+ 2 failed on noise: one spacing jitters by more than the 2% window. In the second run the engine also never started slow.
+ 4 failed because the clock moved during the test (some layers came out over 100% busy). At background priority the clock stays at its lowest speed.
+   Measured that way, the "one smaller block of 16" vanishes. The claim is now plain groups of 32.
+ 8 failed because my guard against other programs took the wake-up for one and measured the next request instead.
+10 failed because one of the twelve kinds was timed while the clock was low.
+
+Fresh runs, each once, on new seeds and shapes:
+ A. Adding rule. ane_arith.py with seeds 201, 202 and 203, now with a layer where thousands of sums meet two infinite products. Pass: 0 wrong, all 18
+    kinds of layer on the engine, every rival rule wrong somewhere, and ane_rule_check.py also finds 0 wrong in all three Python modes.
+ B. Clock steps. ane_clock.py steps, 64 channels 48x80 kernel 7 and 32 channels 112x136 kernel 7, seed 201. A run counts only if the first request
+    after a rest takes at least twice as long as one at full speed. Pass: p of 0.01 or less for both.
+ C. Ends of the clock. ane_clock.py ends, 64 channels 56x72 kernel 7, seed 201. Pass: a layer at background priority takes 4.75 to 5.25 times as long as
+    at normal priority, and "utility" is within 5% of normal.
+ D. Channel groups. ane_clock.py width, channel list 2, kernel 5, seed 201. Pass: no layer over 102% busy, "groups of 32" misses by at most 15%, and
+    every other rule misses by more than 30%.
+ E. Kernel sizes. ane_clock.py kernel, 64 channels 48x144, seed 201. Pass: every ordinary kernel from 1x1 to 13x13 runs at 75 to 102% of 4096
+    multiply-adds a cycle, so no kernel shows a shortcut such as Winograd's. One channel each at 3x3 is under 15%.
+ F. Switching off. ane_power.py 201. Pass: as test 8.
+ G. Squeezed weights. ane_memory.py packed 201, best of four rounds. Pass: as test 10.
+
+ H. Energy, added before any energy run. ane_energy.py 201. The firmware's table gives 550 mV at 300 MHz and 884 mV at 1500 MHz. Energy per operation
+    should go roughly as voltage squared, which predicts a ratio of 0.387, with leakage pushing it up because the slow run takes 5 times as long.
+    Pass: energy per multiply-add at background priority is 0.33 to 0.60 of that at normal priority.
+
+
+THIRD SET, written 29 December after the second set was scored and before any run with a seed above 300.
+
+Second set: A, B, C, F and G passed. D and E failed.
+ D failed because layers of 8 and 16 channels cost less than a full group of 32 at kernel 5 (at kernel 7, 16 cost the same as 32). From 20 channels
+   up every layer fitted, but that is a claim made after seeing the data.
+ E failed narrowly: 1x1 ran at 68% where at least 75% was needed, and 2x2 at 103% where at most 102% was allowed. It was not run again.
+ I. Channel groups from 20 up. ane_clock.py width, channel list 3 (20 to 100), kernel 3, seed 301. Pass: "groups of 32" misses by at most 15%, and
+    every other rule misses by more than 15%.
+
+Third set: I failed by a hair. "Groups of 32" missed by 15.4% where 15% was the most allowed. "Groups of 16" missed by 15.9%.
+Energy: H passed, with a ratio of 0.400.
+
+
+FOURTH SET, written 29 December after the independent check and before any run with a seed above 400.
+
+The checker's 8-bit model ran slower than its 16-bit one (0.375 against 0.286 ms). It had 4.2 MB of weights. Mine had 16.8 MB and ran 1.67 times faster.
+ J. Size. ane_memory.py size 401. Pass: 8-bit weights are at least 1.2 times as fast as 16-bit ones in all three networks with 16.8 MB or more, and
+    not faster (1.05 times at most) in both networks with 4.2 MB.
+    Before any timing the script stopped: Core ML sent the network of 2 layers of 1,024 channels to the processor. I put 4 layers of 768 (4.7 MB)
+    in its place and kept the marks.
+
+ J failed. The 8-layer network of 1,024 channels ran 0.59 times as fast with 8 bits, and one small network ran 1.67 times as fast. The best and
+ middle rounds differed by up to three times: these requests are so short that the clock never settled. That also casts doubt on the timings
+ of tests 10 and G, which ran the same way, and on the checker's.
+
+FIFTH SET, written after J and before any run with seed 402. On seed 0, three requests in flight kept the timings far steadier.
+ K. Size again. ane_memory.py size 402, now with three requests in flight and ten rounds. Pass: in all three networks with 16.8 MB or more,
+    8-bit weights are at least 1.15 times as fast by the middle round, and at least 90% of 8-bit rounds beat a 16-bit round. The other kinds and
+    the two small networks are reported with no mark.
+
+ K passed: 8-bit weights were 1.43, 1.40 and 1.53 times as fast, and 100%, 97% and 100% of their rounds beat a 16-bit round.
+
+
+SIXTH SET, written 29 December after review and before any run with seed 302.
+
+The review found that the kernel 7 result for 16 channels had no recording. It came from a trial run (seed 0) that was never committed.
+ L. Small counts at kernel 7. ane_clock.py width, channel list 2, kernel 7, seed 302. Pass: a layer of 16 channels takes at least 0.90 of the time
+    of a layer of 32. At kernel 5 (seed 201) it took 0.63. The time for 8 channels is reported with no mark.
+
+ L passed: 616 us for 16 channels against 609 for 32, a ratio of 1.01. Eight channels took 203 us, so they are cheaper at kernel 7 as well as 5.
+
+Correction, after review. "52 million outputs" above counts plain add and multiply, which do not use the adding rule. The layers that multiply and
+add had 2,028,096 outputs in the first set (3 wrong) and 2,224,704 in the second (none wrong). Plain add and multiply had 50,331,648 in each (none
+wrong). ane_rule_check.py covers only the layers that multiply and add.

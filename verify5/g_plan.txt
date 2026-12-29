@@ -1,0 +1,15 @@
+g_sin ios18.sin=CPU 
+g_cos ios18.cos=CPU 
+g_cumsum ios16.cumsum=CPU 
+g_topk ios18.topk=CPU 
+g_argsort argsort=CPU ios18.cast=CPU 
+g_gather ios18.gather=CPU 
+g_reduce_prod ios16.reduce_prod=CPU 
+g_band_part band_part=CPU 
+g_relu ios18.relu=CPU 
+g_conv7 ios18.conv=CPU 
+g_conv11 ios18.conv=ANE 
+g_conv13 ios18.conv=ANE 
+g_conv14 ios18.conv=CPU 
+g_conv15 ios18.conv=CPU 
+g_conv17 ios18.conv=CPU 

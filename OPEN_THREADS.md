@@ -5,12 +5,12 @@ None of this has been searched for in earlier work, so look there before spendin
 
 ## a. What are the memory stall trains, and why do they restart the pause? (sections 2 and 11)
 
-Two trains of four stalls repeat about every 200.5 ms. Each burst restarts the short stall that comes every 125.083 us. What the trains are is not known.
+Two trains of four stalls repeat about every 200.5 ms. Around each burst the short stall that comes every 125.083 us takes a new timing, already in place 133 us before the first long stall. What the trains are is not known.
 
 Next:
 
 1. Find what the trains are. See whether they change with heat, memory speed, or GPU loading. Look for the same periods in IOReport's `PMP` channels with `DCS` in their names.
-2. Find what the 7.8 us offset is, and why A's offset is less tight than B's.
+2. Find what starts a burst, 133 us or more before its first long stall. Explain the offsets from the new timing (7.35 and 8.5 us), the extra stall 113 us before train B, and why A's offset is less tight than B's.
 3. Explain the large jumps that the burst times do not account for (about a third or more of them).
 4. Look at the other held loads (about 79%). See whether any of them restart the short stall too.
 5. Find what decides how long memory must be quiet before the trains restart.
@@ -19,7 +19,7 @@ Next:
 8. Record the third check's two missing load runs: `verify3/run_scored.sh S4 S5`.
 9. Try another Mac or chip.
 
-Start from `src/bursts.c`, `src/comb_reset.py` and `verify4/`.
+Start from `src/bursts.c`, `src/comb_reset.py`, `src/handover_v4.py` and `verify4/`.
 
 ## b. What are the two rates? (section 1)
 

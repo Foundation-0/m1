@@ -1,0 +1,9 @@
+  after s1: bursts A 391, B 488
+  after s2: bursts A 601, B 726
+  after s4: bursts A 674, B 803
+  after s5: bursts A 879, B 1054
+P13a train A: -133 us load in 43% of 879 bursts -> PASS
+P13a train B: -133 us load in 51% of 1054 bursts -> PASS
+320 B bursts for the grid test. Old-grid loads per 100 bursts per 30 us: -120..0 0.55; -600..-180 10.49; -420..-180 10.62; -600..-420 10.31
+P13b: ratio 0.05 -> PASS
+P13c: ratio 1.03 -> PASS

@@ -1,0 +1,8 @@
+P12, written 29 Dec before computing. Question: at what point of a burst does the 125 us stall take
+its new phase? Use the second burst of each round (train B, 2.5 to 60 ms after train A), only where
+the old and new grids differ by more than 4 us. Old grid: A start - 8.5 us + n*125.0826. New grid:
+B start - 7.35 us + n*125.0826. A slow load (0.29 to 1.25 us) is "on" a grid within 1 us of it
+(chance 1.6%). Third check's four recordings, pooled.
+P12a: from 1000 us to 500 us before B the old grid holds 5 times the share of the new one.
+P12b: from 480 us to 2000 us after B the new grid holds 5 times the share of the old one.
+Exploratory, no mark: the four 120 us windows of the burst itself, and the two just before it.

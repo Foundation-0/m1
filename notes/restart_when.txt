@@ -1,0 +1,16 @@
+1826 B bursts used
+   -3000 to -2000 us from burst start:    9173 slow loads; on old grid  48.1%, on new grid   0.8%
+   -2000 to -1000 us from burst start:   10098 slow loads; on old grid  47.9%, on new grid   0.7%
+   -1000 to  -500 us from burst start:    4945 slow loads; on old grid  49.0%, on new grid   0.5%
+    -500 to  -240 us from burst start:    2610 slow loads; on old grid  45.3%, on new grid   1.1%
+    -240 to  -120 us from burst start:    1930 slow loads; on old grid  28.4%, on new grid  35.2%
+    -120 to     0 us from burst start:    1247 slow loads; on old grid   2.2%, on new grid   0.4%
+       0 to   120 us from burst start:    1885 slow loads; on old grid   1.9%, on new grid   0.5%
+     120 to   240 us from burst start:    1977 slow loads; on old grid   1.5%, on new grid   0.0%
+     240 to   360 us from burst start:    1887 slow loads; on old grid   1.4%, on new grid   0.0%
+     360 to   480 us from burst start:    1526 slow loads; on old grid   1.0%, on new grid   2.8%
+     480 to  1000 us from burst start:    5483 slow loads; on old grid   0.7%, on new grid  58.9%
+    1000 to  2000 us from burst start:   10170 slow loads; on old grid   0.9%, on new grid  51.9%
+    2000 to  4000 us from burst start:   20613 slow loads; on old grid   0.8%, on new grid  49.9%
+P12a (1000 to 500 us before): old/new = 89.7 -> PASS
+P12b (480 to 2000 us after): new/old = 64.4 -> PASS

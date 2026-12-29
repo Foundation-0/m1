@@ -1,0 +1,22 @@
+1826 B bursts; per 100 bursts, slow loads on each grid by 30 us bin before the burst start
+   -600.. -570: old   7.6   new   0.0
+   -570.. -540: old   8.2   new   0.0
+   -540.. -510: old   8.3   new   0.0
+   -510.. -480: old   6.2   new   0.4
+   -480.. -450: old   9.2   new   0.0
+   -450.. -420: old   7.4   new   0.0
+   -420.. -390: old   7.4   new   0.0
+   -390.. -360: old   6.6   new   1.0
+   -360.. -330: old   8.4   new   0.0
+   -330.. -300: old   7.3   new   0.0
+   -300.. -270: old   7.3   new   0.0
+   -270.. -240: old   6.3   new   0.5
+   -240.. -210: old   8.4   new   0.0
+   -210.. -180: old   8.7   new   0.0
+   -180.. -150: old   8.9   new   0.0
+   -150.. -120: old   4.0   new  37.2
+   -120..  -90: old   0.7   new   0.0
+    -90..  -60: old   0.3   new   0.0
+    -60..  -30: old   0.1   new   0.0
+    -30..    0: old   0.5   new   0.3
+-133 us load and -113 us load in the same burst: neither 767, only -113 383, only -133 450, both 226

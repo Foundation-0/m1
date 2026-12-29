@@ -28,7 +28,8 @@ It is another Claude model on the same machine, so it may share some habits with
 | 1 | **Withdrawn:** reading the gap as a thermometer through sensor `TVV0`. It passed one run and failed six more, missing by 21.5 Hz against 7.6 Hz for one constant | failed | Yes, second round: failed |
 | 2 | Loads from the shared memory system stall in a window that repeats every 125.084 us | measured | Yes, verified. Cause not tested |
 | 2 | The pause hits address bits 7 to 13 alike | measured | No |
-| 2 | Each burst of memory stalls restarts the 125 us pause, which then sits 7.8 us before the burst plus whole periods. This is what moves the pause by about 2 us each round | measured | Yes, fourth round: found there |
+| 2 | Around each burst of memory stalls the 125 us pause takes a new timing: 7.35 or 8.5 us before the burst, plus whole periods. This is what moves it by about 2 us each round | measured | Yes, fourth round: found there |
+| 2 | The new timing is in place 133 us before the first long stall, so the long stalls do not cause it | measured | No: my code, on the fourth round's recordings |
 | 2 | Memory loads are held by two trains of four stalls, every 200.498 and 200.511 ms. Cached data is not affected. Both restart after memory goes quiet | measured | Yes, fourth round: narrowed |
 | 2 | Now and then the pulse jumps 3 to 27 us. On a quiet machine jumps go later. Burst times explain only part of the large ones | measured | Yes, third round: narrowed |
 | 2 | Between bursts the pause may be counting 3002 ticks of the 24 MHz clock. It failed one fresh run on a busy machine | lead | No |
@@ -137,6 +138,9 @@ python3 -I -B src/trains.py                       # the two trains of stalls (ne
 python3 -I -B src/burst_follow.py                 # follow train A round by round, against a moved grid
 python3 -I -B src/comb_reset.py 6                 # does each burst restart the pause? (yes, offset -7.8 us)
 python3 -I -B src/comb_moves.py                   # how much of the movement the burst times explain
+python3 -I -B src/restart_when.py                 # when in a burst does the timing change?
+python3 -I -B src/burst_shape.py                  # every slow load around a burst, 1 us bins
+python3 -I -B src/handover_v4.py                  # preset test of the early change (needs round7)
 python3 -I -B src/which_train.py                  # WRONG, kept for the record: its filter built the answer in
 python3 -I -B src/train_offset.py                 # how far apart the trains are when a recording starts
 python3 -I -B src/reset_an.py reset1              # do other programs restart the trains? (no)

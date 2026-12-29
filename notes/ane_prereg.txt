@@ -1,0 +1,33 @@
+Neural Engine: marks set before the fresh runs. Written 29 December 2026, before any run with a seed above 100.
+
+Everything so far was exploratory, on seed 0. The fresh runs use new random weights and inputs, and new layer shapes where a shape could matter.
+Each test runs once. If another program interrupts a run, the script throws that run away and says so. A test that crashes for a reason
+unrelated to its claim may be run again, and the log will say so.
+
+ 1. Adding rule. ane_arith.py with seeds 101, 102 and 103. Pass: the rule is wrong on 0 outputs, every one of the 17 kinds of layer ran on the
+    engine, and each of the three rival rules is wrong on some outputs. One wrong output fails it. ane_rule_check.py, which shares no code,
+    must also find 0 wrong in the saved outputs, under -I -B, -I -O -B and -I -B -W error.
+ 2. Clock steps. ane_clock.py steps, on 64 channels 56x72 kernel 7 and on 32 channels 104x144 kernel 7, seed 101. Pass: at least 60% of
+    steady spacings lie within 2% of a table speed, and chance p is 0.01 or less against 1000 made-up tables. Both shapes must pass.
+ 3. Top speed. ane_clock.py peak, same shapes and seed. Pass: each added layer runs at 90 to 101% of 4096 multiply-adds a cycle at 1500 MHz.
+ 4. Channel groups. ane_clock.py width, channel list 2, kernel 5, seed 101. Pass: "groups of 32, or one of 16" misses by at most 15%, and
+    every other rule misses by more than that.
+ 5. Pace. ane_clock.py pace, 32 channels 104x144 kernel 7, seed 101. Pass: a request sent every 20 ms takes at least 3 times as long as the same
+    request sent back to back.
+ 6. Neighbours. ane_clock.py near, same shape and seed. Pass: with the graphics processor busy, the same request every 20 ms takes less than
+    half the time it takes alone, in at least 4 of 5 rounds.
+ 7. Queue. ane_clock.py queue, same shape and seed, 12 layers. Pass: two requests in flight reach near full speed sooner than one in at least
+    8 of 10 pairs.
+ 8. Switching off. ane_power.py 101. Pass: the engine switches off 5 to 6.5 s after the last request in all tries, and the first request after
+    that takes at least 25 ms, against less than 20 ms after 3 s of rest.
+ 9. Memory. ane_memory.py limit 101. Pass: for all four shapes, every other piece of data starts to go out between 0.95 and 1.05 MiB, and every
+    piece between 1.75 and 2.0 MiB.
+10. Squeezed weights. ane_memory.py packed 101. Pass: bytes read, as a share of the 16-bit size, are 0.50 to 0.60 for 8 bit, 0.25 to 0.33 for
+    4 bit, and lower for every step from 256 to 2 table values and from a quarter to 90% zeros. Each of these is also faster than 16 bit.
+11. Operations. ane_use.py ops 101. Pass: the same list of operations leaves the engine as in the exploratory run, and convolutions stop at 13x13.
+12. Detours. ane_use.py detour 101. Pass: the middle cost of a trip to the processor and back is 100 to 220 us.
+13. Sharing. ane_use.py share 101. Pass: 2, 4 and 8 threads give at most 15% more requests a second than one. A short request waits less than half
+    as long when the long requests behind it are marked "utility" as when both are marked the same, in every run.
+14. Loading. ane_use.py load 101. Pass: the first load costs 3 to 7 ms for each MB of weights, and loading again takes less than 20 ms at every size.
+
+Whole networks (ane_use.py nets) are reported as measured, with no mark.

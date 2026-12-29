@@ -111,3 +111,119 @@ long: 32 channels, 104x144, kernel 7, seed 101. One layer is 751 million multipl
      64      25218        110
      96      28746        110
 other programs on the engine: 1 runs thrown away and repeated, 0 s spent waiting for them
+
+=== Second set, seeds 201 to 203, scripts as of commit 44b2a4f ===
+$ python3 -B src/ane_clock.py steps 64 48 80 7 201
+steps: 64 channels, 48x80, kernel 7, seed 201. One layer is 771 million multiply-adds, 188160 cycles at 4096 a cycle
+a request right after a rest takes 2.9, 2.6, 2.2 times as long as one at full speed
+4 layers: 317 steady stretches, 69% within 2% of a table speed, fixed cost 245 us
+     300 MHz should take  2754 us: not visited
+     540 MHz should take  1639 us:   61 there, middle  1665 us (+1.6%)
+     780 MHz should take  1210 us:  156 there, middle  1221 us (+0.9%)
+    1020 MHz should take   983 us:   95 there, middle   969 us (-1.4%)
+    1260 MHz should take   842 us: not visited
+    1500 MHz should take   747 us: not visited
+6 layers: 268 steady stretches, 84% within 2% of a table speed, fixed cost 260 us
+     300 MHz should take  4023 us: not visited
+     540 MHz should take  2351 us:   39 there, middle  2373 us (+1.0%)
+     780 MHz should take  1707 us:   49 there, middle  1722 us (+0.8%)
+    1020 MHz should take  1367 us:   61 there, middle  1376 us (+0.7%)
+    1260 MHz should take  1156 us:   98 there, middle  1156 us (-0.0%)
+    1500 MHz should take  1013 us:   20 there, middle   982 us (-3.0%)
+6 layers, tiny input and output: 285 steady stretches, 84% within 2% of a table speed, fixed cost 255 us
+     300 MHz should take  4018 us: not visited
+     540 MHz should take  2346 us:   36 there, middle  2373 us (+1.2%)
+     780 MHz should take  1702 us:   48 there, middle  1719 us (+1.0%)
+    1020 MHz should take  1362 us:   69 there, middle  1370 us (+0.6%)
+    1260 MHz should take  1151 us:  111 there, middle  1149 us (-0.1%)
+    1500 MHz should take  1008 us:   18 there, middle   989 us (-1.8%)
+all three models: 79% within 2%. 1000 made-up tables with the same ends: median 42%, best 75%, chance p = 0.001
+other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them
+$ python3 -B src/ane_clock.py steps 32 112 136 7 201
+steps: 32 channels, 112x136, kernel 7, seed 201. One layer is 764 million multiply-adds, 186592 cycles at 4096 a cycle
+a request right after a rest takes 2.2, 2.8, 2.5 times as long as one at full speed
+4 layers: 288 steady stretches, 64% within 2% of a table speed, fixed cost 270 us
+     300 MHz should take  2758 us: not visited
+     540 MHz should take  1652 us:   62 there, middle  1672 us (+1.2%)
+     780 MHz should take  1227 us:  144 there, middle  1226 us (-0.0%)
+    1020 MHz should take  1002 us:   57 there, middle   985 us (-1.7%)
+    1260 MHz should take   862 us: not visited
+    1500 MHz should take   768 us: not visited
+6 layers: 334 steady stretches, 65% within 2% of a table speed, fixed cost 265 us
+     300 MHz should take  3997 us: not visited
+     540 MHz should take  2338 us:   32 there, middle  2382 us (+1.9%)
+     780 MHz should take  1700 us:   49 there, middle  1729 us (+1.7%)
+    1020 MHz should take  1363 us:   73 there, middle  1377 us (+1.1%)
+    1260 MHz should take  1154 us:  128 there, middle  1143 us (-0.9%)
+    1500 MHz should take  1011 us:   47 there, middle   989 us (-2.2%)
+6 layers, tiny input and output: 353 steady stretches, 57% within 2% of a table speed, fixed cost 285 us
+     300 MHz should take  4017 us: not visited
+     540 MHz should take  2358 us:   34 there, middle  2407 us (+2.1%)
+     780 MHz should take  1720 us:   50 there, middle  1741 us (+1.2%)
+    1020 MHz should take  1383 us:   64 there, middle  1381 us (-0.1%)
+    1260 MHz should take  1174 us:  141 there, middle  1157 us (-1.4%)
+    1500 MHz should take  1031 us:   18 there, middle  1000 us (-3.0%)
+all three models: 62% within 2%. 1000 made-up tables with the same ends: median 39%, best 63%, chance p = 0.004
+other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them
+$ python3 -B src/ane_clock.py ends 64 56 72 7 201
+ends: 64 channels, 56x72, kernel 7, seed 201. One layer is 809 million multiply-adds, 197568 cycles at 4096 a cycle
+  ui       each layer adds  138.2 us:  1429 MHz if every multiplier is busy
+  utility  each layer adds  135.6 us:  1457 MHz if every multiplier is busy
+  bg       each layer adds  671.5 us:   294 MHz if every multiplier is busy
+  background against normal: 4.858 (the table's ends give 1500 / 300 = 5)
+other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them
+$ python3 -B src/ane_clock.py width 2 0 0 5 201
+width: channel list 2, kernel 5, seed 201
+  channels  picture   us per layer  multipliers busy, at 300 MHz
+         8  448x128         138.3        54%
+        16  224x128         192.5        78%
+        20  179x128         315.5        59%
+        28  128x128         295.7        88%
+        32  112x128         303.2        98%
+        36   99x128         606.5        55%
+        52   68x128         582.9        82%
+        60   59x128         617.5        90%
+        64   56x128         597.3       100%
+        72   49x128         902.8        73%
+        88   40x128         921.2        88%
+        96   37x128         944.4        94%
+worst miss of each rule for the busy share, after scaling: smooth 36%, groups of 16 23%, groups of 32 120%, groups of 64 235%
+other programs on the engine: 1 runs thrown away and repeated, 0 s spent waiting for them
+$ python3 -B src/ane_clock.py kernel 64 48 144 7 201
+kernel: 64 channels, 48x144, kernel 7, seed 201. One layer is 1387 million multiply-adds, 338688 cycles at 4096 a cycle
+  kernel   us per layer   multiply-adds a cycle at 300 MHz (4096 is all of them)
+   1x1                        33.9      2782  (68%)
+   2x2                        89.7      4209  (103%)
+   3x3                       203.8      4168  (102%)
+   4x4                       374.7      4029  (98%)
+   5x5                       593.9      3972  (97%)
+   6x6                       884.2      3842  (94%)
+   7x7                      1152.2      4013  (98%)
+   9x9                      2159.8      3539  (86%)
+  11x11                     3180.6      3590  (88%)
+  13x13                     4376.1      3644  (89%)
+   3x3  one channel each      61.1       217  (5%)
+   5x5  one channel each      82.0       450  (11%)
+   7x7  one channel each     102.0       708  (17%)
+   9x9  one channel each      71.2      1677  (41%)
+  13x13 one channel each     108.4      2300  (56%)
+other programs on the engine: 1 runs thrown away and repeated, 0 s spent waiting for them
+
+=== Third set, seed 301. The mark was written before this run, but the commit that holds it came after ===
+$ python3 -B src/ane_clock.py width 3 0 0 3 301
+width: channel list 3, kernel 3, seed 301
+  channels  picture   us per layer  multipliers busy, at 300 MHz
+        20  179x128         118.2        57%
+        24  149x128         135.8        59%
+        30  119x128         124.4        81%
+        34  105x128         215.6        53%
+        40   89x128         222.5        60%
+        50   71x128         215.2        77%
+        58   61x128         239.5        80%
+        64   56x128         237.8        90%
+        68   52x128         350.5        64%
+        76   47x128         331.9        77%
+        92   38x128         322.4        94%
+       100   35x128         431.5        76%
+worst miss of each rule for the busy share, after scaling: smooth 31%, groups of 16 16%, groups of 32 15%, groups of 64 65%
+other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them

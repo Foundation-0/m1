@@ -6,7 +6,7 @@ Parts:  peak   time per added layer once the clock is up
         pace   the same request sent back to back, or once every so often
         long   isolated requests of growing length
         near   paced requests while other parts of the chip are busy (needs bin/load)
-        width  does the time per layer go up smoothly with the number of channels, or in groups? (c picks one of two channel lists, 1 or 2)
+        width  does the time per layer go up smoothly with the number of channels, or in groups? (c picks a list of channel counts, 1 to 3)
         ends   time per added layer at background priority, against normal: are those the two ends of the table?
         queue  how soon full speed comes with one request in flight, and with two
 Writes data/ane_clock_<part>_<seed>.json (steps and peak add the shape to the name)."""
@@ -65,7 +65,7 @@ if part == 'width':
     # c x c channels. The picture shrinks as the channels grow, so that each layer's data stays the same size (0.87 MiB).
     # All of it runs at background priority, where the clock stays at its lowest speed. At normal priority the clock moves
     # while the test runs, and two versions of this test were spoiled by that.
-    C = [16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128] if c == 1 else [8, 16, 20, 28, 32, 36, 52, 60, 64, 72, 88, 96]; size = {x: 3584 // x for x in C}; L = (4, 12); keys = [(x, n) for x in C for n in L]; best = {q: 1e9 for q in keys}
+    C = {1: [16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128], 2: [8, 16, 20, 28, 32, 36, 52, 60, 64, 72, 88, 96], 3: [20, 24, 30, 34, 40, 50, 58, 64, 68, 76, 92, 100]}[c]; size = {x: 3584 // x for x in C}; L = (4, 12); keys = [(x, n) for x in C for n in L]; best = {q: 1e9 for q in keys}
     ms = {(x, n): eng.load(chain(x, size[x], 128, n, k, seed))[0] for x, n in keys}; eng.qos('bg'); [eng.run(m, 3) for m in ms.values()]
     for _ in range(3):
         for q in rng.sample(keys, len(keys)): best[q] = min(best[q], eng.run(ms[q], 25)['med_us'])

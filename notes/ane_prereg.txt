@@ -61,3 +61,13 @@ Fresh runs, each once, on new seeds and shapes:
  H. Energy, added before any energy run. ane_energy.py 201. The firmware's table gives 550 mV at 300 MHz and 884 mV at 1500 MHz. Energy per operation
     should go roughly as voltage squared, which predicts a ratio of 0.387, with leakage pushing it up because the slow run takes 5 times as long.
     Pass: energy per multiply-add at background priority is 0.33 to 0.60 of that at normal priority.
+
+
+THIRD SET, written 29 December after the second set was scored and before any run with a seed above 300.
+
+Second set: A, B, C, F and G passed. D and E failed.
+ D failed because layers of 8 and 16 channels cost less than a full group of 32 at kernel 5 (at kernel 7, 16 cost the same as 32). From 20 channels
+   up every layer fitted, but that is a claim made after seeing the data.
+ E failed narrowly: 1x1 ran at 68% where at least 75% was needed, and 2x2 at 103% where at most 102% was allowed. It was not run again.
+ I. Channel groups from 20 up. ane_clock.py width, channel list 3 (20 to 100), kernel 3, seed 301. Pass: "groups of 32" misses by at most 15%, and
+    every other rule misses by more than 15%.

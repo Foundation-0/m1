@@ -22,3 +22,21 @@ $ python3 -B src/ane_memory.py packed 101
   three quarters zeros  reads 0.35 of the 16-bit size,   276 us, 2.05 times as fast, 20.9 GB/s
   90% zeros             reads 0.20 of the 16-bit size,   237 us, 2.39 times as fast, 13.9 GB/s
 other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them
+
+=== Second set, seeds 201 to 203, scripts as of commit 44b2a4f ===
+$ python3 -B src/ane_memory.py packed 201
+8 layers, 1024 channels, 8x8 picture, 16.8 MB of 16-bit weights, run back to back
+  16 bit                reads 1.04 of the 16-bit size,   567 us, 1.00 times as fast, 30.5 GB/s
+  8 bit                 reads 0.54 of the 16-bit size,   340 us, 1.67 times as fast, 26.1 GB/s
+  4 bit                 reads 0.29 of the 16-bit size,   274 us, 2.07 times as fast, 17.2 GB/s
+  4 bit, blocks of 32   Core ML used the processor instead
+  table of 256 values   reads 0.54 of the 16-bit size,   322 us, 1.76 times as fast, 27.6 GB/s
+  table of 64 values    reads 0.42 of the 16-bit size,   298 us, 1.90 times as fast, 22.4 GB/s
+  table of 16 values    reads 0.29 of the 16-bit size,   276 us, 2.05 times as fast, 17.1 GB/s
+  table of 4 values     reads 0.16 of the 16-bit size,   297 us, 1.91 times as fast,  8.9 GB/s
+  table of 2 values     reads 0.10 of the 16-bit size,   340 us, 1.67 times as fast,  4.8 GB/s
+  a quarter zeros       reads 0.86 of the 16-bit size,   477 us, 1.19 times as fast, 29.6 GB/s
+  half zeros            reads 0.60 of the 16-bit size,   361 us, 1.57 times as fast, 27.5 GB/s
+  three quarters zeros  reads 0.35 of the 16-bit size,   271 us, 2.09 times as fast, 21.2 GB/s
+  90% zeros             reads 0.20 of the 16-bit size,   225 us, 2.52 times as fast, 14.8 GB/s
+other programs on the engine: 0 runs thrown away and repeated, 1 s spent waiting for them

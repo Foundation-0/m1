@@ -1,0 +1,5 @@
+g3: 20 windows, drift between pushes -13.452 ppm  [-13.85,-12.96]  sd 0.252;  as a period: 125.082747 us
+g3: 49 beat files from -0 to 192 s after the load recording starts; gap 4.07 to 4.94 ppm; weakest line power 2291
+g3: 20 windows, predicted -13.69 to -12.85, measured -13.85 to -12.96;  within 0.5 ppm: 100%  mean |err| 0.131  (guessing the mean: 0.209)  mean err -0.131  r=+0.993
+P4b: mean error -0.131 ppm, sd 0.035, gap span 0.84 ppm, r +0.993 -> PASS
+P5b: push 2.42 us around graphics load, 2.11 us otherwise, difference +0.31 -> PASS

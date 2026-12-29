@@ -32,9 +32,10 @@ It is another Claude model on the same machine, so it may share some habits with
 | 2 | The new timing is in place 133 us before the first long stall, so the long stalls do not cause it | measured | No: my code, on the fourth round's recordings |
 | 2 | The bursts act like two jobs that wait 200 ms, then work for 0.5 ms | measured, found after the fact | No. Fresh run planned |
 | 2 | Memory loads are held by two trains of four stalls, every 200.498 and 200.511 ms. Cached data is not affected. Both restart after memory goes quiet | measured | Yes, fourth round: narrowed |
-| 2 | Now and then the pulse jumps 3 to 27 us. On a quiet machine jumps go later. They are rounds where a job ran late: 25 of 28 were forecast one round ahead | measured. The cause was found after the fact | Third round: narrowed. The cause: no |
-| 2 | Between bursts the pause may be counting 3002 ticks of the 24 MHz clock. It failed one fresh run on a busy machine | lead | No |
-| 2 | Under graphics load the movement per round grows, up to 3 us, and this is most of why the slide moves | measured | No |
+| 2 | Now and then the pulse jumps 3 to 27 us. On a quiet machine jumps go later. They are rounds where a job ran late: 25 of 28 were forecast one round ahead (16 of 19 outside the recording that set the constant) | measured. The cause was found after the fact | Third round: narrowed. The cause: no |
+| 2 | Between bursts the pause may be counting 3002 ticks of the 24 MHz clock. It failed one run on a busy machine. A fresh run close to quiet passed its marks (one run. Mean offset -0.13 ppm, not explained) | lead | No |
+| 2 | Under graphics load the movement per round grows, up to 3 us, in three recordings | measured | No |
+| 2 | **Withdrawn:** graphics load is most of why the slide moves. A fresh run did not separate load from chance (8 of 20 placements as large) | failed | Yes, 29 December retest: failed |
 | 2 | **Withdrawn:** only the first train moves the pause. My test had the answer built in | failed | Yes, fourth round: failed |
 | 2 | **Withdrawn:** 2.5 s of quiet as the rule for a restart. Restarts were seen after 250 ms | failed | Yes, fourth round: failed |
 | 2 | Seven kinds of short job (graphics, memory, processor, Neural Engine, disk) do not set the jumps off | measured | No |
@@ -66,7 +67,6 @@ Section 4 of the log is not published yet.
 | `verify3/` | The third check, of the memory pause: recorder, detectors, results and its log |
 | `verify4/` | The fourth check, of the stall trains: recorder, tests, results and its log |
 | [Release `data-2026-12-29-round7`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-round7) | The fourth checker's recordings (`verify4/data`). Unpack from the repo root with `zstd -dc round7-recordings.tar.zst \| tar -xf -` |
-| [Release `data-2026-12-29-round6`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-round6) | Memory stalls with their lengths (`data/heart/burst_*` and `reset*`), needed by `trains.py` and the `reset` scripts. Unpack from the repo root with `zstd -dc round6-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-29-round5`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-round5) | The third checker's recordings (`verify3/data`) and run `g2`, with derived arrays. Unpack from the repo root with `zstd -dc round5-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-27`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-27) | Raw recordings, about 600 MB packed and 2 GB unpacked |
 | [Release `data-2026-12-28-round4`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-28-round4) | Fresh quiet runs, trigger runs and heat runs for the memory pause (`data/heart` q3, q4, k1, k2, h1, h2). Unpack with `zstd -dc round4-recordings.tar.zst \| tar -xf -` |
@@ -136,7 +136,8 @@ python3 -I -B src/coh.py                          # do the steps keep one phase 
 The memory stalls, from the third check's recordings and two of mine:
 
 ```sh
-python3 -I -B src/timer_chain.py                  # the round as a 200 ms wait plus work (notes/timer_chain.txt, a few seconds)
+python3 -I -B src/timer_chain.py                  # the round as a 200 ms wait plus work (notes/timer_chain.txt, about 10 seconds)
+python3 -I -B src/timer_chain_check.py /tmp/t6    # does its T6 scorer put known changes in the right place? (notes/timer_chain_check.txt)
 python3 -I -B src/trains.py                       # the two trains of stalls (needs data/heart/burst_mem.bin)
 python3 -I -B src/burst_follow.py                 # follow train A round by round, against a moved grid
 python3 -I -B src/comb_reset.py 6                 # does each burst restart the pause? (yes, offset -7.8 us)

@@ -8,3 +8,4 @@ k2: 26 windows (26 with R2>0.8)  push 1.78 us [1.66,1.97]  drift between pushes 
 h1: 24 windows (24 with R2>0.8)  push 2.10 us [1.75,2.98]  drift between pushes -12.64 ppm [-13.8,-11.2]  period 200.50192 ms = 1602.933 pulses = 6570.047 beats, timing scatter 0.97 ms
 h2: 24 windows (24 with R2>0.8)  push 2.00 us [1.70,2.21]  drift between pushes -12.75 ppm [-13.4,-12.1]  period 200.50178 ms = 1602.932 pulses = 6570.042 beats, timing scatter 1.16 ms
 g1: 10 windows (10 with R2>0.8)  push 2.21 us [1.66,2.70]  drift between pushes -12.12 ppm [-13.0,-11.2]  period 200.50614 ms = 1602.966 pulses = 6570.185 beats, timing scatter 0.67 ms
+g3: 20 windows (20 with R2>0.8)  push 2.27 us [1.80,2.73]  drift between pushes -12.95 ppm [-13.6,-12.4]  period 200.50271 ms = 1602.939 pulses = 6570.073 beats, timing scatter 1.07 ms

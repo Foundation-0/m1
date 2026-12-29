@@ -1,7 +1,9 @@
 # timer_chain.py                  : the round as a 200 ms wait plus work, on the third and fourth checks' recordings (notes/timer_chain.txt)
-# timer_chain.py score <prefix>   : score a fresh recording made with verify4/rec.c against notes/chain_prereg.txt
+# timer_chain.py score <prefix>   : score a fresh recording made with verify4/rec.c against T1 to T5 of notes/chain_prereg.txt
+# timer_chain.py pair <chain1> <chain2> : score T6 from the quiet run and the run under graphics load
 # Needs verify3/data and verify4/data from the round5 and round7 releases. Times in us.
-import numpy as np,sys,os,lzma
+import numpy as np,sys,lzma
+from pathlib import Path
 US=24.0;P=125.0826;ROUND=200504.0
 W=200013.23                         # end of B's last tooth -> restart of the pulse one round later. Fitted on s1 only, then frozen
 SHAPE=np.array([[0,119.9,239.9,359.9],[0,120.4,241.0,361.7]])
@@ -10,7 +12,7 @@ wrap=lambda v:(np.asarray(v)+P/2)%P-P/2
 def load3(n):
     z=np.load(f'verify3/data/{n}.npz');k=z['kind']==0;return np.cumsum(z['delta'].astype(np.int64))[k]/US,z['d'][k]/US
 def load4(p,k=0):
-    f=f'{p}.t{k}.ev';b=open(f,'rb').read() if os.path.exists(f) else lzma.open(f+'.xz').read()
+    f=Path(f'{p}.t{k}.ev');b=f.read_bytes() if f.exists() else lzma.decompress(Path(f'{f}.xz').read_bytes())
     r=np.frombuffer(b,'<u8');d=(r&np.uint64(0xffffff)).astype(np.int64);return ((r>>np.uint64(24)).astype(np.int64)-d)/US,d/US
 def bursts(t,d,tol=2.5):
     # four held loads at the known spacing, the last one shorter. Returns tooth starts, tooth lengths, is-train-A
@@ -62,9 +64,9 @@ def forecast(ss,S,D,isA,gate=.4):
 def big(f,k):
     m=abs(f['b'])>=k;return f"{m.sum()} jumps of {k} us or more beyond the usual move ({(f['b'][m]>0).sum()} later), forecast within 1.5 us: {(abs(f['e'][m])<1.5).sum()}"
 short=lambda t,d:t[(d>=7/US)&(d<1.25)]
+say=lambda k,ok,msg:print(f"{k} {'PASS' if ok else 'FAIL'}  {msg}")
 def score(p):
     t,d=load4(p);ss=short(t,d);S,D,isA=bursts(t,d);r=parts(ss,S,D,isA);f=forecast(ss,S,D,isA,0);sp,sham=spike(ss,S[~isA,0],-132.7);m=abs(f['b'])>=3;n3=int(m.sum());x3=int((abs(f['e'][m])<1.5).sum());a,b=r['A'],r['B'];tot=a['n']+b['n']
-    say=lambda k,ok,msg:print(f"{k} {'PASS' if ok else 'FAIL'}  {msg}")
     say('T1',200003.4<a['wait']<200004.0 and 200012.9<b['wait']<200013.5,f"wait A {a['wait']:.2f}, B {b['wait']:.2f};  work A {a['work']:.2f}, B {b['work']:.2f};  period A {a['period']:.2f}, B {b['period']:.2f}")
     if f['n']<100:print(f"T2 CANNOT JUDGE  only {f['n']} rounds readable")
     else:say('T2',f['hit']>=.95 and f['hit']-f['base']>=.10 and f['shuf']<.10,f"forecast within 0.5 us {f['hit']:.3f}, same-move guess {f['base']:.3f}, shuffled {f['shuf']:.3f}, {f['n']} of {f['of']} rounds readable")
@@ -72,6 +74,14 @@ def score(p):
     else:say('T3',x3>=.9*n3,f'{x3} of {n3} jumps of 3 us or more forecast within 1.5 us')
     say('T4',sp>=5*sham and sp>.1,f'early stall {sp:.2f} per burst, 50 ms later {sham:.3f}')
     say('T5',a['ahead']+b['ahead']<=.005*tot and a['late']+b['late']>=5*max(1,a['ahead']+b['ahead']),f"{a['late']+b['late']} rounds late, {a['ahead']+b['ahead']} ahead, of {tot}")
+def pair(p1,p2):
+    # T6, train B only. Period = work + wait, so this asks which of the two took up the change in the period
+    r=[]
+    for p in(p1,p2):t,d=load4(p);r.append(parts(short(t,d),*bursts(t,d))['B'])
+    dp,dw,dt=(r[1][k]-r[0][k] for k in('period','work','wait'));n=min(q['n'] for q in r);msg=f"B's period changed by {dp:+.2f} us, work by {dw:+.2f}, wait by {dt:+.2f};  {r[0]['n']} and {r[1]['n']} rounds"
+    if n<100 or not np.isfinite([dp,dw,dt]).all():print(f'T6 CANNOT JUDGE  too few rounds. {msg}')
+    elif abs(dp)<.5:print(f'T6 CANNOT JUDGE  the period changed by under 0.5 us. {msg}')
+    else:say('T6',abs(dw)>=2*abs(dt),msg)
 def main():
     R=[(f'3.{n}',load3(n)) for n in('s1','s2_ui','s3_dram')]+[(f'4.{n}',load4(f'verify4/data/{n}')) for n in('pilot','s1','s2','s4')]
     print('1. THE ROUND IN TWO PARTS. work = early stall to end of last tooth; wait = from there to the next early stall');keep={'A':[],'B':[]};X={}
@@ -120,7 +130,7 @@ def main():
         print(f'  {n:9s}{c} comparisons, {len(mv)} moves over 1 us {np.round(mv,1)}')
     print('7. AFTER A RESTART: from the end of A to the early stall of B, first pair seen in each stretch of loading')
     ss=short(*load4('verify4/data/s3'));S,D,isA=bursts(*load4('verify4/data/s3'));o=np.argsort(S[:,0]);S,D,isA=S[o],D[o],isA[o];c=0;q=[]
-    for s in open('verify4/data/s3_schedule.txt').read().strip().split(','):
+    for s in Path('verify4/data/s3_schedule.txt').read_text().strip().split(','):
         L=float(s[1:])*1e6
         if s[0]=='r':
             w=(S[:,0]>c)&(S[:,0]<c+L);A,EA,B=S[w&isA,0],(S+D)[w&isA,3],S[w&~isA,0];pr=[(b-132.7-e) for a,e in zip(A,EA) for b in B if 0<b-a<5000]
@@ -130,4 +140,9 @@ def main():
     print('8. HELD LOADS THAT ARE NOT IN A BURST, per second, same moment on two cores')
     for n in('pilot','s1'):
         t,d=load4(f'verify4/data/{n}');tc,dc=load4(f'verify4/data/{n}',1);_,S,D,_=X[f'4.{n}'];T=t[-1]/1e6;print(f'  4.{n:6s} memory loop {((d>=1.25).sum()-S.size)/T:.0f}, cache loop {(dc>=1.25).sum()/T:.0f};  of 3 us or more: {((d>=3).sum()-(D>=3).sum())/T:.0f} and {(dc>=3).sum()/T:.0f}')
-score(sys.argv[2]) if sys.argv[1:2]==['score'] else main()
+if __name__=='__main__':
+    a=sys.argv[1:]
+    if not a:main()
+    elif len(a)==2 and a[0]=='score':score(a[1])
+    elif len(a)==3 and a[0]=='pair':pair(*a[1:])
+    else:sys.exit('usage: timer_chain.py  |  timer_chain.py score <prefix>  |  timer_chain.py pair <chain1> <chain2>')

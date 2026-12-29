@@ -135,6 +135,8 @@ About half the regulator readings from the standard sensor interface are nonsens
 - I measured the pulse's place by averaging the slow loads. Unrelated loads dragged the average about, and I read the scatter as jumps with no cause.
 - My slide estimator searched only down to -10 ppm. On a busy run the true value needed was outside what it handled, and every window came back at the edge without any warning.
 
+- I wrote in the README that graphics load is most of why the slide moves. The fresh run `g3` gave a difference that a matched null did not separate (8 of 20 placements as large). The claim is withdrawn, and the README row now says so.
+
 ## 10. Independent check
 
 A second agent tested the four main claims from their description only. It wrote its own probes and did not open my code, notes or data. It is another Claude model on the same machine, so it does not share my code but may share some habits. Its log is `verify/AUDIT_LOG.md`.
@@ -196,8 +198,6 @@ A lead, not a result: a formula with two sensors (`TVV0` and `TC41`), locked bef
 
 The pause of section 2 is a short stall about every 125.083 us. Between bursts it keeps almost perfect time. Around each burst of longer stalls (next section) it changes timing, in this order:
 
-The next section, "The trains are jobs that wait 200 ms", accounts for train B's offset and most of the large jumps.
-
 | Time from the first long stall | What happens |
 |---|---|
 | Up to about 150 us before | Short stalls on the old timing |
@@ -206,6 +206,8 @@ The next section, "The trains are jobs that wait 200 ms", accounts for train B's
 | From 492 us | Short stalls again, on the new timing |
 
 The new timing puts a short stall 7.35 us (train B) or 8.5 us (train A) before the burst's start, plus whole periods.
+
+The next section, "The trains are jobs that wait 200 ms", accounts for train B's offset and most of the large jumps.
 
 **The long stalls do not cause the change.** It is in place 133 us before the first of them. A burst begins earlier than it looks. What sets it off is unknown.
 
@@ -323,7 +325,15 @@ In seven quiet recordings the drift between steps was -13.45 to -13.60 ppm from 
 - **Fits with a better measurement, chosen afterwards.** Reading the drift directly inside each 200 ms stretch gives correlation 0.995 (`h2`) and 0.989 (`g1`) with the gap, with a constant miss of 0.13 to 0.15 ppm that I cannot explain.
 - **Failed its one fresh test.** Run `g2` was recorded while another job used four cores. There were 2.5 times more slow loads and the measurement was too noisy: correlation 0.24.
 
-It stays a lead until it passes on a quiet machine. A retest with the same pass marks was queued on 29 December.
+It stays a lead. The retest with the same pass marks, run `g3` on 29 December, is in the next paragraph.
+
+**Fresh test, run g3 (29 December, measured).** The run used the same code and pass marks as `g2`. The code had last changed before `g2` was analysed. It started after a gate that waited for a quiet minute.
+
+P4b passed. Over 20 windows, the measured drift matches the prediction of -8.767 ppm minus the gap. Mean error -0.131 ppm (the band was -0.25 to -0.05), spread 0.035, gap span 0.84 ppm, correlation +0.993. A post hoc null (`src/g3_null.py`, `notes/g3_null.txt`) ranks the real pairing above all 20 circular alignments of the two series. That is the smallest p-value that 20 windows can give (0.05).
+
+Limits. It is one run. The mean offset of -0.13 ppm is not zero and is not explained.
+
+The gate read `ps` CPU figures, which macOS reports as averages over each process's life, so it did not measure current use. The slow-load rate during the run was 0.079%. That is above the eight quiet runs (0.051 to 0.070%) and well below `g2` (0.138%). So the machine was close to quiet but not verified quiet. The 3002 idea passed one fresh test and remains a lead.
 
 ### Under graphics load the move per round grows (measured)
 
@@ -335,7 +345,11 @@ It stays a lead until it passes on a quiet machine. A retest with the same pass 
 
 A written prediction (P2) passed on `h1` and `h2`: the step grew with the slide, by enough to account for most of it, and the drift between steps moved by under 1.5 ppm. About 70% of the change in slide is bigger steps. `h2` had only two loaded windows.
 
-In the restart picture, this means the burst period or the stall period changes under load. The figures in `notes/saw_scores.txt` point to the burst period (lead). On `h1` the step grew by 0.74 us and the drift by 1.48 ppm, which is 0.30 us a round. So train B's period grew by about 1.0 us, and 1,603 stall periods by only 0.3 us. On `h2` it is 0.6 and 0.2 us. This is arithmetic on old numbers, not a new measurement.
+In the restart picture, this means the burst period or the stall period changes under load. Which one has not been tested.
+
+**Fresh test, run g3 (29 December, measured).** P5b passed its mark. Push was 2.42 us in windows near a graphics burst and 2.11 us otherwise, a difference of +0.31 us against a mark of 0.2. The post hoc null does not separate it. When the same load pattern is placed at each of the 20 circular positions, 8 of 20 placements, the observed one included, give a difference at least this large (`src/g3_null.py`).
+
+Twelve of the 20 windows are loaded, so the contrast is weak by design. The claim that graphics load raises the push is not established. The table above counts steps. It is not a test.
 
 **Failed: a sensor formula for the slide.** From `h1` I locked -14.32 + 0.232 x `TVV0` (20 s lag) and tested it on `h2` (`notes/heat2_prereg.txt`). It missed by 1.08 ppm where under 1.0 was needed, by 70% as much as a constant guess where under 50% was needed, with correlation 0.80 where above 0.9 was needed.
 

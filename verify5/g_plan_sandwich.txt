@@ -1,0 +1,13 @@
+relu ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.relu=ANE ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 
+sin ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.sin=CPU ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 
+cos ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.cos=CPU ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 
+cumsum ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios16.cumsum=CPU ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 
+topk ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.topk=CPU ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 
+argsort ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE argsort=CPU ios18.cast=CPU ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 
+gather ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.gather=CPU ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 
+reduce_prod ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios16.reduce_prod=CPU ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 
+band_part ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE band_part=CPU ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 
+conv7 ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 
+conv13 ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 
+conv14 ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.conv=CPU ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 
+conv15 ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE ios18.conv=CPU ios18.conv=ANE ios18.conv=ANE ios18.conv=ANE 

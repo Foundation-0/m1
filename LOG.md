@@ -405,7 +405,9 @@ A second script that shares no code found 0 wrong in the 4,860 outputs it was gi
 
 **Top speed.** Kept busy, each added layer ran at 5.89 and 6.02 trillion multiply-adds a second in two shapes. That is 96% and 98% of 4,096 multiply-adds a cycle at 1500 MHz. Counting the multiply and the add separately it is 12 trillion a second. Apple's figure for the M1 is 11 trillion operations.
 
-**The clock moves in steps.** The firmware's table lists six speeds: 300, 540, 780, 1020, 1260 and 1500 MHz. I sent requests without pause from a cold start and turned the time between finished requests into a clock speed, fitting one fixed cost per network (0.25 to 0.29 ms). In two fresh shapes 79% and 62% of steady stretches fell within 2% of a listed speed. Of 1,000 made-up tables of six speeds, 0 and 3 did as well (p = 0.001 and 0.004). I never saw 300 MHz this way.
+**The clock moves in steps.** The firmware's table lists six speeds: 300, 540, 780, 1020, 1260 and 1500 MHz. I sent requests without pause from a cold start and turned the time between finished requests into a clock speed, fitting one fixed cost per network (0.25 to 0.29 ms).
+
+In two fresh shapes 79% and 62% of steady stretches fell within 2% of a listed speed. Of 1,000 made-up tables of six speeds, 0 and 3 did as well (p = 0.001 and 0.004). I never saw 300 MHz this way.
 
 **The pace of requests sets the clock.** The same request, an eight-layer network:
 

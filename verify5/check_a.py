@@ -29,17 +29,21 @@ def gen(cat, n, rng):
         x = rng.standard_normal(n)
         big = rng.random(n) < 0.12
         x = np.where(big, sign() * mant() * 2.0 ** 8, x)
+    elif cat == "limit":           # products and totals that hit the limit exactly, or miss by one step
+        v = np.array([256, 128, 255.875, 181, 64, 512, 1, 2.0**-8, 2.0**-9, 0], np.float64)
+        x = sign() * v[rng.choice(len(v), n, p=[.14,.14,.06,.04,.08,.04,.04,.08,.08,.30])]
     elif cat == "mid":             # totals large enough that the last rounding drops bits
         x = sign() * mant() * 2.0 ** rng.integers(-3, 4, n)
     return x.astype(F)
 
 CATS = ["near", "tiny", "edge", "half", "bits", "over", "swing", "spec", "mid"]
-NSET = 3
-# name, kind, dims
-MODELS = [("mm1", "mm", (64, 1, 128)), ("mm2", "mm", (64, 2, 128)), ("mm7", "mm", (64, 7, 128)),
-          ("mm40", "mm", (64, 40, 128)), ("mm200", "mm", (64, 200, 128))]
-CONVS = [("cv1", (48, 64, 1, 1), (16, 64)), ("cv3", (6, 32, 3, 3), (34, 66)), ("cvw", (300, 32, 1, 1), (8, 64))]
-LINS = [("ln", (128, 48), 128)]
+NSET = 2
+PICK = 4000   # outputs compared per set, chosen at random
+# sizes are large because Core ML puts small operations on the processor
+MODELS = [("mm128", "mm", (64, 128, 512, 512)), ("mm256", "mm", (64, 256, 512, 512)),
+          ("mm320", "mm", (64, 320, 512, 512)), ("mm200", "mm", (64, 200, 512, 512))]
+CONVS = [("cv1", (64, 48, 1, 1), (128, 512)), ("cv3", (32, 6, 3, 3), (258, 514)), ("cvw", (32, 300, 1, 1), (64, 128))]
+LINS = [("ln", (1024, 512), 1024)]
 
 def weights(name, cat):
     rng = np.random.default_rng(abs(hash_(name + cat)))
@@ -55,8 +59,8 @@ def hash_(s):
 def inputs(name, cat, s, kind, dims):
     rng = np.random.default_rng(hash_(f"{name}/{cat}/{s}/in"))
     if kind == "mm":
-        m, k, n = dims
-        return {"x": gen(cat, m*k, rng).reshape(m, k), "y": gen(cat, k*n, rng).reshape(k, n)}
+        c, k, m, n = dims
+        return {"x": gen(cat, c*k*m, rng).reshape(c, k, m), "y": gen(cat, c*k*n, rng).reshape(c, k, n)}
     if kind == "cv":
         ci, hw = dims
         return {"x": gen(cat, ci*hw[0]*hw[1], rng).reshape(ci, *hw)}
@@ -67,6 +71,8 @@ def all_cases():
     for name, kind, dims in MODELS:
         for cat in CATS:
             yield name, cat, "mm", dims
+        if name == "mm128":
+            yield name, "limit", "mm", dims
     for name, sh, hw in CONVS:
         for cat in ["near", "tiny", "half", "over", "bits", "spec"]:
             yield f"{name}_{cat}", cat, "cv", (sh[1], hw)
@@ -74,29 +80,35 @@ def all_cases():
         for cat in ["near", "tiny", "over", "bits"]:
             yield f"{name}_{cat}", cat, "ln", (m, sh[1])
 
-def terms(name, kind, dims, inp):
-    x = inp["x"]
+def outshape(name, kind, dims):
     if kind == "mm":
-        y = inp["y"]; m, k, n = dims
-        a = np.repeat(x.T[:, :, None], n, axis=2).reshape(k, m*n)
-        b = np.repeat(y[:, None, :], m, axis=1).reshape(k, m*n)
-        return a, b
+        c, k, m, n = dims; return (c, m, n)
     base, cat = name.rsplit("_", 1)
     w = weights(base, cat)
     if kind == "cv":
+        hw = dims[1]; return (w.shape[0], hw[0]-w.shape[2]+1, hw[1]-w.shape[3]+1)
+    return (dims[0], w.shape[0])
+
+def terms(name, kind, dims, inp, idx):
+    """(terms, len(idx)) operand arrays for the chosen output positions, in summation order."""
+    x = inp["x"]
+    u3 = np.unravel_index(idx, outshape(name, kind, dims))
+    if kind == "mm":
+        c, m, n = u3
+        return x[c, :, m].T, inp["y"][c, :, n].T
+    base, cat = name.rsplit("_", 1)
+    w = weights(base, cat)
+    if kind == "cv":
+        o, i, j = u3
         co, ci, kh, kw = w.shape
-        H, Wd = x.shape[1] - kh + 1, x.shape[2] - kw + 1
         a, b = [], []
         for c in range(ci):            # input channel by input channel
             for u in range(kh):
                 for v in range(kw):
-                    a.append(np.broadcast_to(x[c, u:u+H, v:v+Wd], (co, H, Wd)).reshape(-1))
-                    b.append(np.broadcast_to(w[:, c, u, v][:, None, None], (co, H, Wd)).reshape(-1))
+                    a.append(x[c, i+u, j+v]); b.append(w[o, c, u, v])
         return np.array(a), np.array(b)
-    n, k = w.shape; m = x.shape[0]
-    a = np.repeat(x.T[:, :, None], n, axis=2).reshape(k, m*n)
-    b = np.repeat(w.T[:, None, :], m, axis=1).reshape(k, m*n)
-    return a, b
+    m, n = u3
+    return x[m, :].T, w[n, :].T
 
 def path(name, cat, kind):
     return f"{W}/m/a_{name}{'_' + cat if kind == 'mm' and False else ''}.mlmodelc"
@@ -106,8 +118,12 @@ if step == "build":
     sys.argv = ["models.py", W]
     g = {"__name__": "m"}
     exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "models.py")).read(), "models.py", "exec"), g)
-    for name, kind, (m, k, n) in MODELS:
-        g["matmul"](f"a_{name}", m, k, n)
+    from coremltools.converters.mil import Builder as mb
+    for name, kind, (c, k, m, n) in MODELS:
+        @mb.program(input_specs=g["spec"]((1, c, k, m), (1, c, k, n)), opset_version=g["T"])
+        def f(x, y):
+            return mb.matmul(x=x, y=y, transpose_x=True, name="z")
+        g["save"](f"a_{name}", f)
     for name, sh, hw in CONVS:
         for cat in ["near", "tiny", "half", "over", "bits", "spec"]:
             g["conv"](f"a_{name}_{cat}", weights(name, cat), hw)
@@ -117,6 +133,8 @@ if step == "build":
 
 if step == "run":
     for name, cat, kind, dims in all_cases():
+        if len(sys.argv) > 3 and not name.startswith(sys.argv[3]):
+            continue
         out = f"{A}/{name}.{cat}.out"
         sets = [inputs(name, cat, s, kind, dims) for s in range(NSET)]
         args = []
@@ -145,9 +163,19 @@ if step == "cmp":
         got = np.fromfile(outf, dtype=F)
         got = got.reshape(NSET, -1)
         for s in range(NSET):
-            a, b = terms(name, kind, dims, inputs(name, cat, s, kind, dims))
-            g = got[s]
-            assert a.shape[1] == g.size, (name, a.shape, g.size)
+            full = got[s]
+            assert full.size == int(np.prod(outshape(name, kind, dims))), (name, full.size)
+            where = np.sort(np.random.default_rng(hash_(f"{name}/{cat}/{s}/pick")).choice(full.size, min(PICK, full.size), replace=False))
+            a, b = terms(name, kind, dims, inputs(name, cat, s, kind, dims), where)
+            g = full[where]
+            orders = {"reverse_order": (a[::-1], b[::-1])}
+            if name.startswith("cv3"):
+                k3 = lambda t: t.reshape(6, 3, 3, -1).transpose(1, 2, 0, 3).reshape(54, -1)
+                orders["position_first_order"] = (k3(a), k3(b))
+            for on, (oa, ob) in orders.items():
+                pr = P.predict(oa, ob)
+                d = (pr.view(np.uint16) != g.view(np.uint16)) & ~((pr == 0) & (g == 0))
+                altbad[on] = altbad.get(on, 0) + int(d.sum())
             for an, kw in alts.items():
                 pred = P.predict(a, b, **kw)
                 diff = pred.view(np.uint16) != g.view(np.uint16)
@@ -163,8 +191,8 @@ if step == "cmp":
                     feats["subnormal_out"] += int(((pred != 0) & (np.abs(pred) < 2.0**-14)).sum())
                     for i in np.flatnonzero(diff)[:2]:
                         if len(mism) < 60:
-                            mism.append(dict(model=name, cat=cat, set=s, index=int(i), pred=float(pred[i]), got=float(g[i])))
-                    idx = rng.choice(g.size, min(g.size, 60), replace=False)
+                            mism.append(dict(model=name, cat=cat, set=s, index=int(where[i]), pred=float(pred[i]), got=float(g[i])))
+                    idx = rng.choice(g.size, min(g.size, 25), replace=False)
                     for i in idx:
                         v = P.slow_one(a[:, i], b[:, i])
                         slow_n += 1

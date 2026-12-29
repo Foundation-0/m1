@@ -79,6 +79,20 @@ for g in sys.argv[2:]:
             for v in (28,32,36,48,60,64,68,80,92,96,100,128):
                 fan(f"fo{k}_{v}", 64, v, (32,64), 16, k)
                 fan(f"fi{k}_{v}", v, 64, (32,64), 16, k)
+    if g == "sum":
+        def summed(name, ci, co, hw, n=24, seed=3):
+            rng = np.random.default_rng(seed)
+            ws = [(rng.uniform(-1, 1, (co,ci,3,3)) / (ci*9)**0.5 / n).astype(np.float16) for _ in range(n)]
+            @mb.program(input_specs=spec((1,ci)+hw), opset_version=T)
+            def f(x):
+                acc = mb.conv(x=x, weight=ws[0], pad_type="same", name="l0")
+                for i, w in enumerate(ws[1:]):
+                    acc = mb.add(x=acc, y=mb.conv(x=x, weight=w, pad_type="same", name=f"l{i+1}"))
+                return acc
+            save(name, f)
+        for v in (20,32,36,48,60,64,68,80,92,96,100,112,128):
+            summed(f"so_{v}", 64, v, (48,64))
+            summed(f"si_{v}", v, 64, (48,64))
     if g == "d":
         for kib in (512,768,896,960,1088,1152,1280,1536,1700,1856,1984,2112,2304,2560):
             h = kib*1024//(2*64*128)

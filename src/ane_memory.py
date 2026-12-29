@@ -2,6 +2,7 @@
 Bytes come from the system's counters (IOReport, AMC Stats, ANE0 RD and WR), which include the shared cache.
 Parts:  limit    how large can the data between two layers grow before the engine sends it out?
         packed   how much does squeezing the weights save, in bytes read and in time?
+        size     does the saving in time depend on how much there is to read?
 Writes data/ane_memory_<part>_<seed>.json."""
 import json, random, sys, time
 import numpy as np
@@ -29,13 +30,15 @@ if part == 'limit':
         print(f'  {c:3d} channels, width {w:3d}: every other piece goes out from {size(a[0]):.3f}-{size(a[1]):.3f}, every piece from {size(b[0]):.3f}-{size(b[1]):.3f}   (pieces out of 5: {", ".join("%.1f" % q for q in rows[-1]["counts"])})', flush=True)
     out['rows'] = rows
 
-if part == 'packed':
+if part in ('packed', 'size'):
     import coremltools.optimize.coreml as cto
     quant = lambda **k: lambda m: cto.linear_quantize_weights(m, cto.OptimizationConfig(global_config=cto.OpLinearQuantizerConfig(mode='linear_symmetric', weight_threshold=0, **k)))
     table = lambda b: lambda m: cto.palettize_weights(m, cto.OptimizationConfig(global_config=cto.OpPalettizerConfig(mode='uniform', nbits=b, weight_threshold=0)))
     zeros = lambda s: lambda m: cto.prune_weights(m, cto.OptimizationConfig(global_config=cto.OpMagnitudePrunerConfig(target_sparsity=s, weight_threshold=0)))
     kinds = {'16 bit': None, '8 bit': quant(dtype='int8'), '4 bit': quant(dtype='int4'), '4 bit, blocks of 32': quant(dtype='int4', granularity='per_block', block_size=32), 'table of 256 values': table(8), 'table of 64 values': table(6),
              'table of 16 values': table(4), 'table of 4 values': table(2), 'table of 2 values': table(1), 'a quarter zeros': zeros(.25), 'half zeros': zeros(.5), 'three quarters zeros': zeros(.75), '90% zeros': zeros(.9)}
+
+if part == 'packed':
     C, H, L = 1024, 8, 8; full = L * C * C * 2; rows = {}
     ms = {k: eng.load(chain(C, H, H, L, 1, seed, f, '_' + ''.join(ch if ch.isalnum() else '_' for ch in k)))[0] for k, f in kinds.items()}
     print(f'{L} layers, {C} channels, {H}x{H} picture, {full / 1e6:.1f} MB of 16-bit weights, run back to back')
@@ -46,5 +49,16 @@ if part == 'packed':
             r = eng.hot(ms[k], 150, 700); q = dict(read=r['ANE0 RD'] / 150 / full, us=r['med_us'], gbs=r['ANE0 RD'] / r['wall_us'] / 1e3); rows[k] = min(rows.get(k, q), q, key=lambda v: v['us'])
     out['rows'] = rows; full_us = rows['16 bit']['us']
     for k in kinds: v = rows[k]; print(f'  {k:22s}' + (f"reads {v['read']:4.2f} of the 16-bit size, {v['us']:5.0f} us, {full_us / v['us']:.2f} times as fast, {v['gbs']:4.1f} GB/s" if v else 'Core ML used the processor instead'))
+
+if part == 'size':
+    kinds = {k: kinds[k] for k in ('16 bit', '8 bit', '4 bit', 'table of 16 values', 'half zeros')}; shapes = [(512, 8), (1024, 2), (512, 32), (1024, 8), (1536, 8)]; ms = {}; rows = {}
+    for c, l in shapes:
+        for k, f in kinds.items(): ms[c, l, k] = eng.load(chain(c, 8, 8, l, 1, seed, f, '_' + ''.join(ch if ch.isalnum() else '_' for ch in k)))[0]; assert eng.units(ms[c, l, k]) == {'ne'}, (c, l, k)
+    for _ in range(5):
+        for q in rng.sample(list(ms), len(ms)): r = eng.hot(ms[q], 150, 700); rows.setdefault(q, []).append((r['med_us'], r['ANE0 RD'] / 150))
+    print('8x8 picture, 1x1 layers, back to back. Time for a request in us: best of five rounds (middle one)')
+    for c, l in shapes:
+        print(f'  {l:2d} layers of {c:4d} channels, {l * c * c * 2 / 1e6:4.1f} MB: ' + ' | '.join(f"{k} {min(rows[c, l, k])[0]:.0f} ({sorted(rows[c, l, k])[2][0]:.0f})" + ('' if k == '16 bit' else f", {min(rows[c, l, '16 bit'])[0] / min(rows[c, l, k])[0]:.2f}x") for k in kinds))
+    out['rows'] = [dict(channels=c, layers=l, kind=k, us=[v[0] for v in r], read=[v[1] for v in r]) for (c, l, k), r in rows.items()]
 
 json.dump(out, open(f'data/ane_memory_{part}_{seed}.json', 'w')); eng.close(); print(f'{time.time() - start:.0f} s', file=sys.stderr)

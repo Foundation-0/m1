@@ -1,0 +1,16 @@
+mid b2b n=100 warm=616 p10=1.535 med=1.549 p90=1.633 min=1.514 first=1.805 ms rd=10059950 wr=6327342 mJ=0.000/req act_frac=1.022 wall=0.16
+mid gap20 n=100 warm=624 p10=7.030 med=7.679 p90=8.171 min=2.597 first=2.726 ms rd=10433582 wr=6510909 mJ=0.000/req act_frac=1.002 wall=3.12
+mid gap20+gpu n=100 warm=499 p10=1.861 med=2.081 p90=2.405 min=1.801 first=2.371 ms rd=10379407 wr=6483036 mJ=0.000/req act_frac=1.002 wall=2.67
+mid b2b+gpu n=50 warm=272 p10=1.883 med=1.970 p90=2.248 min=1.835 first=2.567 ms rd=10066647 wr=6329692 mJ=0.000/req act_frac=1.088 wall=0.10
+mid b2b n=100 warm=630 p10=1.539 med=1.570 p90=1.623 min=1.483 first=1.712 ms rd=10056545 wr=6325233 mJ=0.000/req act_frac=1.015 wall=0.16
+mid gap20 n=100 warm=628 p10=7.112 med=7.723 p90=8.246 min=2.208 first=2.208 ms rd=10434744 wr=6511078 mJ=0.000/req act_frac=1.003 wall=3.14
+mid gap20+gpu n=100 warm=514 p10=1.873 med=2.029 p90=2.120 min=1.784 first=2.826 ms rd=10374733 wr=6482796 mJ=0.000/req act_frac=1.002 wall=2.67
+mid b2b+gpu n=50 warm=270 p10=1.699 med=1.934 p90=2.295 min=1.584 first=2.327 ms rd=10071327 wr=6329569 mJ=0.000/req act_frac=1.073 wall=0.10
+long b2b n=100 warm=97 p10=10.153 med=10.271 p90=10.403 min=10.095 first=10.245 ms rd=79045873 wr=50428411 mJ=0.000/req act_frac=1.003 wall=1.03
+long gap20 n=100 warm=96 p10=23.252 med=25.817 p90=49.436 min=12.916 first=12.916 ms rd=79626936 wr=50714506 mJ=0.000/req act_frac=1.001 wall=5.69
+long gap20+gpu n=100 warm=97 p10=10.439 med=10.584 p90=10.665 min=10.327 first=10.586 ms rd=79358167 wr=50585574 mJ=0.000/req act_frac=1.001 wall=3.50
+long b2b+gpu n=50 warm=49 p10=10.104 med=10.168 p90=10.275 min=10.083 first=10.381 ms rd=79045294 wr=50429297 mJ=0.000/req act_frac=1.005 wall=0.51
+long b2b n=100 warm=97 p10=10.165 med=10.328 p90=10.506 min=10.110 first=10.440 ms rd=79048187 wr=50429906 mJ=0.000/req act_frac=1.004 wall=1.03
+long gap20 n=100 warm=96 p10=23.107 med=24.752 p90=48.709 min=11.787 first=11.787 ms rd=79566305 wr=50685292 mJ=0.000/req act_frac=1.001 wall=5.20
+long gap20+gpu n=100 warm=97 p10=10.405 med=10.564 p90=10.663 min=10.324 first=10.648 ms rd=79365038 wr=50587587 mJ=0.000/req act_frac=1.001 wall=3.53
+long b2b+gpu n=50 warm=49 p10=10.105 med=10.148 p90=10.258 min=10.075 first=10.184 ms rd=79058801 wr=50430198 mJ=0.000/req act_frac=1.005 wall=0.51

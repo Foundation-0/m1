@@ -1,0 +1,8 @@
+seed=1 f16 rd=4599020 ratio=1.000 wr=280719 med_ms=0.287
+seed=1 f8 rd=2469914 ratio=0.537 wr=274340 med_ms=0.377
+seed=1 f4p rd=1414236 ratio=0.308 wr=275077 med_ms=0.313
+seed=1 f4l rd=1418803 ratio=0.309 wr=272911 med_ms=0.324
+seed=2 f16 rd=4617907 ratio=1.000 wr=281359 med_ms=0.285
+seed=2 f8 rd=2465807 ratio=0.534 wr=274560 med_ms=0.374
+seed=2 f4p rd=1410606 ratio=0.305 wr=273050 med_ms=0.312
+seed=2 f4l rd=1429524 ratio=0.310 wr=274468 med_ms=0.29

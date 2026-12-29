@@ -1,0 +1,13 @@
+long qos=def n=40 warm=96 p10=10.185 med=10.278 p90=10.690 min=10.154 first=10.898 ms rd=79046938 wr=50433523 mJ=0.000/req act_frac=1.009 wall=0.41
+long qos=bg n=40 warm=21 p10=49.032 med=49.304 p90=50.234 min=48.666 first=49.607 ms rd=79507174 wr=50679168 mJ=0.000/req act_frac=1.007 wall=1.99
+long qos=def n=40 warm=96 p10=10.181 med=10.293 p90=10.525 min=10.122 first=10.476 ms rd=79050227 wr=50436480 mJ=0.000/req act_frac=1.008 wall=0.41
+long qos=bg n=40 warm=21 p10=48.801 med=49.204 p90=50.122 min=48.400 first=50.427 ms rd=79499136 wr=50674445 mJ=0.000/req act_frac=1.006 wall=1.97
+mid qos=def n=40 warm=619 p10=1.533 med=1.563 p90=1.667 min=1.489 first=1.800 ms rd=10060262 wr=6334118 mJ=0.000/req act_frac=1.051 wall=0.06
+mid qos=bg n=40 warm=135 p10=7.052 med=7.295 p90=8.224 min=6.867 first=7.678 ms rd=10135859 wr=6378240 mJ=0.000/req act_frac=1.049 wall=0.30
+mid qos=def n=40 warm=610 p10=1.540 med=1.566 p90=1.623 min=1.529 first=1.743 ms rd=10062669 wr=6331277 mJ=0.000/req act_frac=1.051 wall=0.06
+mid qos=bg n=40 warm=136 p10=7.012 med=7.245 p90=8.212 min=6.963 first=7.899 ms rd=10152218 wr=6382554 mJ=0.000/req act_frac=1.034 wall=0.33
+flood=ut x3 short=ui | n=150 warm=282 p10=3.522 med=3.745 p90=3.938 min=1.657 first=3.551 ms rd=358689389 wr=229253803 mJ=0.000/req act_frac=1.000 wall=6.80 | flood done=621 per_req_wall_ms=17.71
+flood=ui x3 short=ui | n=150 warm=57 p10=9.304 med=9.918 p90=13.696 min=5.773 first=5.773 ms rd=409834813 wr=261598246 mJ=0.000/req act_frac=1.000 wall=7.73 | flood done=642 per_req_wall_ms=17.13
+flood=ut x1 short=ui | n=150 warm=282 p10=2.668 med=3.797 p90=3.958 min=1.781 first=2.389 ms rd=343177554 wr=219314705 mJ=0.000/req act_frac=1.000 wall=6.57 | flood done=615 per_req_wall_ms=17.89
+short alone n=100 warm=618 p10=1.570 med=1.602 p90=1.703 min=1.534 first=1.715 ms rd=10054528 wr=6337178 mJ=0.000/req act_frac=1.015 wall=0.16
+long17 alone n=30 warm=29 p10=16.942 med=17.015 p90=17.451 min=16.892 first=17.000 ms rd=133238921 wr=85076309 mJ=0.000/req act_frac=1.007 wall=0.51

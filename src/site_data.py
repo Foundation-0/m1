@@ -1,5 +1,6 @@
 # site_data.py <root> : the numbers behind docs/ (the website). <root> holds the unpacked releases of 27 and 29 December (round 5); notes/ and data/ come from this repo.
-# Writes docs/data.js. Nothing in it is simulated.
+# Writes docs/data.js, which holds every number the charts draw. Nothing in it is simulated.
+# Two sources come from other scripts: notes/timer_chain.txt (src/timer_chain.py) and verify4/results/main_s1.json (the fourth check).
 import numpy as np,json,re,sys,glob
 from pathlib import Path
 R=Path(sys.argv[1]);sys.path.insert(0,'src');out={}
@@ -49,5 +50,20 @@ r=open('notes/ramp.txt').read().split('\n');out['ramp']=[json.loads(r[0][r[0].in
 
 # 7. the early change: slow loads per 100 bursts, old timing and new timing, 30 us bins before a train B burst
 out['early']=[[int(q[0]),float(q[2]),float(q[3])] for q in re.findall(r'(-?\d+)\.\.\s+(-?\d+): old\s+([\d.]+)\s+new\s+([\d.]+)',open('notes/handover.txt').read())]
+# 8. figures the notes already hold: five trips to memory, the four stalls of a burst, periods, forecasts, the voltage table, energy
+note=lambda f:Path(f).read_text()
+def one(pat,text):
+    q=re.findall(pat,text,re.M);assert len(q)==1,(pat,len(q));return q[0]
+at=dict(out['lat']);ssd=float(one(r'^ *4096 B:.* median ([\d.]+) ',note('notes/ssdlat.txt')))
+out['trip']=[['Nearest cache','128 KB in use',at[128]],['Cluster cache','1 MB in use',at[1024]],['Shared cache','24 MB in use',at[24576]],['Main memory','512 MB in use',at[524288]],['SSD','4 KB, middle value',round(ssd*1000)]]   # ns
+t1=json.loads(note('verify4/results/main_s1.json'))['test1'];out['burst']={k:[round(x,1) for x in t1[k]['len_median_us']] for k in 'AB'};out['period']={k:round(t1[k]['adjacent']['P_us']/1000,3) for k in 'AB'}   # us, ms
+tc=note('notes/timer_chain.txt');out['forecast']=[]
+for k,label in(('3.s1','Third check, run 1'),('3.s2_ui','Third check, run 2'),('3.s3_dram','Third check, run 3'),('4.s1','Fourth check, run 1'),('4.s2','Fourth check, run 2')):
+    same,hit=one(r'^  '+re.escape(k)+r' +within 0\.5 us [\d.]+%; same move every round ([\d.]+)%.*over all \d+, clear or not, ([\d.]+)%',tc);out['forecast'].append([label,float(hit),float(same)])
+vf=note('notes/vf_tables.txt');cl=[[(int(a),int(b)) for a,b in re.findall(r'(\d+)MHz@(\d+)mV',one(rf'^P-cluster {i} (.*)$',vf))] for i in(0,1)];assert [a for a,_ in cl[0]]==[a for a,_ in cl[1]]
+out['volts']={'mhz':[a for a,_ in cl[0]],'mv':[[b for _,b in c] for c in cl]}
+kj=one(r"^energy since boot \(kJ\): (.*)$",note('notes/biography.txt'));out['energy']=[[n,round(float(one(rf"'{k}': ([\d.]+)",kj))/1000,2)] for n,k in(('Processor cores','CPU Energy'),('Memory chips','DRAM0'),('Graphics','GPU Energy'),('Neural Engine','ANE0'))]   # MJ
+gi=[b['instr']/((b['t1']-b['t0'])/24e6) for s in('11','12','13') for b in json.load(open(f'data/ebits_{s}.json'))];out['perBit']=round(float((np.mean(W['flip'])-np.mean(W['zero']))/np.mean(gi)/128*1e12),2)   # pJ: extra watts over 128-bit operations a second, per bit
+
 Path('docs/data.js').write_text('// written by src/site_data.py from this repo\'s recordings\nconst DATA='+json.dumps(out,separators=(',',':'))+';\n')
-for q,v in out.items():print(q,str(v)[:300],len(v))
+for q,v in out.items():print(q,str(v)[:300])

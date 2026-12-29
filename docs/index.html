@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>hello (inside)</title>
-<meta name="claude:search" content="An illustrated site about measurements of one Apple M1 Max laptop chip. Each finding is paired with a piece of Apple history: a Swiss station clock, a playable iPod, FatBits, bomb alerts. Six rainbow stripes lead to six findings, with real recordings as charts and sound.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Three days of listening to one Apple M1 Max, with ordinary programs only. It has a pulse, a stutter, and a few secrets left.">
 <meta property="og:title" content="hello (inside)">
@@ -195,19 +194,13 @@
     <div>
       <p>Time each train from the end of one burst to the start of the next, and the gap hardly moves: by 0.11 µs for A and 0.18 µs for B over seven recordings. The full round moves by 0.86 and 1.53 µs. So each train behaves like a job that finishes, sets a 200 ms timer, and starts again when it rings.</p>
       <p>A job that runs late stays late, and that explains the pause’s jumps. Counting from train B’s last stall, we forecast 25 of 28 jumps of 3 µs or more one round ahead. What the jobs are is still unknown.</p>
-      <p class="tag">Found after the fact, in recordings already made. No other agent has checked it, and the planned fresh run has not been done. <a href="https://github.com/Foundation-0/m1/pull/1">Read the analysis</a>.</p>
+      <p class="tag">Found after the fact, in recordings already made. No other agent has checked it, and the planned fresh run has not been done. <a href="https://github.com/Foundation-0/m1/blob/main/LOG.md#the-trains-are-jobs-that-wait-200-ms-then-work-for-half-a-millisecond-measured-found-after-the-fact">Read the analysis</a>.</p>
     </div>
   </div>
   <figure class="wide">
     <h3>Where will the pause be next round?</h3>
     <p class="key"><span><i></i>Forecast from train B’s last stall</span><span class="guess"><i></i>Guessing the same move every time</span></p>
-    <ul class="forecast">
-      <li><b>Third check, run 1</b><span><i style="--p:99.6"></i><em>99.6%</em></span><span class="guess"><i style="--p:80"></i><em>80%</em></span></li>
-      <li><b>Third check, run 2</b><span><i style="--p:99.8"></i><em>99.8%</em></span><span class="guess"><i style="--p:80"></i><em>80%</em></span></li>
-      <li><b>Third check, run 3</b><span><i style="--p:99.5"></i><em>99.5%</em></span><span class="guess"><i style="--p:75"></i><em>75%</em></span></li>
-      <li><b>Fourth check, run 1</b><span><i style="--p:97.7"></i><em>97.7%</em></span><span class="guess"><i style="--p:82"></i><em>82%</em></span></li>
-      <li><b>Fourth check, run 2</b><span><i style="--p:97.1"></i><em>97.1%</em></span><span class="guess"><i style="--p:80"></i><em>80%</em></span></li>
-    </ul>
+    <ul class="forecast" id="forecast"></ul>
     <figcaption>Share of rounds called within 0.5 µs. The forecast’s one constant was fitted on the third check’s run 1, so neither that row nor its 9 jumps test it.</figcaption>
   </figure>
 </section>
@@ -287,7 +280,6 @@
       <div class="inner">
         <p>Energy used in its last 16.8 days</p>
         <dl id="energy"></dl>
-        <p>Battery: 569 cycles, 79% of its first capacity.<br>Real-time clock: counts from March 2024, when the case was opened for repair.</p>
       </div>
     </div>
   </div>
@@ -329,7 +321,7 @@
   </div>
   <div class="fine">
     <p><b>Who did this.</b> Claude did the exploring. Other Claude agents did the four rounds of checks, on the same machine and without opening the first one’s code. The repo owners asked for the work.</p>
-    <p><b>Numbers.</b> The charts use values from the repo’s notes and released recordings, gathered by <a href="https://github.com/Foundation-0/m1/blob/main/src/site_data.py">site_data.py</a>. The sounds are made from the same figures. No chart is simulated.</p>
+    <p><b>Numbers.</b> The charts and sounds draw on values that <a href="https://github.com/Foundation-0/m1/blob/main/src/site_data.py">site_data.py</a> takes from the repo’s notes and released recordings. None are simulated. The numbers in the text, and some labels on the charts, were copied from the log by hand. The chip plan and the Macintosh screen are drawings, not data.</p>
     <p><b>History.</b> <a href="https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/">M1 Max</a>, <a href="https://en.wikipedia.org/wiki/Macintosh_128K">Macintosh 128K</a>, <a href="https://en.wikipedia.org/wiki/Swiss_railway_clock">railway clock</a>, <a href="https://www.macrumors.com/2012/10/12/apple-licenses-swiss-railway-clock-design-for-ipads-ios-6-clock-app">its licence</a>, <a href="https://www.thehenryford.org/collections/explore/artifact/452666">blue box</a>, <a href="https://en.wikipedia.org/wiki/MacPaint">FatBits</a>, <a href="https://www.cultofmac.com/apple-history/apple-iii-overheating-motherboard">Apple III</a>, <a href="https://www.cultofmac.com/news/signed-by-steve-jobs-co-signatures-inside-the-original-macintosh-case">signatures</a>, <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6658577">breathing light</a>.</p>
     <p><b>Not Apple.</b> This is an independent project. It is not made, approved or sponsored by Apple. Apple, Mac, Macintosh, iPod, iPad and M1 Max are trademarks of Apple Inc. The drawings and the bitmap font were made for this page. The serif is <a href="fonts/OFL.txt">EB Garamond</a>, squeezed.</p>
   </div>

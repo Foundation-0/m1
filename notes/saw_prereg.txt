@@ -42,3 +42,8 @@ g2 had another session at about 400% CPU: 2.5 times more slow loads than the qui
 
 P4b, P5b: the same pass marks as P4 and P5, on run g3, recorded only once no process has used 30% of
 a core for a minute. Same recipe as g2.
+
+Results g3, 29 Dec, after the quiet gate (run started 03:51:40). Marks unchanged from above.
+P4b PASS: mean error -0.131 ppm, sd 0.035, gap span 0.84 ppm, r +0.993. Post hoc circular-alignment null: observed pairing is the largest of 20 (p 0.05, the smallest possible). Source: src/g3_null.py, notes/g3_null.txt.
+P5b PASS by its mark: +0.31 us against 0.2. Post hoc null: 8 of 20 circular placements of the load mask give at least this difference (p 0.40). P5 is NOT established.
+Quiet gate, deviation: the gate read ps CPU values (macOS reports these as averages over each process's life), not current use. Slow-load rate in g3 0.079%: above the eight quiet runs (0.051 to 0.070%), below g2 (0.138%).

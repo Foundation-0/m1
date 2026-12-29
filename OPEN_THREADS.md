@@ -15,9 +15,10 @@ Next:
 4. Look at the other held loads (about 79%). See whether any of them restart the short stall too.
 5. Find what decides how long memory must be quiet before the trains restart.
 6. See whether particular addresses are held by one train and not the other.
-7. Retest the 3002-tick idea on a quiet machine (`src/g3.sh`, pass marks in `notes/saw_prereg.txt`).
+7. The 3002-tick idea passed its marks once in run `g3` (29 December), on a machine close to quiet. Next: a replication with a new preregistration and a gate that reads current CPU, not averages (`src/g3.sh`, marks in `notes/saw_prereg.txt`).
 8. Record the third check's two missing load runs: `verify3/run_scored.sh S4 S5`.
 9. Try another Mac or chip.
+10. Test graphics load again. Run `g3` had 12 of 20 windows loaded, and its push contrast was no larger than chance (`notes/g3_null.txt`). Write the design and the matched null before running.
 
 Start from `src/bursts.c`, `src/comb_reset.py`, `src/handover_v4.py` and `verify4/`.
 

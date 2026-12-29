@@ -1,4 +1,5 @@
-# site_font.py <eb-garamond-latin-wght-normal.woff2> : makes the three fonts in docs/fonts.
+# site_font.py <eb-garamond-latin-wght-normal.woff2> : makes the three fonts in docs/fonts. Needs fonttools and brotli.
+# That file is in the npm package @fontsource-variable/eb-garamond (6.0.1 gives the fonts in docs/fonts).
 # Inside 12: a bitmap font drawn here, in the spirit of early Macintosh menus. Not a copy of any Apple font.
 # Inside Garamond: EB Garamond (SIL Open Font License 1.1) squeezed sideways, as Apple squeezed ITC Garamond.
 import sys
@@ -50,17 +51,17 @@ def squeeze(wght,sx,name,file):
         p=TTGlyphPen(None);r=DecomposingRecordingPen(gs);gs[n].draw(r);r.replay(TransformPen(p,(sx,0,0,1,0,0)))
         new[n]=p.glyph()
     for n,g in new.items():f['glyf'][n]=g;a,b=f['hmtx'][n];g.recalcBounds(f['glyf']);f['hmtx'][n]=(round(a*sx),getattr(g,'xMin',0) or 0)
-    def walk(o,seen=set()):                               # kerning shrinks with the letters
+    def walk(o,seen):                                     # kerning shrinks with the letters. `seen` belongs to one font
         if id(o) in seen:return
         seen.add(id(o))
         if type(o).__name__=='ValueRecord':
             for q in('XAdvance','XPlacement'):
                 if hasattr(o,q):setattr(o,q,round(getattr(o,q)*sx))
-        elif isinstance(o,list):[walk(i) for i in o]
+        elif isinstance(o,list):[walk(i,seen) for i in o]
         elif hasattr(o,'__dict__'):
             if hasattr(o,'ensureDecompiled'):o.ensureDecompiled()
-            [walk(i) for i in list(vars(o).values())]
-    if 'GPOS' in f:walk(f['GPOS'].table)
+            [walk(i,seen) for i in list(vars(o).values())]
+    if 'GPOS' in f:walk(f['GPOS'].table,set())
     for t in('fpgm','prep','cvt ','gasp','STAT','hdmx'):
         if t in f:del f[t]
     for r in f['name'].names:

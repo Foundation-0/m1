@@ -1,0 +1,5 @@
+g3: slide over time, ppm   (16 s windows)
+  8:-4.4  16:-4.3  24:-4.2  32:-4.1  40:-3.1  48:-1.6  56:+0.1  64:-0.5  72:-1.5  80:-1.7  88:-1.8  96:-2.7  104:-3.6  112:-2.9  120:-2.9  128:+0.1  136:+0.7  144:+1.1  152:+0.9  160:+0.5  168:-0.9  176:-0.9  184:-2.1
+  jumps of 3 us or more after removing it: 22 forward 1 back
+  forward jump t:size  0:6 3:3 9:4 14:11 63:3 105:5 106:6 109:15 114:14 135:4 147:5 148:3 159:5 165:7 169:20 173:6 184:4 187:5 188:3 190:9 193:6 199:4
+  RAW g3: the pulse also moved 3 us or more the same way: 18 forward 0 back, over 200 s

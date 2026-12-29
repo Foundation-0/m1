@@ -1,0 +1,5 @@
+dram2_b   mean 136 ns, long stalls 4216, H(125.084us)=1217.3, max over 300 wrong periods 53.1 | 1-us bins around pulse: [10, 13, 18, 46, 11, 112, 709, 935, 775, 121, 22, 15, 18, 17, 21] background/bin 13.0
+dram2_c   mean 136 ns, long stalls 3994, H(125.084us)=1051.0, max over 300 wrong periods 81.0 | 1-us bins around pulse: [9, 12, 78, 18, 9, 181, 611, 766, 629, 318, 139, 16, 12, 10, 13] background/bin 11.0
+slc_24    mean 69 ns, long stalls 5570, H(125.084us)=68.5, max over 300 wrong periods 8.1 | 1-us bins around pulse: [44, 42, 41, 42, 58, 196, 216, 273, 184, 49, 45, 42, 39, 41, 36] background/bin 39.0
+slc_6     mean 31 ns, long stalls 105, H(125.084us)=1.0, max over 300 wrong periods 2.0 | 1-us bins around pulse: [2, 1, 0, 1, 0, 0, 0, 6, 1, 0, 2, 0, 2, 2, 2] background/bin 1.0
+tick_long mean 101 ns, long stalls 153, H(125.084us)=2.2, max over 300 wrong periods 3.4 | 1-us bins around pulse: [1, 2, 2, 1, 2, 3, 2, 5, 2, 1, 3, 2, 1, 2, 2] background/bin 1.0

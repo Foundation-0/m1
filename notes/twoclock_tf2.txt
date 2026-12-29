@@ -1,0 +1,3 @@
+data/tf2.bin line at f=+101.38 Hz = +4.224 ppm, power 6143 (null max 10.7, power at f=0: 6.9), halves +101.38 +101.34, coherence 0.69 of ideal
+   P(733 edges) by phase: 0.71 0.54 0.37 0.22 0.11 0.05 0.04 0.05 0.14 0.26 0.42 0.60 0.74 0.86 0.89 0.82
+   direct count: surplus edges 141 over 0.994 s = +5.92 ppm

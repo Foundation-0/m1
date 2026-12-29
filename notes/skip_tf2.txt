@@ -1,0 +1,7 @@
+data/tf2.bin clean beats 32580 of 32764
+  733-beats, loops in tick b-1: {0: 7738, 3: 661, 4: 4531, 5: 767, 7: 8, 8: 22}
+  732-beats, loops in tick b  : {3: 1297, 4: 8259, 5: 1400, 6: 89, 7: 2017, 8: 5738, 10: 8, 11: 21, 12: 24}
+  P(skip|733)=0.5637 (pred .5781)  P(double|732)=0.4165 (pred .4219)
+  W=  64 beats: agreement of best phase median 0.823 (shuffled null 0.619), phase step sd 0.113 cyc, slope 100.13 ticks/s = 4.172 ppm
+  W= 256 beats: agreement of best phase median 0.596 (shuffled null 0.561), phase step sd 0.173 cyc, slope -23.02 ticks/s = -0.959 ppm
+  W=1024 beats: agreement of best phase median 0.543 (shuffled null 0.539), phase step sd 0.269 cyc, slope -1.07 ticks/s = -0.045 ppm

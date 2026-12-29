@@ -1,0 +1,6 @@
+data/dram3_0.bin events 6302 H(32768Hz)=56.2 best H=56.2 at offset 0.0 ppm | null max 1.64 | wrong-period max 2.99
+   phase histogram [217, 259, 233, 217, 231, 225, 246, 254, 247, 246, 268, 275, 221, 259, 203, 235, 219, 252, 226, 212, 222, 236, 266, 833]
+data/dram3_1.bin events 3425 H(32768Hz)=132.0 best H=132.0 at offset 0.0 ppm | null max 1.62 | wrong-period max 7.67
+   phase histogram [112, 108, 94, 94, 812, 110, 117, 127, 130, 111, 128, 142, 118, 107, 111, 94, 123, 113, 125, 104, 115, 129, 99, 102]
+data/dram3_5000.bin events 2033 H(32768Hz)=164.5 best H=164.5 at offset 0.0 ppm | null max 1.73 | wrong-period max 6.35
+   phase histogram [47, 55, 70, 54, 61, 66, 62, 68, 64, 59, 61, 68, 65, 80, 62, 66, 55, 634, 41, 54, 63, 59, 61, 58]

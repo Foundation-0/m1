@@ -1,0 +1,2 @@
+verify/a2.bin beats 5133 span 0.18 s line +107.00 Hz = +4.458 ppm power 975 null max 8.5 power at 0: 0.8
+verify/a2b.bin beats 4538 span 0.16 s line +107.00 Hz = +4.458 ppm power 768 null max 9.5 power at 0: 0.7

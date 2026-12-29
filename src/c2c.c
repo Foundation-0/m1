@@ -1,0 +1,9 @@
+// c2c <seconds> : cache-line ping-pong latency between every pair of cores; batches kept only if neither thread moved
+#include "util.h"
+static _Atomic uint64_t __attribute__((aligned(256))) F;static _Atomic int __attribute__((aligned(256))) stop,ca,cb;static double best[16][16];static long N[16][16];static double sum[16][16];
+#define B 400
+static uint64_t tend;static int mix;
+static void*pong(void*a){for(uint64_t k=0;;k++){if(mix){if((k/64)&1)lo();else hi();}else hi();for(int j=0;j<1;j++){int c0=cpu();for(int i=0;i<B;i++){uint64_t x;while(!((x=__c11_atomic_load(&F,__ATOMIC_ACQUIRE))&1))if(__c11_atomic_load(&stop,__ATOMIC_RELAXED))return 0;__c11_atomic_store(&F,x+1,__ATOMIC_RELEASE);}int c1=cpu();__c11_atomic_store(&cb,c0==c1?c0:-1,__ATOMIC_SEQ_CST);while(__c11_atomic_load(&cb,__ATOMIC_SEQ_CST)!=-2)if(__c11_atomic_load(&stop,__ATOMIC_RELAXED))return 0;if((k&15)==0)usleep(200);}}}
+int main(int c,char**v){tend=now()+(uint64_t)(atof(v[1])*24e6);mix=c>2;cb=-2;pthread_t t;pthread_create(&t,0,pong,0);hi();srand(1);uint64_t k=0;
+ while(now()<tend){if(mix){if((k/97)&1)lo();else hi();}int c0=cpu();uint64_t a=now();for(int i=0;i<B;i++){uint64_t x=__c11_atomic_load(&F,__ATOMIC_ACQUIRE);__c11_atomic_store(&F,x+1,__ATOMIC_RELEASE);while(__c11_atomic_load(&F,__ATOMIC_ACQUIRE)&1);}uint64_t e=now();int c1=cpu();int o;while((o=__c11_atomic_load(&cb,__ATOMIC_SEQ_CST))==-2);if(o>=0&&c0==c1&&k>5){double ns=(e-a)*1e3/24/B/2;int i=c0<o?c0:o,j=c0<o?o:c0;if(!N[i][j]||ns<best[i][j])best[i][j]=ns;sum[i][j]+=ns;N[i][j]++;}__c11_atomic_store(&cb,-2,__ATOMIC_SEQ_CST);if((++k&15)==0)usleep(rand()%400);}
+ stop=1;pthread_join(t,0);printf("one-way ns, best batch (count)\n");for(int i=0;i<10;i++){for(int j=0;j<10;j++)if(j>i&&N[i][j])printf("%6.1f(%5ld)",best[i][j],N[i][j]);else printf("%13s",".");puts("");}}

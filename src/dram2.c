@@ -1,0 +1,5 @@
+// dram2 <n> <out> <MB> : timed load of a random never-recently-touched line (TLB pre-warmed from same page). Reaches real DRAM.
+#include "util.h"
+int main(int c,char**v){hi();long n=atol(v[1]);size_t S=atol(v[3])<<20;char*b=mmap(0,S,3,MAP_ANON|MAP_PRIVATE,-1,0);for(size_t i=0;i<S;i+=128)*(uint64_t*)(b+i)=i*0x9e3779b97f4a7c15ull;size_t NP=S>>14;uint32_t*T=malloc(n*4),*A=malloc(n*4);uint8_t*L=malloc(n),*C=malloc(n);uint64_t r=88172645463325252ull;uint64_t t0=now();
+ for(long i=0;i<n;i++){r^=r<<13;r^=r>>7;r^=r<<17;size_t pg=(r>>20)%NP;int ln=1+(r&0x7f)%127;char*p=b+(pg<<14);uint64_t x=*(volatile uint64_t*)p;p+=ln*128;__asm__ volatile("eor %0,%0,%0\nadd %1,%1,%0\ndsb sy\nisb":"+r"(x),"+r"(p));uint64_t a=nowr();__asm__ volatile("isb");x=*(volatile uint64_t*)p;__asm__ volatile("eor %0,%0,%0\ndsb ld\nisb":"+r"(x));uint64_t e=nowr();T[i]=e-t0;A[i]=(pg<<7)|ln;uint64_t d=e-a;L[i]=d>255?255:d;C[i]=cpu();}
+ FILE*f=fopen(v[2],"wb");fwrite(&n,8,1,f);fwrite(T,4,n,f);fwrite(L,1,n,f);fwrite(C,1,n,f);fwrite(A,4,n,f);fclose(f);printf("span %.3f s loop %.1f ns\n",T[n-1]/24e6,T[n-1]/24e6/n*1e9);}

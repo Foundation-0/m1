@@ -1,0 +1,4 @@
+energy since boot (kJ): {'EACC_CPU': 273.8, 'PACC0_CPU': 3623.6, 'PACC1_CPU': 1588.4, 'CPU Energy': 5485.8, 'GPU Energy': 1871.1, 'ANE0': 10.2, 'DRAM0': 2447.6, 'DCS0': 2142.8, 'AMCC0': 1807.2, 'ISP0': 5.5, 'AVE0': 13.8, 'MSR0': 7.4}
+per P-core (kJ): {'PACC0_CPU0': 1084, 'PACC0_CPU1': 848, 'PACC0_CPU2': 687, 'PACC0_CPU3': 625, 'PACC1_CPU0': 524, 'PACC1_CPU1': 373, 'PACC1_CPU2': 283, 'PACC1_CPU3': 251} E-cores {'EACC_CPU0': 103, 'EACC_CPU1': 103}
+share of P-core energy spent in the TOP frequency state: 87.2%
+CPU+GPU+ANE+DRAM kWh: 2.73

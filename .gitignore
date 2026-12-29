@@ -1,0 +1,13 @@
+*.bin
+bin/
+__pycache__/
+*.tar.zst
+ioreg*
+sysctl_all.txt
+system_profiler*
+
+# files unpacked from the release
+data/atlas_[0-9].tsv
+data/ebits_[0-9][0-9].tsv
+data/clk[0-9].txt
+data/hp/

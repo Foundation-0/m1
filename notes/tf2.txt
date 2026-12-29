@@ -1,0 +1,4 @@
+data/tf2.bin jumps hist {1: 23902935, 2: 8417, 3: 104, 4: 2, 5: 3} mean iters/tick 3.9981
+  cycles 32767 multi-tick jumps per cycle at best phases [(0, np.float64(0.0)), (3, np.float64(0.0)), (317, np.float64(0.0)), (327, np.float64(0.0)), (435, np.float64(0.0)), (729, np.float64(0.003)), (730, np.float64(0.236)), (731, np.float64(0.0))] | elsewhere mean 3e-05
+  harmonics power 1..8 [7300.0, 7238.0, 7264.0, 7227.0, 7254.0, 7264.0, 7258.0, 7239.0]
+  mean extra ticks per cycle at spike 0.242

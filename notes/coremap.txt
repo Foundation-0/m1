@@ -1,0 +1,15 @@
+p1 blocks 6 rank 5
+  core 2 Tp00  12.4 Tp04   7.7 Tp0C  -0.5 Tp0G  -0.6  hottest: Tp00 | for this sensor the top core is 2
+  core 3 Tp00   9.5 Tp04  12.1 Tp0C   3.4 Tp0G   3.6  hottest: Tp04 | for this sensor the top core is 3
+  core 4 Tp00   9.4 Tp04  -0.6 Tp0C  14.9 Tp0G   3.3  hottest: Tp0C | for this sensor the top core is 4
+  core 5 Tp00   1.8 Tp04   7.1 Tp0C   8.5 Tp0G  19.1  hottest: Tp0G | for this sensor the top core is 5
+p2 blocks 6 rank 5
+  core 2 Tp00  12.6 Tp04  11.1 Tp0C   2.3 Tp0G   3.5  hottest: Tp00 | for this sensor the top core is 2
+  core 3 Tp00   2.9 Tp04  14.2 Tp0C  -1.4 Tp0G  -0.4  hottest: Tp04 | for this sensor the top core is 3
+  core 4 Tp00   4.9 Tp04  -3.9 Tp0C  26.6 Tp0G   9.5  hottest: Tp0C | for this sensor the top core is 4
+  core 5 Tp00   6.1 Tp04   3.0 Tp0C   7.8 Tp0G  16.2  hottest: Tp0G | for this sensor the top core is 5
+both blocks 12 rank 5
+  core 2 Tp00  15.0 Tp04   7.5 Tp0C   2.6 Tp0G   2.3  hottest: Tp00 | for this sensor the top core is 2
+  core 3 Tp00   4.2 Tp04  13.5 Tp0C   1.0 Tp0G   1.4  hottest: Tp04 | for this sensor the top core is 3
+  core 4 Tp00   2.9 Tp04   1.3 Tp0C  17.2 Tp0G   4.8  hottest: Tp0C | for this sensor the top core is 4
+  core 5 Tp00   4.5 Tp04   5.1 Tp0C   7.7 Tp0G  17.3  hottest: Tp0G | for this sensor the top core is 5

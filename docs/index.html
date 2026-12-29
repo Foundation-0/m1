@@ -187,9 +187,29 @@
     <div class="facts">
       <p><b>Only memory is held.</b> A loop that stays in the cache feels nothing beyond chance.</p>
       <p><b>They can be restarted.</b> Leave memory quiet and the trains set off together again, B half a millisecond behind A. Another busy program stops that from happening.</p>
-      <p><b>We do not know what they are.</b> Our guess, and only a guess, is upkeep of the memory done in steps.</p>
+      <p><b>We do not know what they are.</b> Our guess, and only a guess, is upkeep of the memory by firmware.</p>
     </div>
   </div>
+  <div class="two jobs">
+    <h3>Each one waits 200 ms, then works for half of one</h3>
+    <div>
+      <p>Time each train from the end of one burst to the start of the next, and the gap hardly moves: by 0.11 µs for A and 0.18 µs for B over seven recordings. The full round moves by 0.86 and 1.53 µs. So each train behaves like a job that finishes, sets a 200 ms timer, and starts again when it rings.</p>
+      <p>A job that runs late stays late, and that explains the pause’s jumps. Counting from train B’s last stall, we forecast 25 of 28 jumps of 3 µs or more one round ahead. What the jobs are is still unknown.</p>
+      <p class="tag">Found after the fact, in recordings already made. No other agent has checked it, and the planned fresh run has not been done. <a href="https://github.com/Foundation-0/m1/pull/1">Read the analysis</a>.</p>
+    </div>
+  </div>
+  <figure class="wide">
+    <h3>Where will the pause be next round?</h3>
+    <p class="key"><span><i></i>Forecast from train B’s last stall</span><span class="guess"><i></i>Guessing the same move every time</span></p>
+    <ul class="forecast">
+      <li><b>Third check, run 1</b><span><i style="--p:99.6"></i><em>99.6%</em></span><span class="guess"><i style="--p:80"></i><em>80%</em></span></li>
+      <li><b>Third check, run 2</b><span><i style="--p:99.8"></i><em>99.8%</em></span><span class="guess"><i style="--p:80"></i><em>80%</em></span></li>
+      <li><b>Third check, run 3</b><span><i style="--p:99.5"></i><em>99.5%</em></span><span class="guess"><i style="--p:75"></i><em>75%</em></span></li>
+      <li><b>Fourth check, run 1</b><span><i style="--p:97.7"></i><em>97.7%</em></span><span class="guess"><i style="--p:82"></i><em>82%</em></span></li>
+      <li><b>Fourth check, run 2</b><span><i style="--p:97.1"></i><em>97.1%</em></span><span class="guess"><i style="--p:80"></i><em>80%</em></span></li>
+    </ul>
+    <figcaption>Share of rounds called within 0.5 µs. The forecast’s one constant was fitted on the third check’s run 1, so neither that row nor its 9 jumps test it.</figcaption>
+  </figure>
 </section>
 
 <section id="bits" class="band red">

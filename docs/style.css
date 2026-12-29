@@ -161,3 +161,16 @@ fieldset input:checked::after{content:"";width:10px;height:10px;border-radius:50
 }
 @media(max-width:560px){.bombs,.fine{grid-template-columns:minmax(0,1fr)}.stripes a{display:block}.stripes b{display:inline}#modes label,#loads label{display:flex}.chip span{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chip div{transition:none}}
+
+/* trains: wait-and-work forecast */
+.jobs{margin-top:3rem}
+.jobs h3{margin:0;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1}
+.key{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
+.key i{display:inline-block;width:1.2em;height:.8em;margin-right:.5em;background:#000;border:2px solid #000}
+.key .guess i{background:#fff}
+.forecast{list-style:none;margin:0;padding:0}
+.forecast li{margin:0 0 1rem}
+.forecast span{display:flex;align-items:center;gap:.6rem;margin-top:2px}
+.forecast i{height:14px;flex:none;width:calc((100% - 4.5rem)*var(--p)/100);background:#000;border:2px solid #000;box-sizing:border-box}
+.forecast .guess i{background:#fff}
+.forecast em{font-style:normal;font-variant-numeric:tabular-nums}

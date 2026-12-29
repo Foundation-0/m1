@@ -1,0 +1,2 @@
+TVV0 tau=6 slope=-1.006945 intercept=152.747863 fit_miss=0.574 fit_mean=101.8711
+TVV0 tau=0 slope=-0.378828 intercept=122.327267 fit_miss=1.740 fit_mean=101.8711

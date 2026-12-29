@@ -1,0 +1,4 @@
+g1: slow loads 390976, pulse strength R median 0.477 (pure noise ~0.023), largest phase step 20.44 us
+  clock gap ran 3.625..4.621 ppm; pause drift ran -3.823..+5.432 ppm (23 windows of 8 s)
+  slope of drift on gap: -1.669 +- 2.563 | leftover scatter if slope=-1: 2.781 ppm, if 0: 2.827, if +1: 2.911, best: 2.772
+  implied period: 125.08456 us in counter time; times (1+gap) = 125.08507

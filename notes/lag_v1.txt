@@ -1,0 +1,4 @@
+beats 66 gap range 91.62..113.19 Hz, sd 5.56 | TVV0 range 39.6..68.6 C
+  frozen tau=6: miss 1.82 Hz (offset +0.94, shape-only miss 1.56), r=-0.971
+  frozen tau=0: miss 3.93 Hz (offset -0.94, shape-only miss 3.82), r=-0.779
+  null, always guess the training mean: 5.56 | null, always guess this run's first value: 12.39 Hz

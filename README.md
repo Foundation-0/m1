@@ -4,7 +4,7 @@ Measurements of how one M1 Max laptop chip keeps time, uses memory, spends power
 Ordinary programs did all of it, without administrator (root) access.
 This repo holds the log, the probe code, the results and a second agent's check, so that you can test or extend them.
 
-One machine, one day: 27 December 2026. Start with [LOG.md](LOG.md). Unfinished work is in [OPEN_THREADS.md](OPEN_THREADS.md).
+One machine, two days: 27 and 28 December 2026. Start with [LOG.md](LOG.md). Unfinished work is in [OPEN_THREADS.md](OPEN_THREADS.md).
 
 **No search for earlier work was done. Treat every claim here as already known until someone checks.**
 
@@ -25,8 +25,11 @@ It is another Claude model on the same machine, so it may share some habits with
 | 1 | To stay on that rule, the counter skips or doubles whole ticks, at the predicted rates | measured | Partial: the check found skipped or doubled ticks, which corrected the first description. The log reports no check of the rates |
 | 1 | The two clock rates differ by about 4 parts per million. The log says they are most likely two crystals | measured | **No.** Only the first agent's analysis was run on the checker's recordings |
 | 1 | Heat moves that gap, seen under GPU and processor load | measured | No |
-| 1 | The gap can be read as a thermometer | lead (first attempt failed) | No |
+| 1 | The gap can be read as a thermometer: a locked model, with sensor `TVV0` and a 6 second delay, missed by 1.82 Hz (about 2 C) on a fresh run, against 5.56 Hz for guessing the average | measured, one fresh run | No yet (one is running) |
 | 2 | Loads from the shared memory system stall in a window that repeats every 125.084 us | measured | Yes, verified. Cause not tested |
+| 2 | The pause hits address bits 7 to 13 alike | measured | No |
+| 2 | The pause is not a rigid timer. It slides and sometimes steps by up to 18 us | lead (needs a repeat on a quiet machine) | No |
+| 2 | Heavy memory load may stretch the pause's period by a few parts per million | lead | No |
 | 3 | Flipping data bits costs power that an ordinary program can read (sensor key `PSVR`) | measured | Yes, verified |
 | 3 | macOS seems to hold back its CPU energy counters from ordinary programs | measured | No |
 | 5 | Keys `Tp08` and `Tp0S` follow the matrix maths units of the two fast core clusters | measured | Partial: these two behave as claimed. A third key, `Tp0K`, did not fit (explained in the log) |
@@ -50,6 +53,7 @@ Section 4 of the log is not published yet.
 | `data/` | Small data files and checksums for the large ones |
 | `verify/` | The independent check: code, printed output and its log |
 | [Release `data-2026-12-27`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-27) | Raw recordings, about 600 MB packed and 2 GB unpacked |
+| [Release `data-2026-12-28`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-28) | Second round: the clock-gap thermometer run (`data/hp2`) and the memory-pause recordings (`data/heart`), recorded while other work ran on the machine. Unpack from the repo root with `zstd -dc round2-recordings.tar.zst \| tar -xf -` |
 
 In `data/smc_keys_*.tsv`, every value that is not a floating-point (`flt`) number reads `redacted`.
 

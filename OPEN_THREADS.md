@@ -3,13 +3,14 @@
 What is not settled after 27 December 2026. Section numbers refer to [LOG.md](LOG.md).
 None of this has been searched for in earlier work, so look there before spending long on one.
 
-## a. What causes the 125.084 us memory pause? (section 2)
+## a. What causes the 125.084 us memory pause? (sections 2 and 11)
 
-The pause is measured and was independently verified. Its cause was not tested. Next questions:
+The pause is measured and was independently verified. Its cause was not tested.
+Section 11 adds leads, not results: the pause hits address bits 7 to 13 alike, it slides and steps rather than ticking like a rigid timer, and heavy memory load may change its period. That second run had other work on the machine, so it needs a quiet repeat.
 
-1. Does it depend on which address bits, or which memory channel, a load goes to?
-2. Which clock sets its period: the 24 MHz counter, the 32,768 Hz clock or something else?
-3. Does temperature change the period?
+Next:
+
+1. Repeat the pause recordings on a quiet machine.
 
 Start from `src/dram2.c` and `src/pulse2.py`.
 
@@ -18,14 +19,16 @@ Start from `src/dram2.c` and `src/pulse2.py`.
 The second agent's recordings gave the same line, but with the first agent's analysis (`src/twoclock_heldout.py`).
 A real check writes its own probe and its own analysis from the description alone, and includes a control that should fail.
 
-## c. Can the gap be read as a temperature? (section 1)
+## c. Can the clock gap be read as a temperature? (sections 1 and 11)
 
-Direct correlation failed. The key was chosen on two processor runs and missed by about 18 Hz on the GPU run.
+The locked model (sensor `TVV0`, 6 second delay) missed a fresh run by 1.82 Hz, about 2 C, against 5.56 Hz for guessing the average. Only the first agent has run this, so it is not yet independently checked.
 
-Next: fit a thermal-lag model, where the crystals follow the sensors with a delay.
-Test it on a fresh recording that played no part in the fit. The GPU run has already been looked at, so it no longer counts as fresh.
+Next:
 
-Start from `src/heatplace.py` and `src/heatplace_an.py`.
+1. Independent check of the thermometer: a second agent writes its own probes and analysis from the description alone, and includes a control that should fail.
+2. Find out where sensor `TVV0` sits.
+
+Start from `src/lag.py` and `src/lagscore.py`.
 
 ## d. Which core has `Tp0O`, `Tp0W` and `Tp0a`? (section 5)
 

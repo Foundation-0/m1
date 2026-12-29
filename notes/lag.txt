@@ -1,0 +1,15 @@
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+candidates 3743 | fit-set gap sd 3.17 Hz | g1 miss if always guessing the fit mean: 6.29 Hz
+chosen on p1+p2 (rank by fit miss):   key tau_s slope(Hz/unit) fit_miss -> g1_miss g1_r
+  TVV0     6 -1.007  0.57 -> 1.81 -0.960
+  TCDX     6 -1.011  0.59 -> 1.83 -0.959
+  TC11     6 -1.135  0.62 -> 3.59 -0.964
+  TC22     0 -1.969  0.64 -> 17.62 -0.689
+  TC33     0 -2.093  0.66 -> 17.43 -0.712
+  TC12     6 -0.958  0.67 -> 3.93 -0.971
+  TC10     6 -1.240  0.68 -> 2.40 -0.952
+  TC32     0 -1.859  0.68 -> 15.84 -0.687
+for reference only, best possible on g1 (chosen by peeking): TVV0 tau 12 miss 1.12

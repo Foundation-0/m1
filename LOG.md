@@ -32,9 +32,9 @@ I fixed a range of 95 to 115 Hz before looking at the checker's own recordings, 
 
 So these are two independent clocks, most likely two crystals. The watch-rate one is in charge, and the fast one fills in between its beats. That fits another fact: the counter kept counting through 39.6 hours of sleep.
 
-**Heat moves the gap (measured), but I cannot yet read it as a thermometer (lead).** With 28 seconds of GPU load the gap fell from 106 to 90 Hz, then climbed back to 103 Hz over the next half minute. Processor load pushed it down too. A program that only reads the clock can therefore tell that the Mac is warming up.
+**Heat moves the gap (measured).** With 28 seconds of GPU load the gap fell from 106 to 90 Hz, then climbed back to 103 Hz over the next half minute. Processor load pushed it down too. A program that only reads the clock can therefore tell that the Mac is warming up.
 
-I tried to turn this into a temperature reading: I picked the best of 179 temperature keys on two processor runs and tested it on the GPU run. That failed, with a typical miss of 18 Hz. The best guess is that the crystals warm and cool more slowly than the sensors I compared them with.
+My first try at turning this into a temperature reading failed, with a miss of 18 Hz. Section 11 has the version that works.
 
 ## 2. The shared memory system pauses about 7,995 times a second (measured)
 
@@ -48,7 +48,7 @@ Loads that miss the core's own cache are sometimes held up for an extra 170 bill
 | 6 MB buffer, in the core's own cache | 1.0 |
 | No memory traffic | 2.2 |
 
-I do not know what it is. The period is 32.02 times the usual 3.906 us DRAM refresh interval, which is close to 32 but not equal to it. Regular memory upkeep of some kind is the obvious guess. Periodic traffic from another part of the chip is also possible.
+I do not know what it is. The period is 32.02 times the usual 3.906 us DRAM refresh interval, which is close to 32 but not equal to it. Regular memory upkeep of some kind is the obvious guess. Periodic traffic from another part of the chip is also possible. Section 11 shows that it hits all addresses alike and is not a rigid timer.
 
 The independent check found the same 125.084 us with a blind search. It also found that almost all of these stalls add less than about 300 ns.
 
@@ -130,6 +130,32 @@ A second agent tested the four main claims from their description only. It wrote
 
 The two-clock gap was not independently checked, apart from being found in the checker's recordings with my analysis. The thermometer placement test and sections 4, 6, 7 and 8 were not checked either.
 
-## 11. Files
+## 11. Second round, 28 December
+
+**The two clocks work as a thermometer (measured, one fresh run).** The first attempt compared the gap with sensor temperatures directly. The fix is to delay the sensor reading, because the crystals warm more slowly than the sensors.
+
+The model is: gap in Hz = 152.75 - 1.007 x (sensor `TVV0` in C, passed through a 6 second lag). I chose the sensor and delay out of 3,743 combinations on two processor recordings, then locked every number.
+
+Then I recorded a new run a day later, with loads the model had not seen: memory reads, GPU and Neural Engine.
+
+| Way of predicting the gap | Typical miss |
+|---|---|
+| Locked model, 6 s delay | 1.82 Hz |
+| Same sensor, no delay | 3.93 Hz |
+| Always guess the training average | 5.56 Hz |
+| Always guess the run's first value | 12.39 Hz |
+
+Turned around, a program that reads only the clock can estimate that delayed temperature to about 2 C. I do not know where `TVV0` sits.
+
+As I recall, heat-driven clock drift has been used before to identify computers from far away. I have not looked that up.
+
+**The memory pause may not be a rigid timer (lead, needs a quiet repeat).** Another agent was compiling and compressing on this Mac during all the recordings below, so some of the movement may be its doing. I tracked the pause's position for 1 to 2 minutes at a time. It stays one sharp beat, but it slides, and sometimes steps by up to 18 us. A plain counter running off either crystal would not do that.
+
+- It hits addresses alike. Address bits 7 to 13 sit inside one memory page, so they are real hardware bits. In two recordings none made a difference beyond chance (largest z = 2.0 over 14 tries). Memory units picked by higher or scrambled bits would not show this way.
+- The steps did not line up with my own probes starting (0.24 of them, against 0.21 by chance).
+- Heavy memory load may stretch the period by a few parts per million (lead). One run showed about 6. A second run with quiet and busy blocks in turn showed a smaller, noisy difference of 1 to 3.
+- **Failed test.** I meant to learn which crystal times the pause by checking whether its drift follows the clock gap. It drifts several ppm by itself, far more than the gap moves, so the test could not decide.
+
+## 12. Files
 
 `src/` holds the probes, `notes/` their printed results, `verify/` the independent check. Small data files are in `data/`. The large raw recordings are attached to the GitHub release.

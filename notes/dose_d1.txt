@@ -1,0 +1,16 @@
+d1: block threads drift_ppm strength slow_loads_per_s  (first and last 1.5 s of each block left out)
+   0 0 fit  +5.40 trimmed  +2.74 R 0.61 3482
+   1 4 fit  +3.58 trimmed  +2.55 R 0.20 11871
+   2 0 fit  +3.80 trimmed  +2.04 R 0.42 4798
+   3 8 fit  +7.64 trimmed  +6.75 R 0.18 11800
+   4 0 fit  +2.52 trimmed  +1.70 R 0.41 5013
+   5 4 fit  +7.23 trimmed  +5.87 R 0.21 9858
+   6 0 fit  +4.09 trimmed  +2.09 R 0.46 4310
+   7 8 fit  +4.18 trimmed  +4.64 R 0.18 11115
+   8 0 fit  +4.76 trimmed  +4.79 R 0.48 4359
+   9 1 fit  +5.29 trimmed  +3.58 R 0.38 6622
+  10 0 fit  +1.69 trimmed  +1.70 R 0.57 3646
+  11 2 fit  +5.00 trimmed  +4.29 R 0.26 7438
+  12 0 fit  +6.53 trimmed  +4.42 R 0.58 3438
+  fit: quiet blocks mean +4.11 sd 1.53 | 1 threads mean +5.29 (n=1) | 2 threads mean +5.00 (n=1) | 4 threads mean +5.41 (n=2) | 8 threads mean +5.91 (n=2)
+  trimmed: quiet blocks mean +2.78 sd 1.20 | 1 threads mean +3.58 (n=1) | 2 threads mean +4.29 (n=1) | 4 threads mean +4.21 (n=2) | 8 threads mean +5.70 (n=2)

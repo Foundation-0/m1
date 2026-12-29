@@ -1,0 +1,42 @@
+chain_prereg, written 29 Dec, before any fresh recording. Nothing here has been run on new data yet.
+The idea came from the third and fourth checks' recordings, so those cannot test it (src/timer_chain.py,
+notes/timer_chain.txt). The one fitted number, W, came from the third check's s1 alone.
+
+Claim: each train is a job that waits 200 ms after its last stall ends, then works for about 0.5 ms.
+The 125.08 us pulse restarts at the start of train B's work, 132.7 us before the first long stall.
+
+Record, on a machine left alone, plugged in, any load noted:
+  clang -O2 -o bin/rec4 verify4/rec.c
+  caffeinate -i bin/rec4 data/heart/chain1 r360 6 60 701 dram:P cache:P
+Score T1 to T5, with nothing changed in the script:
+  python3 -I -B src/timer_chain.py score data/heart/chain1
+Then T6, from both runs:
+  python3 -I -B src/timer_chain.py pair data/heart/chain1 data/heart/chain2
+
+T1  wait (end of last stall to the next early stall): A 200003.7 +/- 0.3 us, B 200013.2 +/- 0.3 us.
+T2  pulse after B = end of B's last stall one round earlier + 200013.23 us. Within 0.5 us in 95% or more
+    of rounds, at least 10 points better than guessing the same move every round, and below 10% when
+    the rounds are shuffled. No round is dropped for having an unclear pulse.
+T3  of rounds that jump 3 us or more beyond the usual move, 90% or more are forecast within 1.5 us.
+    Fewer than 10 such rounds: cannot be judged.
+T4  a short stall in the 1 us slot 132.7 us before B's first long stall, in more than 0.1 of bursts and
+    at least 5 times as often as in the same slot 50 ms later.
+T5  rounds more than 2 us ahead: at most 0.5%. Rounds late by more than 2 us: at least 5 times as many.
+
+T6, under graphics load: a second run, chain2, same command with seed 702, with `bin/load gpu 360 1`
+running throughout. Judged only if B's period differs from chain1's by 0.5 us or more. Pass: B's work
+changes by at least twice as much as B's wait does, whichever way each one moves.
+Fewer than 100 rounds of B in either run: cannot be judged.
+
+If T1 or T2 fails, the claim fails as written.
+
+Dry run on recordings already used to form the idea, so NOT a test: 4.s1 and 4.s2 pass T1, T2, T4, T5 and
+have too few jumps for T3. The 20 s pilot is too short for T2, T3 and T5. With W set wrong by 6.8 us, T2
+on 4.s2 falls from 97% to 0%.
+
+Amended 29 Dec, still before any fresh recording. The first version of the script could not score T6, so
+`pair` was added. The marks for T1 to T5 did not change. T6 gained the floor of 100 rounds, the same as T2 has,
+and the words "whichever way each one moves". The scorer puts known changes in the right place
+(src/timer_chain_check.py, notes/timer_chain_check.txt).
+sha256 of src/timer_chain.py as frozen for the fresh run:
+  77cd19caeba27356212b7185a45c310dee8b5c5123e466ba1b6314a324f3b0ed

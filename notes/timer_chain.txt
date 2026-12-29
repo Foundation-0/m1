@@ -1,0 +1,60 @@
+1. THE ROUND IN TWO PARTS. work = early stall to end of last tooth; wait = from there to the next early stall
+  3.s1     A  period 200497.02 = work 493.38 + wait 200003.64;  early stall at -131.58;  of 819 rounds 37 late by over 2 us, 0 ahead
+  3.s1     B  period 200509.36 = work 496.22 + wait 200013.14;  early stall at -132.71;  of 827 rounds 15 late by over 2 us, 0 ahead
+  3.s2_ui  A  period 200496.98 = work 493.34 + wait 200003.64;  early stall at -131.58;  of 685 rounds 22 late by over 2 us, 0 ahead
+  3.s2_ui  B  period 200509.39 = work 496.22 + wait 200013.17;  early stall at -132.71;  of 664 rounds 10 late by over 2 us, 0 ahead
+  3.s3_dramA  period 200497.02 = work 493.31 + wait 200003.71;  early stall at -131.58;  of 406 rounds 22 late by over 2 us, 0 ahead
+  3.s3_dramB  period 200509.50 = work 496.27 + wait 200013.22;  early stall at -132.71;  of 395 rounds 9 late by over 2 us, 0 ahead
+  4.pilot  A  period 200497.84 = work 494.15 + wait 200003.68;  early stall at -131.62;  of 79 rounds 2 late by over 2 us, 0 ahead
+  4.pilot  B  period 200510.89 = work 497.60 + wait 200013.29;  early stall at -132.71;  of 88 rounds 1 late by over 2 us, 0 ahead
+  4.s1     A  period 200497.84 = work 494.09 + wait 200003.75;  early stall at -131.62;  of 381 rounds 27 late by over 2 us, 0 ahead
+  4.s1     B  period 200510.83 = work 497.57 + wait 200013.26;  early stall at -132.71;  of 388 rounds 9 late by over 2 us, 0 ahead
+  4.s2     A  period 200497.58 = work 493.90 + wait 200003.68;  early stall at -131.67;  of 207 rounds 16 late by over 2 us, 0 ahead
+  4.s2     B  period 200510.66 = work 497.38 + wait 200013.27;  early stall at -132.73;  of 204 rounds 6 late by over 2 us, 0 ahead
+  4.s4     A  period 200497.55 = work 493.82 + wait 200003.73;  early stall at -131.62;  of 54 rounds 6 late by over 2 us, 0 ahead
+  4.s4     B  period 200510.65 = work 497.33 + wait 200013.32;  early stall at -132.71;  of 55 rounds 1 late by over 2 us, 0 ahead
+  A spread over recordings: period 0.86, work 0.84, wait 0.11;  work takes 94% of a change in period
+  B spread over recordings: period 1.53, work 1.38, wait 0.18;  work takes 92% of a change in period
+2. THE EARLY STALL. Short stalls per burst in a 1 us slot, against the same slot 50 ms later
+  3.s1     A at -131.6: 0.38 against 0.002  B at -132.7: 0.38 against 0.000  B at -112.6: 0.32 against 0.007
+  3.s2_ui  A at -131.6: 0.36 against 0.001  B at -132.7: 0.35 against 0.000  B at -112.6: 0.33 against 0.000
+  3.s3_dramA at -131.6: 0.35 against 0.007  B at -132.7: 0.42 against 0.002  B at -112.6: 0.39 against 0.012
+  4.s1     A at -131.6: 0.48 against 0.007  B at -132.7: 0.52 against 0.009  B at -112.6: 0.47 against 0.011
+3. WHICH EVENT THE PULSE FOLLOWS AFTERWARDS. Scatter of (pulse - event), bursts with a clear pulse
+  3.s1     A n=153  early stall -2.59 +/- 0.308   first tooth -9.09 +/- 0.294   last tooth +6.72 +/- 0.134   off by over 2 us from the best one: 1%
+  3.s1     B n=319  early stall +0.11 +/- 0.028   first tooth -7.52 +/- 0.089   last tooth +7.26 +/- 0.333   off by over 2 us from the best one: 1%
+  3.s2_ui  A n=102  early stall -2.74 +/- 0.227   first tooth -9.21 +/- 0.247   last tooth +6.69 +/- 0.134   off by over 2 us from the best one: 1%
+  3.s2_ui  B n=241  early stall +0.11 +/- 0.032   first tooth -7.53 +/- 0.083   last tooth +7.27 +/- 0.269   off by over 2 us from the best one: 0%
+  3.s3_dramB n=146  early stall +0.11 +/- 0.028   first tooth -7.51 +/- 0.075   last tooth +7.22 +/- 0.345   off by over 2 us from the best one: 1%
+  4.s1     B n= 84  early stall +0.07 +/- 0.032   first tooth -7.55 +/- 0.117   last tooth +5.99 +/- 0.268   off by over 2 us from the best one: 0%
+  4.s2     B n= 87  early stall +0.09 +/- 0.037   first tooth -7.55 +/- 0.095   last tooth +6.14 +/- 0.450   off by over 2 us from the best one: 2%
+4. DOES THE OLD PULSE STOP AT THE EARLY STALL? Stalls per period on the old beat, by time before or after the first tooth
+  3.s1     A n=350  [-758,-633] 0.39  [-633,-508] 0.39  [-508,-382] 0.41  [-382,-257] 0.39  [-257,-132] 0.43  [-132,-7] 0.01  [-7,118] 0.05  [118,243] 0.05  [243,368] 0.01  [368,493] 0.01
+  3.s1     B n=354  [-758,-633] 0.38  [-633,-508] 0.39  [-508,-382] 0.36  [-382,-257] 0.33  [-257,-132] 0.39  [-132,-7] 0.02  [-7,118] 0.06  [118,243] 0.08  [243,368] 0.02  [368,493] 0.02
+  3.s2_ui  A n=235  [-758,-633] 0.38  [-633,-508] 0.40  [-508,-382] 0.41  [-382,-257] 0.34  [-257,-132] 0.36  [-132,-7] 0.01  [-7,118] 0.04  [118,243] 0.03  [243,368] 0.02  [368,493] 0.00
+  3.s2_ui  B n=240  [-758,-633] 0.38  [-633,-508] 0.33  [-508,-382] 0.35  [-382,-257] 0.38  [-257,-132] 0.37  [-132,-7] 0.01  [-7,118] 0.03  [118,243] 0.02  [243,368] 0.02  [368,493] 0.02
+5. FORECAST ONE ROUND AHEAD, train B: pulse = end of last tooth + 200013.23 us. Constant from 3.s1
+  3.s1      within 0.5 us 99.6%; same move every round 79.9%; shuffled 0.6%  (815 of 827 rounds with a clear pulse; over all 827, clear or not, 99.6%)
+            all rounds: 9 jumps of 3 us or more beyond the usual move (9 later), forecast within 1.5 us: 9
+            all rounds: 4 jumps of 6 us or more beyond the usual move (4 later), forecast within 1.5 us: 4
+  3.s2_ui   within 0.5 us 99.8%; same move every round 80.3%; shuffled 1.8%  (649 of 664 rounds with a clear pulse; over all 663, clear or not, 99.8%)
+            all rounds: 6 jumps of 3 us or more beyond the usual move (6 later), forecast within 1.5 us: 6
+            all rounds: 4 jumps of 6 us or more beyond the usual move (4 later), forecast within 1.5 us: 4
+  3.s3_dram within 0.5 us 99.3%; same move every round 75.1%; shuffled 2.2%  (273 of 395 rounds with a clear pulse; over all 395, clear or not, 99.5%)
+            all rounds: 6 jumps of 3 us or more beyond the usual move (6 later), forecast within 1.5 us: 6
+            all rounds: 4 jumps of 6 us or more beyond the usual move (4 later), forecast within 1.5 us: 4
+  4.s1      within 0.5 us 97.7%; same move every round 81.6%; shuffled 0.0%  (87 of 388 rounds with a clear pulse; over all 388, clear or not, 97.7%)
+            all rounds: 6 jumps of 3 us or more beyond the usual move (6 later), forecast within 1.5 us: 3
+            all rounds: 2 jumps of 6 us or more beyond the usual move (2 later), forecast within 1.5 us: 2
+  4.s2      within 0.5 us 96.5%; same move every round 79.6%; shuffled 0.0%  (142 of 204 rounds with a clear pulse; over all 204, clear or not, 97.1%)
+            all rounds: 1 jumps of 3 us or more beyond the usual move (1 later), forecast within 1.5 us: 1
+            all rounds: 1 jumps of 6 us or more beyond the usual move (1 later), forecast within 1.5 us: 1
+6. DOES THE PULSE EVER MOVE AWAY FROM A BURST? 30 ms slices with no burst in them, one against the next
+  3.s1     4441 comparisons, 0 moves over 1 us []
+  3.s2_ui  3653 comparisons, 0 moves over 1 us []
+  3.s3_dram1786 comparisons, 0 moves over 1 us []
+7. AFTER A RESTART: from the end of A to the early stall of B, first pair seen in each stretch of loading
+  sorted, us: 9.2 9.2 9.3 9.3 9.3 9.6 9.7 9.9 12.0 13.5 22.2 22.5 22.6 22.6 23.3 23.3 26.5 31.7 33.7 35.5 40.0 42.3 42.4 43.5 51.6 52.3 56.3 56.6 65.3 74.3 175.2 184.4 343.8
+8. HELD LOADS THAT ARE NOT IN A BURST, per second, same moment on two cores
+  4.pilot  memory loop 204, cache loop 183;  of 3 us or more: 164 and 136
+  4.s1     memory loop 164, cache loop 159;  of 3 us or more: 91 and 72

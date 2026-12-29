@@ -52,7 +52,7 @@ Loads that miss the core's own cache are sometimes held up for an extra 170 bill
 | 6 MB buffer, in the core's own cache | 1.0 |
 | No memory traffic | 2.2 |
 
-I do not know what it is. The period is 32.02 times the usual 3.906 us DRAM refresh interval, which is close to 32 but not equal to it. Regular memory upkeep of some kind is the obvious guess. Periodic traffic from another part of the chip is also possible. Section 11 has later results: it takes a new timing about ten times a second, around bursts of longer stalls.
+I do not know what it is. The period is 32.02 times the usual 3.906 us DRAM refresh interval, which is close to 32 but not equal to it. Regular memory upkeep of some kind is the obvious guess. Periodic traffic from another part of the chip is also possible. Section 11 has later results: it takes a new timing about ten times a second, around bursts of longer stalls that look like two background jobs.
 
 The independent check found the same 125.084 us with a blind search. It also found that almost all of these stalls add less than about 300 ns.
 
@@ -132,6 +132,7 @@ About half the regulator readings from the standard sensor interface are nonsens
 - To find which train moves the pause, I kept only loads near where I expected it. Only 2 to 3% of the loads in the gap passed, so the answer was built in.
 - I gave 2 to 2.5 s as the quiet time that restarts the trains, from my own runs on one afternoon. The fourth checker saw restarts after 250 ms.
 - My burst finder allowed 6 us of jitter between stalls and silently missed bursts. The misses looked like unexplained jumps.
+- I measured the pulse's place by averaging the slow loads. Unrelated loads dragged the average about, and I read the scatter as jumps with no cause.
 - My slide estimator searched only down to -10 ppm. On a busy run the true value needed was outside what it handled, and every window came back at the edge without any warning.
 
 - I wrote in the README that graphics load is most of why the slide moves. The fresh run `g3` gave a difference that a matched null did not separate (8 of 20 placements as large). The claim is withdrawn, and the README row now says so.
@@ -206,6 +207,8 @@ The pause of section 2 is a short stall about every 125.083 us. Between bursts i
 
 The new timing puts a short stall 7.35 us (train B) or 8.5 us (train A) before the burst's start, plus whole periods.
 
+The next section, "The trains are jobs that wait 200 ms", accounts for train B's offset and most of the large jumps.
+
 **The long stalls do not cause the change.** It is in place 133 us before the first of them. A burst begins earlier than it looks. What sets it off is unknown.
 
 I first saw this in the third check's recordings, in time windows with no pass mark (`notes/handover.txt`). I then wrote marks and ran them on the fourth checker's recordings (`notes/handover_prereg.txt`, P13). All passed: the early stall is there in 43% of train A bursts and 51% of train B bursts, the old timing runs at full rate until 180 us before, and in the last 120 us it falls to 5% of that. My code did this, so no other agent has checked it.
@@ -223,7 +226,7 @@ So what I had called "pushes" are mostly not pushes. A round lasts not quite a w
 
 My control, shifting the burst times by a fixed amount, could not have told anything for train B.
 
-**The large jumps are only partly explained.** With A and B offsets taken from P10, the burst times predict each round's move within 1.5 us in 91%, 90% and 68% of rounds in three recordings. For moves of 6 us or more the figures are 61%, 66% and 24%.
+**The large jumps looked only partly explained.** Most of the shortfall was my estimator (next section). With A and B offsets taken from P10, the burst times predict each round's move within 1.5 us in 91%, 90% and 68% of rounds in three recordings. For moves of 6 us or more the figures are 61%, 66% and 24%.
 
 My written version of this test (P11) **failed**. Its typical error was 0.5 to 2.1 us against a mark of under 0.5, and only about a third of the rounds that moved 3 us or more were predicted to.
 
@@ -232,6 +235,48 @@ My written version of this test (P11) **failed**. Its typical error was 0.5 to 2
 In my runs they came from 0.02 to 0.4 a second and got rarer the longer the machine had been quiet. A graphics job, a memory sweep, a processor spin, a Neural Engine request, disk reads, disk writes and drive flushes, run at random moments, did not set them off.
 
 **Why I trust that the jumps are real.** In two 100 s runs there were 26 and 22 steps of 6 us or more, against at most 3 and 2 in 200 fake recordings with a perfectly steady beat. Real recordings played backwards turned every forward jump into a backward one. A written prediction (`notes/stair_prereg.txt`) passed on two fresh runs, the second only just.
+
+### The trains are jobs that wait 200 ms, then work for half a millisecond (measured, found after the fact)
+
+This is a fresh look at the third and fourth checks' recordings. No new data was taken. Code: `src/timer_chain.py`. Output: `notes/timer_chain.txt`. Another agent has not checked it.
+
+**The round splits in two.** A short stall comes about 132 us before the first long one. Call it the early stall. In a 1 us slot it shows up in 35 to 52% of bursts, which is about how often my loop catches any pulse, against 1% or less in the same slot 50 ms later.
+
+| | Train A | Train B |
+|---|---|---|
+| Work: early stall to the end of the last long stall | 493.3 to 494.2 us | 496.2 to 497.6 us |
+| Wait: from there to the next early stall | 200,003.6 to 200,003.8 us | 200,013.1 to 200,013.3 us |
+
+Over seven recordings the wait moves by 0.11 us (A) and 0.18 us (B), and the period by 0.86 and 1.53 us. More than 90% of any change in the period is in the work.
+
+**It behaves like a timer set again after each job.** Of 5,252 rounds within 200 us of the usual length, 183 came more than 2 us late and none came more than 2 us early. The delay stays. The fourth checker's finder lists some early rounds. Those I looked at are train A bursts filed as B, or false patterns.
+
+**Train B's offset is explained.**
+
+- **Train B restarts the pulse at its early stall.** Up to there the old beat is as strong as ever (0.37 to 0.39 stalls a period). In the next period it is gone (0.01 to 0.02). Afterwards the pulse follows the early stall to about 0.03 us, against 0.09 us for the first long stall. 132.7 - 125.08 = 7.6 us, close to the 7.35 us above.
+- **Train A sets it once more, at its last long stall.** The pulse then follows that stall to 0.13 us, against 0.25 to 0.29 us for the first. That is why A's offset looked loose.
+
+**The jumps are late rounds.** The forecast is: pulse after B = end of B's last stall one round earlier + 200,013.23 us. The constant comes from one recording (`s1` of the third check).
+
+| Recording | Forecast within 0.5 us | Guessing the same move every round | Jumps of 3 us or more forecast |
+|---|---|---|---|
+| Third check `s1` (constant fitted here) | 99.6% | 80% | 9 of 9 |
+| Third check `s2_ui` | 99.8% | 80% | 6 of 6 |
+| Third check `s3_dram` | 99.5% | 75% | 6 of 6 |
+| Fourth check `s1` | 97.7% | 82% | 3 of 6 |
+| Fourth check `s2` | 97.1% | 80% | 1 of 1 |
+
+The forecast and jump columns count every round where both bursts were found. The guess is scored on rounds with a clear pulse. Shuffled rounds score under 3%. A jump here is a move at least 3 us beyond the usual one. All 28 went later, and all 15 of 6 us or more were forecast. The three misses are not explained.
+
+Away from bursts the pulse did not move: 9,880 comparisons of one 30 ms slice with the next, and no move over 1 us.
+
+**What was wrong before.** `comb_reset.py` found the pulse by averaging, and unrelated slow loads drag an average about. On the third check's `s1`, with the same windows, it gave 130 moves of 3 us or more. Taking the sharpest point gives 34.
+
+**After a restart the two jobs run back to back.** The smallest gap from the end of A to B's early stall is 9.2 to 9.9 us, seen in 8 of 33 stretches. The next group is about 13 us later, one round of sliding.
+
+**Most other held loads are probably not memory.** In the fourth check's `s1`, a cache-only loop on another core had 159 held loads a second outside the trains, and the memory loop 164. That fits the core being interrupted. For loads held 3 us or more the memory loop had more (91 against 72), so some may be memory.
+
+**Limits.** One machine. The idea came from these same recordings. Pass marks for a fresh run are in `notes/chain_prereg.txt`, and it has not been run. What the jobs are is still unknown. Upkeep of the memory by firmware would fit, and nothing here tests it.
 
 ### Two trains of memory stalls (measured)
 
@@ -266,6 +311,7 @@ Each of these was published here before being corrected.
 3. "Train A pushes it and train B does not." **Wrong.** My test kept only loads near where I expected the pulse, 2 to 3% of those in the gap, so the answer was built in.
 4. "The trains restart after 2.5 s of quiet, not after 2 s." **Wrong** as a rule. It was one afternoon's figure.
 5. "Bursts of long stalls restart the pause." The timing changes before the first long stall.
+6. "The large jumps are only partly explained." Narrowed: they are late rounds. Found after the fact.
 
 ### Between restarts, the pause may be counting the 24 MHz clock (lead)
 

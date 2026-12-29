@@ -30,8 +30,9 @@ It is another Claude model on the same machine, so it may share some habits with
 | 2 | The pause hits address bits 7 to 13 alike | measured | No |
 | 2 | Around each burst of memory stalls the 125 us pause takes a new timing: 7.35 or 8.5 us before the burst, plus whole periods. This is what moves it by about 2 us each round | measured | Yes, fourth round: found there |
 | 2 | The new timing is in place 133 us before the first long stall, so the long stalls do not cause it | measured | No: my code, on the fourth round's recordings |
+| 2 | The bursts act like two jobs that wait 200 ms, then work for 0.5 ms | measured, found after the fact | No. Fresh run planned |
 | 2 | Memory loads are held by two trains of four stalls, every 200.498 and 200.511 ms. Cached data is not affected. Both restart after memory goes quiet | measured | Yes, fourth round: narrowed |
-| 2 | Now and then the pulse jumps 3 to 27 us. On a quiet machine jumps go later. Burst times explain only part of the large ones | measured | Yes, third round: narrowed |
+| 2 | Now and then the pulse jumps 3 to 27 us. On a quiet machine jumps go later. They are rounds where a job ran late: 25 of 28 were forecast one round ahead (16 of 19 outside the recording that set the constant) | measured. The cause was found after the fact | Third round: narrowed. The cause: no |
 | 2 | Between bursts the pause may be counting 3002 ticks of the 24 MHz clock. It failed one run on a busy machine. A fresh run close to quiet passed its marks (one run. Mean offset -0.13 ppm, not explained) | lead | No |
 | 2 | Under graphics load the movement per round grows, up to 3 us, in three recordings | measured | No |
 | 2 | **Withdrawn:** graphics load is most of why the slide moves. A fresh run did not separate load from chance (8 of 20 placements as large) | failed | Yes, 29 December retest: failed |
@@ -135,6 +136,8 @@ python3 -I -B src/coh.py                          # do the steps keep one phase 
 The memory stalls, from the third check's recordings and two of mine:
 
 ```sh
+python3 -I -B src/timer_chain.py                  # the round as a 200 ms wait plus work (notes/timer_chain.txt, about 10 seconds)
+python3 -I -B src/timer_chain_check.py /tmp/t6    # does its T6 scorer put known changes in the right place? (notes/timer_chain_check.txt)
 python3 -I -B src/trains.py                       # the two trains of stalls (needs data/heart/burst_mem.bin)
 python3 -I -B src/burst_follow.py                 # follow train A round by round, against a moved grid
 python3 -I -B src/comb_reset.py 6                 # does each burst restart the pause? (yes, offset -7.8 us)

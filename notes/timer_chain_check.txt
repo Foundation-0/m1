@@ -1,0 +1,8 @@
+ok  nothing added                     T6 CANNOT JUDGE  the period changed by under 0.5 us. B's period changed by +0.00 us, work by +0.00, wait by +0.00;  388 and 388 rounds
+ok  0.3 us to the work                T6 CANNOT JUDGE  the period changed by under 0.5 us. B's period changed by +0.30 us, work by +0.29, wait by +0.01;  388 and 388 rounds
+ok  1 us to the work                  T6 PASS  B's period changed by +1.00 us, work by +1.00, wait by +0.00;  388 and 388 rounds
+ok  1 us to the wait                  T6 FAIL  B's period changed by +1.00 us, work by +0.00, wait by +1.00;  388 and 388 rounds
+ok  0.5 us to each                    T6 FAIL  B's period changed by +1.00 us, work by +0.50, wait by +0.50;  388 and 388 rounds
+ok  0.9 to the work, 0.3 to the wait  T6 PASS  B's period changed by +1.20 us, work by +0.88, wait by +0.32;  388 and 388 rounds
+ok  1 us off the work                 T6 PASS  B's period changed by -1.00 us, work by -1.00, wait by -0.00;  388 and 388 rounds
+ok  1 us off the wait                 T6 FAIL  B's period changed by -1.00 us, work by +0.00, wait by -1.00;  388 and 388 rounds

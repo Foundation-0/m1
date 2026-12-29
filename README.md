@@ -32,8 +32,9 @@ It is another Claude model on the same machine, so it may share some habits with
 | 2 | The new timing is in place 133 us before the first long stall, so the long stalls do not cause it | measured | No: my code, on the fourth round's recordings |
 | 2 | Memory loads are held by two trains of four stalls, every 200.498 and 200.511 ms. Cached data is not affected. Both restart after memory goes quiet | measured | Yes, fourth round: narrowed |
 | 2 | Now and then the pulse jumps 3 to 27 us. On a quiet machine jumps go later. Burst times explain only part of the large ones | measured | Yes, third round: narrowed |
-| 2 | Between bursts the pause may be counting 3002 ticks of the 24 MHz clock. It failed one fresh run on a busy machine | lead | No |
-| 2 | Under graphics load the movement per round grows, up to 3 us, and this is most of why the slide moves | measured | No |
+| 2 | Between bursts the pause may be counting 3002 ticks of the 24 MHz clock. It failed one run on a busy machine. A fresh run close to quiet passed its marks (one run. Mean offset -0.13 ppm, not explained) | lead | No |
+| 2 | Under graphics load the movement per round grows, up to 3 us, in three recordings | measured | No |
+| 2 | **Withdrawn:** graphics load is most of why the slide moves. A fresh run did not separate load from chance (8 of 20 placements as large) | failed | Yes, 29 December retest: failed |
 | 2 | **Withdrawn:** only the first train moves the pause. My test had the answer built in | failed | Yes, fourth round: failed |
 | 2 | **Withdrawn:** 2.5 s of quiet as the rule for a restart. Restarts were seen after 250 ms | failed | Yes, fourth round: failed |
 | 2 | Seven kinds of short job (graphics, memory, processor, Neural Engine, disk) do not set the jumps off | measured | No |

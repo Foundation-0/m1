@@ -1,0 +1,11 @@
+s2, 150 s with both running: long loads 26150 on one core, 142691 on the other
+   share of one with a long load on the other within  2 us: 24.3%   same after shifting by 7 ms:  0.5%
+   share of one with a long load on the other within  5 us: 25.0%   same after shifting by 7 ms:  1.2%
+   share of one with a long load on the other within 10 us: 25.7%   same after shifting by 7 ms:  2.2%
+   bursts found: 756 and 716;  share of bursts starting within 5 us of each other: 79.6%
+s1.npz: 903 bursts; 867 of 902 gaps are one period: median 200.4970 ms, middle 80% from 200.4966 to 200.4978, sd 181 us
+        all gaps as whole periods: miss in us, median of size 0.2, 90th 2.7;  first 24 gaps in ms: 201.061 199.949 200.497 200.497 200.498 200.497 200.497 200.497 200.497 200.498 200.498 200.498 200.497 200.498 200.498 200.497 200.497 200.497 200.497 200.497 200.498 200.497 200.498 200.496
+s2_ui.npz: 757 bursts; 710 of 756 gaps are one period: median 200.4969 ms, middle 80% from 200.4965 to 200.4977, sd 161 us
+        all gaps as whole periods: miss in us, median of size 0.2, 90th 3.7;  first 24 gaps in ms: 200.497 200.497 200.497 200.496 155.076 245.921 200.497 200.497 200.496 200.497 200.497 200.497 200.497 200.497 200.497 200.498 200.497 200.497 200.497 200.497 200.497 200.497 200.496 200.497
+s3_dram.npz: 481 bursts; 377 of 480 gaps are one period: median 200.4969 ms, middle 80% from 200.4966 to 200.4984, sd 155 us
+        all gaps as whole periods: miss in us, median of size 0.3, 90th 61498.9;  first 24 gaps in ms: 200.497 200.497 200.497 201.104 199.900 200.497 175.675 225.327 200.497 200.497 200.496 200.497 200.498 200.497 200.497 200.497 200.498 200.497 200.497 200.497 200.498 200.501 200.497 200.498

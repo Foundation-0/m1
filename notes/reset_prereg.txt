@@ -1,0 +1,31 @@
+P7, written 29 Dec before the run. Seen so far: in four recordings the second stall train (B) sits
+0.35 to 0.75 ms after the first (A) when the recorder's loop begins, and B - A grows 12.45 us a round.
+Guess: something a starting recorder does restarts both trains. One recorder runs 135 s while other
+things are started. A restart = a step of 150 us or more in B - A (after removing 12.45 us a round),
+or in A's own phase.
+Guessed to restart them: starting a 2 s copy of the recorder that allocates and fills 1 GB (t=75, t=120).
+Guessed not to: running /usr/bin/true (t=15), a processor spin (t=30).
+Exploratory: 2 s memory-read load (t=45), graphics load (t=60), matrix load (t=90), a recorder copy
+with only 32 KB (t=105).
+
+P7 RESULT: FAILED. No event restarted either train, including the 1 GB recorder copies.
+
+P8, written before the run. New guess: the trains restart when one recorder's own memory traffic
+stops and starts again. One process: memory loads 20 s; cache-only loop 3 s; memory 20 s;
+cache-only 30 s; memory 20 s; asleep 30 s; memory 20 s.
+A restart = B - A at the start of a memory stretch back between 0.3 and 1.2 ms, although by the
+elapsed time it should have grown far past that.
+Guessed: restart after the 30 s gaps (cache-only and asleep). No guess for the 3 s gap.
+
+P8 RESULT: PASSED. B - A was 0.50, 0.65, 0.52, 0.50 ms at the start of the four memory stretches
+(12.9 to 13.6 us a round within each). Even the 3 s gap restarted them.
+
+P9, written before the run. A second recorder loads memory without any pause for 60 s. The first runs
+memory 20 s, cache-only 10 s, memory 20 s. My guess: the restart follows the whole machine's memory
+activity, so with the second recorder running there is NO restart: B - A in the second stretch carries
+on (within 0.3 ms of the value the first stretch predicts). The other outcome, a return to 0.5 ms,
+would tie the restart to the one program's own traffic.
+
+P9 RESULT: PASSED. With the second recorder running, B - A came back at 2.66 ms where carrying on predicts 2.73 ms.
+
+Exploratory, no guess: how short a pause restarts them? One recorder: d15 c0.03 d10 c0.1 d10 c0.3 d10 c1 d10.

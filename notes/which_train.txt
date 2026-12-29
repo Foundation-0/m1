@@ -1,0 +1,6 @@
+s1: 691 rounds with the trains 2.5 to 60 ms apart (median 7.1 ms, A first in 100%)
+   pulse moved, from before both: between them +1.87 +/- 0.05 us (597 loads);  after both +1.70 +/- 0.00 us (112836 loads)
+s2_ui: 546 rounds with the trains 2.5 to 60 ms apart (median 6.2 ms, A first in 100%)
+   pulse moved, from before both: between them +1.86 +/- 0.07 us (293 loads);  after both +1.72 +/- 0.00 us (88996 loads)
+s3_dram: 268 rounds with the trains 2.5 to 60 ms apart (median 4.5 ms, A first in 100%)
+   pulse moved, from before both: between them +1.26 +/- 0.11 us (181 loads);  after both +1.79 +/- 0.00 us (46162 loads)

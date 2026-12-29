@@ -3,22 +3,22 @@
 What is not settled after 29 December 2026. Section numbers refer to [LOG.md](LOG.md).
 None of this has been searched for in earlier work, so look there before spending long on one.
 
-## a. What pushes the memory pause, and how often? (sections 2 and 11)
+## a. What holds memory, and what pushes the pause? (sections 2 and 11)
 
-Every 200.5 ms something pushes the pause later, usually by 1.75 us, now and then by 3 to 27 us. Under graphics load the push grows. What does it is not known.
-
-Not the trigger of the large pushes, as tested: a graphics job, a memory sweep, a processor spin, a Neural Engine request, disk reads, disk writes, drive flushes.
+Two trains of four memory stalls repeat every 200.4975 ms and 200.5100 ms. The first pushes the pause later, usually by 1.75 us, now and then by 3 to 27 us. Under graphics load the push grows. What the trains are is not known.
 
 Next:
 
-1. Look for the 200.5 ms period elsewhere: power readings, interrupts, IOReport's `PMP` channels with `DCS` in their names.
-2. See whether a long load happens at the push. The third check's recordings keep load durations (`verify3/data`).
-3. Find what restarts the push timer. Its phase holds within a recording and not across them.
-4. Find what makes a push large: heat or power at the graphics cores, network traffic, screen changes, USB, sleep and wake.
-5. Retest the 3002-tick idea on a quiet machine (`src/g3.sh`, pass marks in `notes/saw_prereg.txt`). If it holds, explain the 0.14 ppm miss.
-6. Record the third check's two missing load runs: `verify3/run_scored.sh S4 S5`.
+1. Find what the trains are. See whether the stalls change with heat, with memory speed, or when the GPU does the loading. Look for the same periods in IOReport's `PMP` channels with `DCS` in their names.
+2. See whether particular addresses are held by one train and not the other. That would say which part of memory each one looks after.
+3. Explain why only the first train moves the pause.
+4. Find what makes a push large. It is not longer stalls.
+5. Find what the 2 to 2.5 s cut-off for restarts belongs to, and whether the trains run at all while memory is quiet.
+6. Retest the 3002-tick idea on a quiet machine (`src/g3.sh`, pass marks in `notes/saw_prereg.txt`). If it holds, explain the 0.14 ppm miss.
+7. Record the third check's two missing load runs: `verify3/run_scored.sh S4 S5`.
+8. Have someone who has not read this code check the two trains.
 
-Start from `src/saw.py`, `src/saw4.py` and `verify3/`.
+Start from `src/bursts.c`, `src/trains.py` and `src/which_train.py`.
 
 ## b. What are the two rates? (section 1)
 

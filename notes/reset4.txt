@@ -1,0 +1,5 @@
+stretch from   0.00 s after a pause of     0 ms: B - A at start +0.51 ms, at end +1.48 ms  (58 of 65 pairs)
+stretch from  15.03 s after a pause of    30 ms: B - A at start +1.47 ms, at end +2.08 ms  (37 of 38 pairs);  with no restart it would start at +1.48
+stretch from  25.13 s after a pause of   100 ms: B - A at start +2.10 ms, at end +2.77 ms  (35 of 35 pairs);  with no restart it would start at +2.09
+stretch from  35.43 s after a pause of   300 ms: B - A at start +2.76 ms, at end +3.39 ms  (41 of 41 pairs);  with no restart it would start at +2.79
+stretch from  46.43 s after a pause of  1000 ms: B - A at start +3.43 ms, at end +4.05 ms  (44 of 44 pairs);  with no restart it would start at +3.45

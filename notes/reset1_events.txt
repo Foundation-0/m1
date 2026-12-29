@@ -1,0 +1,8 @@
+true x3: from 15.0 to 15.0 s
+processor spin: from 30.0 to 32.0 s
+memory read load: from 45.0 to 47.0 s
+graphics load: from 60.0 to 62.0 s
+recorder copy, 1 GB: from 75.0 to 77.1 s
+matrix load: from 90.0 to 92.0 s
+recorder copy, 32 KB: from 105.0 to 107.0 s
+recorder copy, 1 GB: from 120.0 to 122.1 s

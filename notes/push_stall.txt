@@ -1,0 +1,15 @@
+s1.npz: 180 s; push fit 1.71 us, R2 median 0.97
+   loads of 30 ticks (1.25 us) or more    n= 29541  within 3 ms of the push:  5074 (flat would be   886.2)  biggest 1 ms bin 1996 at phase 197 of 200 (typical 108);  excess per push +4.67
+   loads of 36 ticks or more              n= 29490  within 3 ms of the push:  5057 (flat would be   884.7)  biggest 1 ms bin 1987 at phase 197 of 200 (typical 108);  excess per push +4.65
+   loop holes of 36 ticks or more         n=  4120  within 3 ms of the push:   138 (flat would be   123.6)  biggest 1 ms bin 38 at phase 174 of 200 (typical 20);  excess per push +0.02
+   pulse loads (control)                  n=731964  within 3 ms of the push: 25225 (flat would be 21958.9)  biggest 1 ms bin 5202 at phase 197 of 200 (typical 3632);  excess per push +3.64
+s2_ui.npz: 150 s; push fit 1.68 us, R2 median 0.97
+   loads of 30 ticks (1.25 us) or more    n= 26409  within 3 ms of the push:  4572 (flat would be   792.3)  biggest 1 ms bin 1887 at phase 197 of 200 (typical 96);  excess per push +5.05
+   loads of 36 ticks or more              n= 26348  within 3 ms of the push:  4558 (flat would be   790.4)  biggest 1 ms bin 1875 at phase 197 of 200 (typical 96);  excess per push +5.04
+   loop holes of 36 ticks or more         n=  4219  within 3 ms of the push:   140 (flat would be   126.6)  biggest 1 ms bin 36 at phase 147 of 200 (typical 21);  excess per push +0.02
+   pulse loads (control)                  n=635984  within 3 ms of the push: 20777 (flat would be 19079.5)  biggest 1 ms bin 4101 at phase 197 of 200 (typical 3148);  excess per push +2.27
+s3_dram.npz: 90 s; push fit 1.71 us, R2 median 0.98
+   loads of 30 ticks (1.25 us) or more    n= 24378  within 3 ms of the push:  3816 (flat would be   731.3)  biggest 1 ms bin 1102 at phase 198 of 200 (typical 102);  excess per push +6.89
+   loads of 36 ticks or more              n= 23968  within 3 ms of the push:  3798 (flat would be   719.0)  biggest 1 ms bin 1096 at phase 198 of 200 (typical 100);  excess per push +6.87
+   loop holes of 36 ticks or more         n=  3763  within 3 ms of the push:   126 (flat would be   112.9)  biggest 1 ms bin 33 at phase 179 of 200 (typical 19);  excess per push +0.03
+   pulse loads (control)                  n=594000  within 3 ms of the push: 21021 (flat would be 17820.0)  biggest 1 ms bin 4309 at phase 196 of 200 (typical 2900);  excess per push +7.15

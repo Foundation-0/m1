@@ -1,0 +1,15 @@
+s1.npz: 903 bursts, 886 with a measured push: median +1.68 us; 820 between 0.8 and 2.8, 53 of 3 or more, 0 backward by 1 or more
+   usual push             stall in the next 10 ms: median  39.3 us, 9 long loads (n=820)
+   push of 3 us or more   stall in the next 10 ms: median  39.1 us, 9 long loads (n=53)
+   for large pushes: extra stall / extra push, median -0.02;  correlation of push with stall over all bursts -0.09
+   schedule, time after the first stall (length, share of bursts): -1us(4.2us,100%) 119us(4.2us,100%) 239us(4.2us,100%) 359us(2.3us,100%)
+s2_ui.npz: 757 bursts, 738 with a measured push: median +1.71 us; 671 between 0.8 and 2.8, 52 of 3 or more, 0 backward by 1 or more
+   usual push             stall in the next 10 ms: median  38.4 us, 9 long loads (n=671)
+   push of 3 us or more   stall in the next 10 ms: median  38.6 us, 9 long loads (n=52)
+   for large pushes: extra stall / extra push, median 0.04;  correlation of push with stall over all bursts -0.08
+   schedule, time after the first stall (length, share of bursts): -1us(4.1us,100%) 119us(4.2us,100%) 239us(4.2us,100%) 359us(2.3us,100%)
+s3_dram.npz: 481 bursts, 461 with a measured push: median +1.77 us; 391 between 0.8 and 2.8, 34 of 3 or more, 0 backward by 1 or more
+   usual push             stall in the next 10 ms: median  39.1 us, 9 long loads (n=391)
+   push of 3 us or more   stall in the next 10 ms: median  39.5 us, 9 long loads (n=34)
+   for large pushes: extra stall / extra push, median 0.08;  correlation of push with stall over all bursts -0.20
+   schedule, time after the first stall (length, share of bursts): -1us(4.2us,100%) 119us(4.2us,100%) 239us(4.2us,100%) 359us(2.3us,100%)

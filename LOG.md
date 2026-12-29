@@ -109,6 +109,7 @@ About half the regulator readings from the standard sensor interface are nonsens
 - **A flush does not reach memory.** The cache-clean instruction leaves data in the shared cache, so a "flush and reload" test measures that cache.
 - **Do not log CPU energy from an ordinary program.** Use SMC `PSVR` or `PSTR`, which refresh once a second.
 - SSD, 4 KB random read: 83 us typical, 39 us best. Large reads: 6.4 GB/s.
+- **Memory loads are held for 2 to 5 us, eight times in each 200.5 ms** (section 11). A latency test shorter than that may or may not catch it. Data already in the cache is not affected.
 
 ## 9. Mistakes made and fixed
 
@@ -200,7 +201,38 @@ A written prediction (`notes/stair_prereg.txt`) then passed on two fresh runs, w
 
 **Not the trigger of jumps, as tested.** A graphics job, a 256 MB memory sweep, a processor spin, a Neural Engine request, a disk read, a disk write and a drive flush each ran 27 to 35 times at random moments. A jump followed 0 to 4% of them, the same as after doing nothing (3 to 4%).
 
-**The push timer does not keep one phase.** Inside one recording the pushes fit a single period to within about 2 ms. Across recordings they do not: even 15 s apart the next push can be off by 58 ms. It is not tied to when my recorder starts. I do not know what it is or what restarts it.
+**The pushes come with stalls in memory**, described next. The push timer also does not keep one phase from one recording to the next: even 15 s apart the next push can be off by 58 ms. The stalls explain where to look for why.
+
+### Memory is held in two trains of stalls, each about five times a second (measured)
+
+The third check's recorder kept how long every slow load took. At each push there are loads held for several microseconds. They come in two trains.
+
+| | Period | Four stalls, 120 us apart |
+|---|---|---|
+| Train A | 200.4975 ms | 4.2, 4.2, 4.2 and 2.3 us |
+| Train B | 200.5100 ms | 5.0, 5.0, 5.0 and 3.0 us |
+
+- A program loading from memory is held eight times in each round, about 0.02% of its time.
+- B is 12.5 us longer than A each round, so the two slide apart.
+- Both trains are in all recordings, mine included, each in 92 to 98% of rounds, and each keeps a steady period to within tens of microseconds.
+- **Only memory is held.** A loop on cached data, running on another core at the same moment, sees almost none of it (1% of the excess the memory loop sees).
+- Two recorders on different cores are held at the same instants.
+- **Train A pushes the pause, train B does not (lead).** In the gap between them the pause has already moved the full 1.7 us. One of three recordings shows this less clearly.
+- A large push does not come with more stalling. What makes a push large is unknown.
+
+**How this was checked.** I wrote my own recorder and, before running it, what would count: four-stall patterns one period apart in 90% of rounds, and a cache-only loop seeing under 10% of the excess.
+
+The second passed. The first **failed**, at 62%: with another job using memory, my pattern finder also matched look-alikes between the real ones. Followed from round to round, the pattern is there in 95% of rounds, and a grid moved away from it finds none. I did that after seeing the failure.
+
+**What it is** is unknown. My guess, and only a guess, is upkeep of the memory done in steps.
+
+**The trains restart after a quiet spell.** While memory is kept busy they run on. When a program's memory traffic stopped for 2.5 s or more and then resumed, both started over, with B 0.5 ms after A. Pauses of 30 ms to 2 s made no difference.
+
+A second program loading memory without pause prevented the restart, so it follows the memory traffic of the whole machine. Each of those two results was written down before its run.
+
+So was a guess that failed: starting other programs while the recorder ran, even a second copy that filled 1 GB, restarted nothing. The restarts are why the push grid never carried from one recording to the next.
+
+![The two trains of stalls](fig/stall_trains.png)
 
 ### Between pushes, the pause may be counting the 24 MHz clock (lead)
 

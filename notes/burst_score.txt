@@ -1,0 +1,4 @@
+memory loop: 39528 loads of 1.25 us or more in 60.0 s; 349 four-stall patterns; gaps of one period (200.497 +/- 0.002 ms): 184 of 299 periods = 62%; median gap 200.4979 ms
+   typical lengths at 0, 120, 240, 360 us: 4.4, 4.4, 4.4, 2.6 us
+   long loads from -0.1 to +0.5 ms of a start: memory loop 2464 (chance 138), cache-hit loop 93 (chance 70); cache-hit excess is 1.0% of the memory excess
+P6(a) FAIL  P6(b) PASS

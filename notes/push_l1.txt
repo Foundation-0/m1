@@ -1,0 +1,5 @@
+memory loop     loads of 1.25 us or more      :  24378 in all;  from 0.1 ms before to 0.5 ms after a burst:  2811 (chance    78.2)
+memory loop     loop holes of 1.5 us or more  :   3763 in all;  from 0.1 ms before to 0.5 ms after a burst:    23 (chance    12.1)
+cache-hit loop  loads of 1.25 us or more      :  29689 in all;  from 0.1 ms before to 0.5 ms after a burst:   149 (chance    95.2)
+cache-hit loop  loop holes of 1.5 us or more  :  30344 in all;  from 0.1 ms before to 0.5 ms after a burst:   151 (chance    97.3)
+bursts in the memory loop: 481

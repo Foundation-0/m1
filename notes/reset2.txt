@@ -1,0 +1,4 @@
+memory, first stretch           :  83 pairs; B - A at its start   0.50 ms, growing  12.9 us a round; had nothing restarted it would be  0.50 ms
+memory, after 3 s cache-only    :  83 pairs; B - A at its start   0.65 ms, growing  13.0 us a round; had nothing restarted it would be  1.98 ms
+memory, after 30 s cache-only   :  77 pairs; B - A at its start   0.52 ms, growing  13.6 us a round; had nothing restarted it would be  5.19 ms
+memory, after 30 s asleep       :  78 pairs; B - A at its start   0.50 ms, growing  12.9 us a round; had nothing restarted it would be  8.40 ms

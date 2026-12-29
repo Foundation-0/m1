@@ -1,0 +1,9 @@
+P6, written 29 Dec before recording with my own recorder (src/bursts.c).
+Claim from the third check's recordings: every 200.497 ms the memory system stalls in a fixed pattern,
+four stalls 120 us apart (about 4.2, 4.2, 4.2, 2.3 us), then a second set of four.
+Run: 60 s, never-cached dependent random loads from a 1 GB buffer on one core, keeping every load of
+1.25 us or more; alongside, the same loop on a 32 KB buffer (cache hits only).
+Pass (a): starts of the four-stall pattern recur every 200.497 +/- 0.002 ms in at least 90% of the
+periods of the run.  Pass (b): in windows 0.1 ms before to 0.5 ms after those starts, the cache-hit
+loop's excess of long loads over chance is below 10% of the memory loop's excess.
+The machine is not quiet (another session at about 400% CPU).

@@ -1,0 +1,6 @@
+paused recorder:   first stretch, B - A at its start +0.71 ms (89 of 93 pairs on the line, 13.5 us a round)
+                   second stretch, at 30 s: +2.66 ms (78 of 88 pairs);  carried on from the first it would be +2.73 ms
+unpaused recorder (its clock started 3.0 s earlier):
+                    0 to 20 s: B - A +0.51 -> +1.86 ms  (83 of 91 pairs)
+                   23 to 33 s: B - A +2.05 -> +2.66 ms  (41 of 44 pairs)
+                   34 to 62 s: B - A +2.73 -> +4.54 ms  (102 of 114 pairs)

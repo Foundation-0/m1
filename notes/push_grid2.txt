@@ -1,0 +1,7 @@
+s1      :  735 of 903 bursts on the grid; period 200.4974147 ms; miss: median size 8.09 us, 95th 21.31 us; starts 1581757 s after boot-counter zero
+s2_ui   :  462 of 757 bursts on the grid; period 200.4975432 ms; miss: median size 7.77 us, 95th 20.62 us; starts 1582598 s after boot-counter zero
+s2_bg   :  459 of 716 bursts on the grid; period 200.4975653 ms; miss: median size 9.60 us, 95th 28.92 us; starts 1582599 s after boot-counter zero
+s3_dram :  296 of 481 bursts on the grid; period 200.4973036 ms; miss: median size 5.07 us, 95th 18.49 us; starts 1583207 s after boot-counter zero
+   s1 grid carried to s2_ui    (   751 s on): lands  -46439.6 us off, spread   88.3 us
+   s1 grid carried to s2_bg    (   751 s on): lands  -46433.8 us off, spread   97.6 us
+   s1 grid carried to s3_dram  (  1359 s on): lands  -95333.1 us off, spread   37.0 us

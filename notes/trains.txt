@@ -1,0 +1,12 @@
+third check s1: 1756 patterns in 180 s (898 periods); trains of 8 or more: 2, holding 1738 patterns
+    870 patterns from    0.0 to  179.9 s  period 200.50974 ms  length of first stall 5.0 us  miss sd 8.4 us  phase at start   16.7 ms
+    868 patterns from    0.0 to  179.9 s  period 200.49747 ms  length of first stall 4.2 us  miss sd 21.8 us  phase at start   16.2 ms
+third check s2_ui: 1470 patterns in 150 s (748 periods); trains of 8 or more: 2, holding 1446 patterns
+    728 patterns from    0.0 to  150.0 s  period 200.49759 ms  length of first stall 4.1 us  miss sd 22.0 us  phase at start    9.7 ms
+    718 patterns from    0.0 to  150.0 s  period 200.51010 ms  length of first stall 5.0 us  miss sd 42.6 us  phase at start   10.2 ms
+third check s3_dram: 921 patterns in 90 s (449 periods); trains of 8 or more: 2, holding 861 patterns
+    438 patterns from    0.1 to   89.9 s  period 200.49755 ms  length of first stall 4.2 us  miss sd 26.0 us  phase at start   57.9 ms
+    423 patterns from    0.1 to   89.9 s  period 200.51017 ms  length of first stall 5.0 us  miss sd 24.6 us  phase at start   58.4 ms
+my recorder: 597 patterns in 60 s (299 periods); trains of 8 or more: 2, holding 558 patterns
+    282 patterns from    0.3 to   59.9 s  period 200.51129 ms  length of first stall 5.3 us  miss sd 10.0 us  phase at start  124.6 ms
+    276 patterns from    0.1 to   59.9 s  period 200.49888 ms  length of first stall 4.4 us  miss sd 8.0 us  phase at start  123.9 ms

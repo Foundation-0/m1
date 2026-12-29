@@ -1,0 +1,11 @@
+my recorder, 60 s: first set in 282 of 298 periods (95%); miss from predicted time: median size 1.29 us, 90th 3.70 us
+   second set of four in 1 of 282 of those bursts; starts 749 to 749 us after the first; typical lengths 5.3, 5.3, 5.4, 3.3 us
+   control, grid moved 37 ms: 0 of 160 periods
+   control, grid moved 91 ms: 0 of 161 periods
+   control, grid moved 143 ms: 0 of 161 periods
+third check s1: first set in 881 of 897 periods (98%); miss from predicted time: median size 0.25 us, 90th 0.88 us
+   second set of four in 15 of 881 of those bursts; starts 560 to 726 us after the first; typical lengths 5.0, 5.0, 5.0, 3.0 us
+third check s2_ui: first set in 733 of 748 periods (98%); miss from predicted time: median size 0.25 us, 90th 0.91 us
+   second set of four in 17 of 733 of those bursts; starts 572 to 729 us after the first; typical lengths 5.0, 5.1, 5.0, 3.0 us
+third check s3_dram: first set in 440 of 448 periods (98%); miss from predicted time: median size 0.25 us, 90th 1.71 us
+   second set of four in 15 of 440 of those bursts; starts 585 to 720 us after the first; typical lengths 5.0, 5.1, 5.0, 3.0 us

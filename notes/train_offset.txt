@@ -1,0 +1,5 @@
+s1      : loop began   1581756.9 s on the counter;  B - A back then    +504 us;  grows 12.27 us per round;  rounds fitted 841
+s2_ui   : loop began   1582598.4 s on the counter;  B - A back then    +543 us;  grows 12.47 us per round;  rounds fitted 568
+s2_bg   : loop began   1582598.6 s on the counter;  B - A back then    +353 us;  grows 12.89 us per round;  rounds fitted 186
+s3_dram : loop began   1583206.8 s on the counter;  B - A back then    +546 us;  grows 12.58 us per round;  rounds fitted 360
+mine    : loop began   1592776.2 s on the counter;  B - A back then    +736 us;  grows 12.41 us per round;  rounds fitted 263

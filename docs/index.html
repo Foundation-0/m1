@@ -21,6 +21,7 @@
 <nav class="bar" aria-label="Sections">
   <a href="#top" aria-label="Top of page">⌘</a>
   <a href="#scale">Hardware</a>
+  <a href="#engine">Neural Engine</a>
   <a href="#clock">Clock</a>
   <a href="#pause">Pause</a>
   <a href="#trains">Trains</a>
@@ -36,7 +37,8 @@
   <div class="intro">
     <h1>hello (inside)</h1>
     <p>We spent three days listening to one M1 Max laptop, using only ordinary programs. It has a pulse, a stutter, and a few secrets left.</p>
-    <p class="small">One MacBook Pro, 27 to 29 December 2026, no administrator access. We did not search for earlier work, so treat every finding here as already known until someone checks.</p>
+    <p class="small">One MacBook Pro, 27 to 29 December 2026, no administrator access. Only the Neural Engine part has been compared with earlier work, so treat every other finding here as already known until someone checks.</p>
+    <p class="small"><a href="#engine">New on 29 December: inside the Neural Engine</a></p>
   </div>
   <div class="mac">
     <svg viewBox="0 0 500 690" aria-hidden="true">
@@ -83,6 +85,98 @@
     <div id="dielabels" aria-hidden="true"></div>
   </div>
   <p class="small">A sketch of the parts, not a photograph. Sizes and places are illustrative.</p>
+</section>
+
+<section id="engine" class="band platinum">
+  <div class="two">
+    <h2>Ask it rarely and it answers slowly</h2>
+    <div>
+      <p>The Neural Engine does one kind of work: multiply two numbers, add the result to a total, repeat. Flat out, this one did <b data-n="peak"></b> trillion of those a second.</p>
+      <p>It has to be kept busy to get there. Its firmware lists six clock speeds, from 300 to 1,500 MHz, and the clock climbs only while work keeps coming. We sent it the same small network again and again and changed only how often.</p>
+      <p class="tag">Measured on 29 December, with pass marks set beforehand.</p>
+    </div>
+  </div>
+  <div class="ask">
+    <fieldset id="paces"><legend>Send the network</legend></fieldset>
+    <div>
+      <p class="watts"><span id="answer"></span> ms</p>
+      <p class="lcd" id="answersay" aria-live="polite"></p>
+    </div>
+  </div>
+  <figure class="wide">
+    <svg id="lane" class="plot lane" role="img" aria-label="A tenth of a second on the Neural Engine. Black is time spent on a request, white is waiting."></svg>
+    <figcaption>One tenth of a second. Black: working on a request. White: waiting. Each block is as long as the middle request we measured.</figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <h3>Its clock climbs in steps</h3>
+      <svg id="gears" class="plot" role="img" aria-label="How often each clock speed was seen while the engine sped up. The counts gather at the speeds listed in the firmware's table."></svg>
+      <figcaption>Clock speed worked out from the time between finished requests, while the engine sped up from rest. Lines: the speeds in the firmware’s own table. One number for each network, the fixed cost of a request, was fitted.</figcaption>
+    </figure>
+    <figure>
+      <h3>Six seconds of quiet and it switches off</h3>
+      <svg id="wake" class="plot" role="img" aria-label="Time for the first request after three seconds of rest, and after the engine has switched off."></svg>
+      <figcaption>Time for the first request. The engine switched itself off <span data-n="off"></span> seconds after the last one, and the next request paid for the restart. A program that needs a quick answer can send a throwaway request first.</figcaption>
+    </figure>
+  </div>
+  <ul class="rules">
+    <li><b>Save requests up.</b> Send them together, back to back. One every 5 ms already took three times as long each.</li>
+    <li><b>Background work is slow and cheap.</b> At background priority each layer took <span data-n="slow"></span> times as long, even back to back, for <span data-n="cheap"></span>% of the energy. The clock seems to stay at its lowest speed.</li>
+    <li><b>A busy neighbour helps.</b> With the graphics chip working, the same request every 20 ms took <span data-n="near"></span> ms instead of <span data-n="alone"></span>.</li>
+  </ul>
+</section>
+
+<section id="sums" class="band night">
+  <div class="two">
+    <h2>It counts in coins of 1/65,536</h2>
+    <div>
+      <p>Most processors round after every addition. The Neural Engine works more like a cash register with a smallest coin. It rounds each product to a whole number of coins, adds the coins as whole numbers, and turns the total back into an ordinary number only at the end.</p>
+      <p>So it never loses a small number next to a big one. But a product worth less than half a coin counts as nothing, however many you add. And the drawer holds only 32,768: past that, the answer is infinity.</p>
+      <p class="tag">Exact on all <span data-n="outputs"></span> fresh outputs, compared bit by bit. Our first version of the rule had missed three.</p>
+    </div>
+  </div>
+  <figure class="wide">
+    <h3>Add up 1,024 copies of one tiny number</h3>
+    <svg id="coins" class="plot tall" role="img" aria-label="Total of 1,024 copies against the size of the number. The right answer is a straight line. The Neural Engine's answer is a staircase that starts at zero."></svg>
+    <figcaption>Run on the chip for 256 tiny numbers. The stairs are the Neural Engine. The thin line is the graphics chip, given the same Core ML model, and it follows the right answer.</figcaption>
+  </figure>
+  <div class="tablewrap"><table id="hand"><caption>The same three sums on each part of the chip</caption></table></div>
+</section>
+
+<section id="feeding" class="band platinum">
+  <div class="two">
+    <h2>Feed it in 32s</h2>
+    <div>
+      <p>The layers of a network pass along channels, which are stacks of numbers. The engine seems to handle them 32 at a time. A layer with 36 channels takes about as long as one with 64, and the empty places are wasted.</p>
+      <p>It seems to have 2 MB of memory of its own. When one piece of data between two layers passes 1 MB, some of it goes out to the shared cache and comes back.</p>
+      <p class="tag">Measured, except the blocks of 32. Those show in every run, but missed our strict marks, so they are a lead.</p>
+    </div>
+  </div>
+  <div class="pair">
+    <figure>
+      <h3>You pay by the block of 32</h3>
+      <svg id="blocks" class="plot tall" role="img" aria-label="Time for one layer against its number of channels. The time jumps after each multiple of 32."></svg>
+      <figcaption>Time for one layer by its number of channels, with the same amount of data in every layer. Black: counts that fill their blocks. Kernel 5, at the lowest clock, which holds still.</figcaption>
+    </figure>
+    <figure>
+      <h3>Squeezed weights are faster</h3>
+      <svg id="squeeze" class="plot tall" role="img" aria-label="Bytes read and time taken for squeezed weights, as a share of 16-bit weights."></svg>
+      <figcaption>Black: bytes read. White: time. Both as a share of the same network with 16-bit weights, for a network that is mostly weights.</figcaption>
+    </figure>
+  </div>
+  <figure class="wide">
+    <h3>Whole networks, on each part of the chip</h3>
+    <p class="key"><span><i></i>Back to back</span><span class="guess"><i></i>30 times a second</span></p>
+    <div class="nets" id="nets"></div>
+    <figcaption>Milliseconds for one request. Back to back is the best of three rounds. The networks have the usual shapes with random weights. The graphics chip was also drawing the screen.</figcaption>
+  </figure>
+  <div class="two">
+    <h3>What it will not do</h3>
+    <div>
+      <p>Of 66 kinds of layer we tried, 20 were turned away. Among them: sines and cosines, running totals, sorting, picking entries by number, remainders, and any filter wider than 13 by 13.</p>
+      <p>Core ML then runs that step on the processor and comes back. Each trip costs about <span data-n="trip"></span> millionths of a second. Core ML can also move a small network off the engine without telling you, even when you asked for the engine, so check the plan it reports.</p>
+    </div>
+  </div>
 </section>
 
 <section id="memory" class="band paper">
@@ -187,6 +281,7 @@
       <p><b>Only memory is held.</b> A loop that stays in the cache feels nothing beyond chance.</p>
       <p><b>They can be restarted.</b> Leave memory quiet and the trains set off together again, B half a millisecond behind A. Another busy program stops that from happening.</p>
       <p><b>We do not know what they are.</b> Our guess, and only a guess, is upkeep of the memory by firmware.</p>
+      <p><b>Between bursts, the pause may be counting.</b> 3,002 ticks of the 24 MHz clock last 125.083 µs. That idea failed one test on a busy machine and passed a fresh one on 29 December. One pass makes it a lead.</p>
     </div>
   </div>
   <div class="two jobs">
@@ -320,7 +415,7 @@
     </div>
   </div>
   <div class="fine">
-    <p><b>Who did this.</b> Claude did the exploring. Other Claude agents did the four rounds of checks, on the same machine and without opening the first one’s code. The repo owners asked for the work.</p>
+    <p><b>Who did this.</b> Claude did the exploring. Other Claude agents did the five rounds of checks, on the same machine and without opening the first one’s code. The repo owners asked for the work.</p>
     <p><b>Numbers.</b> The charts and sounds draw on values that <a href="https://github.com/Foundation-0/m1/blob/main/src/site_data.py">site_data.py</a> takes from the repo’s notes and released recordings. None are simulated. The numbers in the text, and some labels on the charts, were copied from the log by hand. The chip plan and the Macintosh screen are drawings, not data.</p>
     <p><b>History.</b> <a href="https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/">M1 Max</a>, <a href="https://en.wikipedia.org/wiki/Macintosh_128K">Macintosh 128K</a>, <a href="https://en.wikipedia.org/wiki/Swiss_railway_clock">railway clock</a>, <a href="https://www.macrumors.com/2012/10/12/apple-licenses-swiss-railway-clock-design-for-ipads-ios-6-clock-app">its licence</a>, <a href="https://www.thehenryford.org/collections/explore/artifact/452666">blue box</a>, <a href="https://en.wikipedia.org/wiki/MacPaint">FatBits</a>, <a href="https://www.cultofmac.com/apple-history/apple-iii-overheating-motherboard">Apple III</a>, <a href="https://www.cultofmac.com/news/signed-by-steve-jobs-co-signatures-inside-the-original-macintosh-case">signatures</a>, <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6658577">breathing light</a>.</p>
     <p><b>Not Apple.</b> This is an independent project. It is not made, approved or sponsored by Apple. Apple, Mac, Macintosh, iPod, iPad and M1 Max are trademarks of Apple Inc. The drawings and the bitmap font were made for this page. The serif is <a href="fonts/OFL.txt">EB Garamond</a>, squeezed.</p>

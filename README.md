@@ -1,14 +1,14 @@
 # m1: inside one Apple M1 Max
 
-Measurements of how one M1 Max laptop chip keeps time, uses memory, spends power and reports temperature.
+Measurements of how one M1 Max laptop chip keeps time, uses memory, runs neural networks, spends power and reports temperature.
 Ordinary programs did all of it, without administrator (root) access.
-This repo holds the log, the probe code, the results and four rounds of checks by other agents, so that you can test or extend them.
+This repo holds the log, the probe code, the results and five rounds of checks by other agents, so that you can test or extend them.
 
 The illustrated version is at <https://foundation-0.github.io/m1/>. Its files are in `docs/`.
 
 One machine, three days: 27 to 29 December 2026. Start with [LOG.md](LOG.md). Unfinished work is in [OPEN_THREADS.md](OPEN_THREADS.md).
 
-**No search for earlier work was done. Treat every claim here as already known until someone checks.**
+**Earlier work was looked up only for the Neural Engine ([notes/ane_prior_work.md](notes/ane_prior_work.md)). Treat every other claim here as already known until someone checks.**
 
 ## Findings
 
@@ -19,7 +19,7 @@ The labels are the ones [LOG.md](LOG.md) uses:
 - **lead**: seen, plausible, not nailed down.
 
 "Independent check" means another agent wrote its own probes from a description of the claim.
-It is another Claude model on the same machine, so it may share some habits with the first. The logs are [verify/AUDIT_LOG.md](verify/AUDIT_LOG.md) (first round), [verify2/AUDIT_LOG.md](verify2/AUDIT_LOG.md) (second), [verify3/AUDIT_LOG.md](verify3/AUDIT_LOG.md) (third) and [verify4/AUDIT_LOG.md](verify4/AUDIT_LOG.md) (fourth).
+It is another Claude model on the same machine, so it may share some habits with the first. The logs are [verify/AUDIT_LOG.md](verify/AUDIT_LOG.md) (first round), [verify2/AUDIT_LOG.md](verify2/AUDIT_LOG.md) (second), [verify3/AUDIT_LOG.md](verify3/AUDIT_LOG.md) (third), [verify4/AUDIT_LOG.md](verify4/AUDIT_LOG.md) (fourth) and [verify5/AUDIT_LOG.md](verify5/AUDIT_LOG.md) (fifth, the Neural Engine).
 
 | Log | Claim | Label | Independent check |
 |---|---|---|---|
@@ -52,6 +52,19 @@ It is another Claude model on the same machine, so it may share some habits with
 | 6 | Nonsense voltage readings are normal 32-bit floating-point numbers read in the wrong format | exact (checked two ways by the first agent) | No |
 | 7 | Facts about this one chip and laptop: voltage table, clock reset date, energy use, battery | not labelled | No |
 | 8 | Practical advice for timing and benchmarking | not labelled | No |
+| 12 | The Neural Engine adds in whole steps of 1/65,536 and gives infinity from 32,768 up. The full rule matched 52,556,352 fresh outputs bit for bit | exact | CHECK_A |
+| 12 | Its clock climbs in steps while work keeps coming, up to 1500 MHz | measured | CHECK_B |
+| 12 | The same request takes about five times as long when sent every 20 ms as back to back | measured | CHECK_B |
+| 12 | At background priority it runs 4.86 times slower, even back to back | measured | CHECK_H |
+| 12 | Background work uses 0.40 of the energy per operation, by the chip's own estimate | measured, one run | No |
+| 12 | It switches off 5.7 to 5.8 s after its last request. The next one takes about 39 ms | measured | CHECK_E |
+| 12 | It has about 2 MiB of its own memory. Data over 1 MiB between two layers starts to spill | measured | CHECK_D |
+| 12 | Squeezed weights cut memory traffic and time, 8-bit ones too | measured | CHECK_F |
+| 12 | Channels cost time in blocks of 32 | lead: missed its marks three times | CHECK_C |
+| 12 | 20 of 66 kinds of layer are sent to the processor. Each trip costs about 0.16 ms | measured | CHECK_G |
+| 12 | A long request is put aside partway for a short one of higher priority | measured | CHECK_H2 |
+| 12 | Which part of the chip is fastest for three whole networks | measured, one run | No |
+| 12 | Practical advice for running networks on it | not labelled | No |
 
 Section 4 of the log is not published yet.
 
@@ -69,6 +82,7 @@ Section 4 of the log is not published yet.
 | `verify2/` | The second check, of the clock claims: code, printed output and its log |
 | `verify3/` | The third check, of the memory pause: recorder, detectors, results and its log |
 | `verify4/` | The fourth check, of the stall trains: recorder, tests, results and its log |
+| `verify5/` | The fifth check, of the Neural Engine claims: code, results and its log |
 | [Release `data-2026-12-29-g3`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-g3) | Run g3, the retest of the 3002-tick idea: 49 beat recordings (`data/heart/g3_b00.bin` to `g3_b48.bin`), the heart recording `g3.bin`, and four derived arrays. Unpack from the repo root with `zstd -dc g3-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-29-round7`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-round7) | The fourth checker's recordings (`verify4/data`). Unpack from the repo root with `zstd -dc round7-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-29-round6`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-round6) | Memory stalls with their lengths (`data/heart/burst_*` and `reset*`), needed by `trains.py` and the `reset` scripts. Unpack from the repo root with `zstd -dc round6-recordings.tar.zst \| tar -xf -` |
@@ -163,6 +177,40 @@ Also `src/clk_an.py data/clk[01].txt`, `src/dram_an.py data/dram_[ab].bin` and `
 
 The checker's scripts run from inside `verify/`: `an_a.py a0.bin a1.bin`, `an_a2.py a0.bin a1.bin`, `an_a3.py a2.bin a2b.bin`, and `an_a4.py`, `an_b.py`, `an_c.py`, `an_d.py` with no arguments.
 
+## Neural Engine tests
+
+These need the engine to themselves, Python 3, `coremltools` and `numpy`. The originals ran with coremltools 9.0.
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install coremltools numpy
+mkdir -p bin && clang -O2 -fobjc-arc -o bin/ane src/ane.m -framework Foundation -framework CoreML \
+  -framework CoreVideo -framework IOSurface -framework IOKit -lIOReport
+```
+
+`src/ane.m` is the runner: it loads models, sends requests and reads the engine's counters. `src/ane_lib.py` makes the models and drives it. Compiled models go to `data/ane/`, which git ignores. Set `ANE_WORK` to put them elsewhere. They can fill a few gigabytes.
+
+Run the scripts below with `.venv/bin/python -B`. The last number is the random seed. Use a new one.
+
+| Script | What it tests | Printed results |
+|---|---|---|
+| `src/ane_arith.py 201` | The adding rule against the engine, bit by bit | `notes/ane_arith.txt` |
+| `src/ane_examples.py` | Three small sums and the staircase, on each part of the chip | `notes/ane_examples.txt` |
+| `src/ane_clock.py peak 64 56 72 7 101` | Top speed. The numbers are channels, height, width and kernel size | `notes/ane_clock.txt` |
+| `src/ane_clock.py steps 64 48 80 7 201` | Clock steps | same |
+| `src/ane_clock.py pace 32 104 144 7 101` | Time per request at different paces. Also `near` (busy neighbours), `queue` (two in flight), `ends` (priorities), `long` | same |
+| `src/ane_clock.py width 2 0 0 5 201` | Channel counts. The first number picks a list, 1 to 3 | same |
+| `src/ane_clock.py kernel 64 48 144 7 201` | Kernel sizes | same |
+| `src/ane_power.py 201` | Switching off and waking | `notes/ane_power.txt` |
+| `src/ane_memory.py limit 101` | Its own memory. Also `packed` (squeezed weights) | `notes/ane_memory.txt` |
+| `src/ane_use.py ops 101` | Which layers it refuses. Also `detour`, `share`, `load`, `nets` | `notes/ane_use.txt` |
+| `src/ane_energy.py 201` | Energy at two clock speeds. Takes up to an hour | `notes/ane_energy.txt` |
+
+The rule itself needs no engine and no Core ML. This checks it against saved outputs with exact fractions and shares no code with it:
+
+```sh
+python3 -I -B src/ane_rule_check.py data/ane_arith_201.npz data/ane_arith_202.npz data/ane_arith_203.npz
+```
+
 ## Record your own data
 
 This needs an Apple silicon Mac with the Xcode command line tools. The originals ran on an M1 Max with macOS 27.2.1. Other chips and versions are untested.
@@ -218,6 +266,6 @@ Two scripts need care:
 
 ## Who did this
 
-Claude Opus 5.6 and then Claude Sonnet 5.6 did the exploration. Claude Sonnet agents did the independent checks, one per round, four in all. The repo owners asked for the work.
+Claude Opus 5.6 and then Claude Sonnet 5.6 did the exploration. Claude Sonnet agents did the independent checks, one per round, five in all. The repo owners asked for the work.
 
 No license has been chosen yet.

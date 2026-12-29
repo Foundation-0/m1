@@ -54,6 +54,36 @@ const l=$('#loupe'),z=l.getContext('2d'),glass=(a,b)=>{const n=21,s=168/n;z.imag
 const d=$('.die');d.onpointermove=e=>{const r=c.getBoundingClientRect(),a=(e.clientX-r.left)/r.width*W,b=(e.clientY-r.top)/r.height*H;if(a>=0&&b>=0&&a<W&&b<H)glass(a,b)};d.onpointerleave=()=>glass(DX,DY);
 $('#dielabels').innerHTML=[['8 fast cores',6,3.5],['2 efficiency cores',42,3.5],['Neural Engine',58,3.5],['Shared cache',70,3.5],['Media engines',83,3.5],['32 graphics cores',6,97],['Memory controllers',84,97]].map(([t,a,b])=>`<span style="left:${a}%;top:${b}%">${t}</span>`).join('')}
 
+/* 2b. the Neural Engine */
+{const A=D.ane,pc=v=>Math.round(v*100)+'%',ms=v=>v<10?v.toFixed(1):v.toFixed(0);
+for(const[k,v]of Object.entries(A.text))$$(`[data-n=${k}]`).forEach(e=>{e.textContent=v});
+/* pace: pick a spacing, see a tenth of a second of the engine */
+let pick=20;const P=A.pace,name=v=>v?`One every ${v} ms`:'Back to back';
+$('#paces').insertAdjacentHTML('beforeend',P.map(([v])=>`<label><input type="radio" name="pace" value="${v}" ${v==pick?'checked':''}>${name(v)}</label>`).join(''));
+const lane=()=>{const s=$('#lane'),w=s.clientWidth,h=s.clientHeight;if(!w)return;s.setAttribute('viewBox',`0 0 ${w} ${h}`);const d=P.find(p=>p[0]==pick)[1]/1e3,e=pick||d,X=t=>t/100*w;let o=`<rect x="1" y="1" width="${w-2}" height="${h-30}" fill="#fff" stroke="#000" stroke-width="2"/>`;
+ for(let t=0;t<100;t+=e)o+=`<rect x="${X(t)+(pick?1:0)}" y="1" width="${Math.max(1,X(Math.min(100,t+d))-X(t)-(pick?0:1.2))}" height="${h-30}"/>`;s.innerHTML=o+T(1,h-4,'0')+T(w/2,h-4,'50 ms','middle')+T(w-1,h-4,'100 ms','end');
+ const f=P[0][1]/1e3;$('#answer').textContent=ms(d);$('#answersay').textContent=pick?`for each request, ${(d/f).toFixed(1)} times as long as back to back.`:'for each request. The clock is at the top.'};
+$('#paces').onchange=e=>{pick=+e.target.value;lane()};new ResizeObserver(lane).observe($('#lane'));
+/* the six speeds */
+chart('#gears',(w,h)=>{const b=h-34,G=A.gears,X=f=>8+(f-260)/1360*(w-16),m=Math.max(...G.map(g=>g[1]));let o='';A.table.forEach((f,i)=>{o+=LN(X(f),16,X(f),b,1.5,.8,'stroke-dasharray="3 4"')+T(X(f),h-8,w<440&&i%2?'':fmt(f),'middle')});
+ for(const[f,n]of G)o+=`<rect x="${X(f)}" y="${b-n/m*(b-30)}" width="${X(f+A.bin)-X(f)-1}" height="${n/m*(b-30)}"><title>${f} to ${f+A.bin} MHz: seen ${n} times</title></rect>`;return o+LN(0,b,w,b,2)+T(w,12,'MHz','end')});
+/* asleep */
+chart('#wake',(w,h)=>{const R=A.wake,m=Math.max(...R.map(r=>r[1])),X=t=>1+t/8*(w-2),off=+A.text.off;let o=T(0,20,'After the last request')+`<rect x="1" y="30" width="${w-2}" height="30" fill="#fff" stroke="#000" stroke-width="2"/><rect x="1" y="30" width="${X(off)-1}" height="30"/>`+`<text x="12" y="52" fill="#fff" style="fill:#fff">On</text>`+T(X(off)+10,52,'Off');for(const t of[0,2,4,6,8])o+=T(X(t)+(t?t==8?-1:0:-1),82,t+(t==8?' s':''),t?t==8?'end':'middle':'start');
+ return o+R.map(([t,v],i)=>{const y=112+i*70;return T(0,y+20,t)+`<rect x="0" y="${y+30}" width="${v/m*(w-80)}" height="30"><title>${t}: ${v} ms</title></rect>`+T(v/m*(w-80)+10,y+52,ms(v)+' ms')}).join('')});
+/* coins: 1,024 copies of a tiny number */
+chart('#coins',(w,h)=>{const C=A.tiny,L=52,b=h-40,mx=5/65536,X=v=>L+v/mx*(w-L-8),Y=v=>b-v/(mx*1024)*(b-24);let o='';for(const v of[0,.02,.04,.06,.08])o+=LN(L,Y(v),w,Y(v),1,v?.3:1)+T(L-8,Y(v)+6,v||'0','end');
+ for(let i=0;i<=5;i++)o+=T(X(i/65536),h-10,i?i+(i==5&&w>560?' coins each':''):'0',i==5?'end':'middle');o+=path(C.value.map((v,i)=>[X(v),Y(C.gpu[i])]),1.5,'opacity=".9"');
+ const st=[];C.value.forEach((v,i)=>{if(i&&C.ne[i]!=C.ne[i-1])st.push([X(v),Y(C.ne[i-1])]);st.push([X(v),Y(C.ne[i])])});return o+path(st,5,'style="stroke:#fdb827"')+T(X(.55/65536),Y(0)-14,'Under half a coin counts as nothing')+T(X(3.05/65536),Y(3/64)+24,w<560?'Engine':'Neural Engine')+T(X(3.3/65536),Y(3.42/64)-10,'Right answer','end')});
+{const u=v=>typeof v=='string'?(v.includes('inf')?'infinity':v):fmt(v,v%1?2:0),c=(v,t)=>`<td${+v===t?'':' class="off"'}>${u(v)}</td>`;$('#hand').insertAdjacentHTML('beforeend','<thead><tr><th scope="col">Sum</th><th scope="col">Right answer</th><th scope="col">Neural Engine</th><th scope="col">Processor</th><th scope="col">Graphics</th></tr></thead><tbody>'+A.hand.map(r=>`<tr><th scope="row">${r.sum.replaceAll(' - ',' − ').replaceAll(' x ',' × ')}</th><td>${fmt(r.true)}</td>${c(r.ne,r.true)}${c(r.cpu,r.true)}${c(r.gpu,r.true)}</tr>`).join('')+'</tbody>')}
+/* blocks of 32 */
+chart('#blocks',(w,h)=>{const L=44,b=h-34,m=Math.max(...A.blocks.map(q=>q[1])),n=A.blocks.length,s=(w-L)/n,Y=v=>b-v/m*(b-26);let o=T(0,12,'µs');for(const v of[250,500,750])if(v<m)o+=LN(L,Y(v),w,Y(v),1,.25)+T(L-8,Y(v)+6,v,'end');
+ A.blocks.forEach(([c,t],i)=>{const f=c%32==0;o+=`<rect x="${L+i*s+3}" y="${Y(t)}" width="${s-6}" height="${b-Y(t)}" fill="${f?'#000':'#fff'}" stroke="#000" stroke-width="2"><title>${c} channels: ${t} µs a layer</title></rect>`+T(L+(i+.5)*s,h-8,c,'middle')});return o+LN(L,b,w,b,2)});
+/* squeezed weights */
+chart('#squeeze',(w,h)=>{const R=A.squeeze,L=w<460?118:150,s=(h-26)/R.length,X=v=>L+v/1.1*(w-L-4);let o='';for(const v of[0,.5,1])o+=LN(X(v),0,X(v),h-26,1,.3)+T(X(v),h-4,pc(v),v==1?'end':'middle');
+ return o+R.map(([t,r,u],i)=>{const y=i*s+2,k=(s-8)/2;return T(L-10,y+k+6,t,'end')+`<rect x="${X(0)}" y="${y}" width="${X(r)-X(0)}" height="${k}"><title>${t}: reads ${pc(r)}</title></rect><rect x="${X(0)}" y="${y+k}" width="${X(u)-X(0)}" height="${k}" fill="#fff" stroke="#000" stroke-width="1.5"><title>${t}: takes ${pc(u)} of the time</title></rect>`}).join('')});
+/* whole networks */
+{const m=Math.max(...A.nets.flatMap(n=>n[1].flatMap(r=>r.slice(1))));$('#nets').innerHTML=A.nets.map(([n,r])=>`<div><h4>${n}</h4>${r.map(([u,a,b])=>`<p>${u}<span><i style="--p:${a/m*100}"></i><em>${a.toFixed(1)}</em></span><span class="guess"><i style="--p:${b/m*100}"></i><em>${b.toFixed(1)}</em></span></p>`).join('')}</div>`).join('')}}
+
 /* 3. the five trips. One second stands for 0.93 ns, the nearest cache */
 {const trip=D.trip,K=trip[0][2];
 const human=s=>s<90?`${Math.round(s)} second${s<1.5?'':'s'}`:s<3600?`${Math.floor(s/60)} min ${Math.round(s%60)} s`:`${(s/3600).toFixed(0)} hours`,real=n=>n<1e3?`${n<10?+n.toFixed(n<1?2:1):Math.round(n)} ns`:`${(n/1e3).toFixed(0)} µs`;
@@ -159,7 +189,10 @@ $('#bombs').innerHTML=[['The gap between the clocks works as a thermometer.','It
 ['Only train A moves the pause.','The test kept just the loads near where we expected them, 2 to 3% of those in the gap. The answer was built in.'],
 ['The trains restart after 2.5 seconds of quiet.','That was one afternoon’s figure. The fourth agent saw restarts after a quarter of a second.'],
 ['The pause only ever jumps later.','Nearly always. Then the third agent recorded one clean jump 15 µs earlier, under a burst of load.'],
-['A sensor formula predicts how the pause slides.','It was fitted to one heating run and failed on the next: correlation 0.80, where we had promised 0.90.']].map(([a,b])=>`<article class="bomb"><header>${icon}<h3 style="font:inherit">“${a}”</h3></header><p>${b}</p><a class="btn" href="https://github.com/Foundation-0/m1/blob/main/LOG.md#9-mistakes-made-and-fixed">Restart</a></article>`).join('')}
+['A sensor formula predicts how the pause slides.','It was fitted to one heating run and failed on the next: correlation 0.80, where we had promised 0.90.'],
+['Graphics work is what makes the pause slide.','A fresh run passed our mark. Then we moved the same pattern of work around the recording, and 8 of 20 placements did as well.'],
+['We know how the Neural Engine adds.','Our first rule missed 3 of 52 million fresh answers. In all three, infinity had met infinity of the other sign. The rule now covers that case.'],
+['The Neural Engine is happy with 16 channels.','We had timed it while its clock was still climbing. Held at one speed, 16 channels cost as much as 32 with one filter size, and less with another.']].map(([a,b])=>`<article class="bomb"><header>${icon}<h3 style="font:inherit">“${a}”</h3></header><p>${b}</p><a class="btn" href="https://github.com/Foundation-0/m1/blob/main/LOG.md#9-mistakes-made-and-fixed">Restart</a></article>`).join('')}
 
 /* 12. one more thing */
 chart('#early',(w,h)=>{const sm=w<620,t0=sm?-420:-600,t1=sm?420:640,b=h-40,X=t=>(t-t0)/(t1-t0)*w,Y=v=>b-v/40*(b-70);let s=LN(0,b,w,b,2);

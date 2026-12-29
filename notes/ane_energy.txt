@@ -1,1 +1,5 @@
 $ python3 -B src/ane_energy.py 201
+normal: 1992.8 J over 305 s = 6.53 W, 64200 requests of 25.9 billion multiply-adds, 4.64 ms each: 1.199 trillionths of a joule per multiply-add
+background: 191.4 J over 351 s = 0.55 W, 15400 requests of 25.9 billion multiply-adds, 22.16 ms each: 0.480 trillionths of a joule per multiply-add
+on, almost idle: 0.1 J over 381 s = 0.00 W
+background uses 0.400 of the energy per multiply-add. Voltage squared, from the firmware's table: (550 / 884)^2 = 0.387

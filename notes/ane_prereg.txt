@@ -71,3 +71,6 @@ Second set: A, B, C, F and G passed. D and E failed.
  E failed narrowly: 1x1 ran at 68% where at least 75% was needed, and 2x2 at 103% where at most 102% was allowed. It was not run again.
  I. Channel groups from 20 up. ane_clock.py width, channel list 3 (20 to 100), kernel 3, seed 301. Pass: "groups of 32" misses by at most 15%, and
     every other rule misses by more than 15%.
+
+Third set: I failed by a hair. "Groups of 32" missed by 15.4% where 15% was the most allowed. "Groups of 16" missed by 15.9%.
+Energy: H passed, with a ratio of 0.400.

@@ -65,5 +65,19 @@ out['volts']={'mhz':[a for a,_ in cl[0]],'mv':[[b for _,b in c] for c in cl]}
 kj=one(r"^energy since boot \(kJ\): (.*)$",note('notes/biography.txt'));out['energy']=[[n,round(float(one(rf"'{k}': ([\d.]+)",kj))/1000,2)] for n,k in(('Processor cores','CPU Energy'),('Memory chips','DRAM0'),('Graphics','GPU Energy'),('Neural Engine','ANE0'))]   # MJ
 gi=[b['instr']/((b['t1']-b['t0'])/24e6) for s in('11','12','13') for b in json.load(open(f'data/ebits_{s}.json'))];out['perBit']=round(float((np.mean(W['flip'])-np.mean(W['zero']))/np.mean(gi)/128*1e12),2)   # pJ: extra watts over 128-bit operations a second, per bit
 
+# 9. the Neural Engine: the fresh runs of src/ane_*.py (LOG section 12)
+aj=lambda n:json.load(open(f'data/ane_{n}.json'));mid=lambda v:float(np.median(v));A={'table':[300,540,780,1020,1260,1500],'bin':20}
+pk=[one(r'^each layer adds .* us, ([\d.]+) trillion',q) for q in note('notes/ane_clock.txt').split('$ python3')[1:] if 'ane_clock.py peak' in q];pace=aj('clock_pace_101')['rows'];near=aj('clock_near_101')['rows'];pw=aj('power_201');use={k:aj(f'use_{k}_101') for k in('ops','detour','share','load','nets')};pack=aj('memory_packed_201')['rows'];wd=aj('clock_width_201')
+A['pace']=[[int(k),round(v)] for k,v in sorted(pace.items(),key=lambda q:int(q[0]))]                              # ms between requests, us each
+G=[(y/(np.array(t['gap_us'])-t['fixed'])) for f in('clock_steps_201_64x48x80','clock_steps_201_32x112x136') for t in aj(f)['tests'].values() for y in[t['cycles']]];h,e=np.histogram(np.concatenate(G),bins=np.arange(260,1601,20));A['gears']=[[int(a),int(b)] for a,b in zip(e,h) if b]
+A['wake']=[['First after 3 seconds of rest',round(mid(pw['wake_ms']['after 3 s, still on']),1)],['First after it switched off',round(mid(pw['wake_ms']['after it switched off']),1)]]
+ex=aj('examples');A['tiny']=ex['tiny'];A['hand']=ex['hand'];A['blocks']=[[c,round(t,1)] for c,t in zip(wd['channels'],wd['us'])]
+full=pack['16 bit']['us'];A['squeeze']=[[t,round(pack[k]['read']/pack['16 bit']['read'],2),round(pack[k]['us']/full,2)] for t,k in(('16 bit','16 bit'),('8 bit','8 bit'),('4 bit','4 bit'),('16 values','table of 16 values'),('4 values','table of 4 values'),('Half zeros','half zeros'),('90% zeros','90% zeros')) if pack[k]]
+A['nets']=[[t,[[u,round(min(use['nets']['rows'][k][q]['hot']),2),round(use['nets']['rows'][k][q]['paced'][0],2)] for u,q in(('Neural Engine','ne'),('Graphics','gpu'),('Processor','cpu'))]] for t,k in(('ResNet-50, one picture','ResNet-50, one 224x224 picture'),('Text network, 128 words','text, 128 words, linear'),('Text network, 512 words','text, 512 words, linear'))]
+no=[k for k,v in use['ops']['rows'].items() if v.startswith('processor')];assert all(k in no for k in('sin','cos','cumsum','topk','argsort','gather','mod','conv 14x14')) and 'conv 13x13' not in no   # the list in the page's text
+A['text']={'peak':f"{max(map(float,pk)):.1f}",'off':f"{mid(pw['off_s']):.1f}",'near':f"{mid(near['graphics busy'])/1e3:.1f}",'alone':f"{mid(near['nothing'])/1e3:.1f}",'trip':f"{mid([r['each'] for r in use['detour']['rows']]):.0f}"}
+tot=[tuple(map(int,q)) for q in re.findall(r'TOTAL: rule wrong on (\d+) of (\d+)',note('notes/ane_arith.txt').split('=== Second set')[1])];assert len(tot)==3 and not sum(a for a,_ in tot);A['text']['outputs']=f'{sum(b for _,b in tot):,}';assert len(use['ops']['rows'])==67 and len(no)==20;A['text']['slow']=f"{aj('clock_ends_201')['ratio']:.1f}"
+E=aj('energy_201');A['text']['cheap']=f"{100*E['background']['pJ']/E['normal']['pJ']:.0f}";out['ane']=A
+
 Path('docs/data.js').write_text('// written by src/site_data.py from this repo\'s recordings\nconst DATA='+json.dumps(out,separators=(',',':'))+';\n')
 for q,v in out.items():print(q,str(v)[:300])

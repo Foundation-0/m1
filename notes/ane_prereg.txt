@@ -81,3 +81,5 @@ FOURTH SET, written 29 December after the independent check and before any run w
 The checker's 8-bit model ran slower than its 16-bit one (0.375 against 0.286 ms). It had 4.2 MB of weights. Mine had 16.8 MB and ran 1.67 times faster.
  J. Size. ane_memory.py size 401. Pass: 8-bit weights are at least 1.2 times as fast as 16-bit ones in all three networks with 16.8 MB or more, and
     not faster (1.05 times at most) in both networks with 4.2 MB.
+    Before any timing the script stopped: Core ML sent the network of 2 layers of 1,024 channels to the processor. I put 4 layers of 768 (4.7 MB)
+    in its place and kept the marks.

@@ -51,7 +51,7 @@ if part == 'packed':
     for k in kinds: v = rows[k]; print(f'  {k:22s}' + (f"reads {v['read']:4.2f} of the 16-bit size, {v['us']:5.0f} us, {full_us / v['us']:.2f} times as fast, {v['gbs']:4.1f} GB/s" if v else 'Core ML used the processor instead'))
 
 if part == 'size':
-    kinds = {k: kinds[k] for k in ('16 bit', '8 bit', '4 bit', 'table of 16 values', 'half zeros')}; shapes = [(512, 8), (1024, 2), (512, 32), (1024, 8), (1536, 8)]; ms = {}; rows = {}
+    kinds = {k: kinds[k] for k in ('16 bit', '8 bit', '4 bit', 'table of 16 values', 'half zeros')}; shapes = [(512, 8), (768, 4), (512, 32), (1024, 8), (1536, 8)]; ms = {}; rows = {}
     for c, l in shapes:
         for k, f in kinds.items(): ms[c, l, k] = eng.load(chain(c, 8, 8, l, 1, seed, f, '_' + ''.join(ch if ch.isalnum() else '_' for ch in k)))[0]; assert eng.units(ms[c, l, k]) == {'ne'}, (c, l, k)
     for _ in range(5):

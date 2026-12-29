@@ -69,7 +69,9 @@ Section 4 of the log is not published yet.
 | `verify2/` | The second check, of the clock claims: code, printed output and its log |
 | `verify3/` | The third check, of the memory pause: recorder, detectors, results and its log |
 | `verify4/` | The fourth check, of the stall trains: recorder, tests, results and its log |
+| [Release `data-2026-12-29-g3`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-g3) | Run g3, the retest of the 3002-tick idea: 49 beat recordings (`data/heart/g3_b00.bin` to `g3_b48.bin`), the heart recording `g3.bin`, and four derived arrays. Unpack from the repo root with `zstd -dc g3-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-29-round7`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-round7) | The fourth checker's recordings (`verify4/data`). Unpack from the repo root with `zstd -dc round7-recordings.tar.zst \| tar -xf -` |
+| [Release `data-2026-12-29-round6`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-round6) | Memory stalls with their lengths (`data/heart/burst_*` and `reset*`), needed by `trains.py` and the `reset` scripts. Unpack from the repo root with `zstd -dc round6-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-29-round5`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-29-round5) | The third checker's recordings (`verify3/data`) and run `g2`, with derived arrays. Unpack from the repo root with `zstd -dc round5-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-27`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-27) | Raw recordings, about 600 MB packed and 2 GB unpacked |
 | [Release `data-2026-12-28-round4`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-28-round4) | Fresh quiet runs, trigger runs and heat runs for the memory pause (`data/heart` q3, q4, k1, k2, h1, h2). Unpack with `zstd -dc round4-recordings.tar.zst \| tar -xf -` |
@@ -84,7 +86,7 @@ You need Python 3 with `numpy`, and `zstd`. Run everything from the repo root.
 
 ```sh
 gh release download data-2026-12-27 -R Foundation-0/m1
-shasum -a 256 -c data/SHA256SUMS
+shasum -a 256 --ignore-missing -c data/SHA256SUMS   # checks the archives you have, skips the rest
 for f in *.tar.zst; do zstd -dc "$f" | tar -xf -; done
 ```
 

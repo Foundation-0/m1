@@ -1,0 +1,5 @@
+q4: slide over time, ppm   (16 s windows)
+  8:-5.0  16:-4.8  24:-4.5  32:-4.4  40:-5.0  48:-5.2  56:-4.8  64:-4.1  72:-4.6  80:-4.6  88:-4.7
+  jumps of 3 us or more after removing it: 12 forward 1 back
+  forward jump t:size  1:9 8:6 19:4 36:6 37:6 41:7 43:7 60:6 63:8 81:5 96:3 98:4
+  RAW q4: the pulse also moved 3 us or more the same way: 11 forward 0 back, over 100 s

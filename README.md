@@ -28,8 +28,10 @@ It is another Claude model on the same machine, so it may share some habits with
 | 1 | **Withdrawn:** reading the gap as a thermometer through sensor `TVV0`. It passed one run and failed six more, missing by 21.5 Hz against 7.6 Hz for one constant | failed | Yes, second round: failed |
 | 2 | Loads from the shared memory system stall in a window that repeats every 125.084 us | measured | Yes, verified. Cause not tested |
 | 2 | The pause hits address bits 7 to 13 alike | measured | No |
-| 2 | The pause behaves like a steady timer that only gets pushed later: 79 jumps forward and none back in three recordings with no load added | lead (fresh run pending) | No |
-| 2 | Memory load and other work move the pause's slide by a few parts per million. The preset load test missed | lead | No |
+| 2 | The pause behaves like a steady timer that only gets pushed later: 134 jumps forward and none back in nine recordings. A written prediction passed on two fresh runs | measured | Running |
+| 2 | Seven kinds of short job (graphics, memory, processor, Neural Engine, disk) do not set the jumps off | measured | No |
+| 2 | The timer's slide moves by several ppm under graphics load. A sensor formula for it failed its test | measured (the shift), failed (the formula) | No |
+| 2 | Memory load may move the slide by a few ppm. The preset test missed | lead | No |
 | 3 | Flipping data bits costs power that an ordinary program can read (sensor key `PSVR`) | measured | Yes, verified |
 | 3 | macOS seems to hold back its CPU energy counters from ordinary programs | measured | No |
 | 5 | Keys `Tp08` and `Tp0S` follow the matrix maths units of the two fast core clusters | measured | Partial: these two behave as claimed. A third key, `Tp0K`, did not fit (explained in the log) |
@@ -54,6 +56,7 @@ Section 4 of the log is not published yet.
 | `verify/` | The first independent check: code, printed output and its log |
 | `verify2/` | The second check, of the clock claims: code, printed output and its log |
 | [Release `data-2026-12-27`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-27) | Raw recordings, about 600 MB packed and 2 GB unpacked |
+| [Release `data-2026-12-28-round4`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-28-round4) | Fresh quiet runs, trigger runs and heat runs for the memory pause (`data/heart` q3, q4, k1, k2, h1, h2). Unpack with `zstd -dc round4-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-28-round3`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-28-round3) | Later memory-pause recordings (`data/heart` q1, q2, d2, d3) and the second checker's recordings (`verify2/data`). Unpack from the repo root with `zstd -dc round3-recordings.tar.zst \| tar -xf -` |
 | [Release `data-2026-12-28`](https://github.com/Foundation-0/m1/releases/tag/data-2026-12-28) | Second round: the clock-gap thermometer run (`data/hp2`) and the memory-pause recordings (`data/heart`), recorded while other work ran on the machine. Unpack from the repo root with `zstd -dc round2-recordings.tar.zst \| tar -xf -` |
 
@@ -92,7 +95,7 @@ python3 -I -B src/coremap.py                                   # notes/coremap.t
 python3 -I -B src/ramp_an.py data/ramp.bin                     # notes/ramp.txt
 ```
 
-The later pause analysis needs the two 28 December releases unpacked:
+The later pause analysis needs the 28 December releases unpacked:
 
 ```sh
 python3 -I -B src/rigid.py q1 q2                 # real steps against perfectly steady fakes
@@ -100,6 +103,10 @@ python3 -I -B src/stair2.py made:steady made:forward made:eitherway made:backonl
 python3 -I -B src/stair3.py                      # other settings, jump sizes, load against no load
 python3 -I -B src/quiet_more.py                  # preset load test (about a minute)
 python3 -I -B src/stepshape.py                   # does the whole pulse move?
+python3 -I -B src/reverse.py q1 q2 q3 q4 idle1    # played backwards, jumps must flip
+python3 -I -B src/slide_t.py h1                   # slide over time, jumps, raw-pulse check (also g1, h2, q1...)
+python3 -I -B src/heat_score.py h2                # the failed sensor formula
+python3 -I -B src/kick_an.py k1                   # which short job sets off a jump (also k2)
 ```
 
 Also `src/clk_an.py data/clk[01].txt`, `src/dram_an.py data/dram_[ab].bin` and `src/dram_fft.py data/dram2.bin`.
@@ -114,10 +121,10 @@ Build from the repo root:
 
 ```sh
 mkdir -p bin data
-for p in beat c2c dram dram2 ebits gaps heart lat ramp ssdlat swclock tick tickfine; do
+for p in beat c2c dram dram2 ebits gaps heart kick2 lat ramp ssdlat swclock tick tickfine; do
   clang -O2 -o bin/$p src/$p.c
 done
-for p in clk smc smcrate; do clang -O2 -o bin/$p src/$p.c -framework IOKit; done
+for p in clk smc smcrate tlog; do clang -O2 -o bin/$p src/$p.c -framework IOKit; done
 clang -O2 -o bin/mrs src/mrs.c src/mrsstub.s
 
 m() { n=$1; shift; clang -O2 -fobjc-arc -o bin/$n src/$n.m -framework Foundation "$@"; }
@@ -125,6 +132,7 @@ m dram3 -framework Metal
 m epoll -lIOReport
 m hidsens -framework IOKit
 m ior -lIOReport
+m kick -framework Metal -framework Vision -framework CoreGraphics
 m load -framework Metal -framework Vision -framework CoreGraphics -framework Accelerate
 m rec -framework IOKit -lIOReport
 

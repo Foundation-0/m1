@@ -1,0 +1,4 @@
+h2: 26 windows, slide ran -4.8 to -1.2 ppm, sd 0.84
+  main   TVV0 lag 20 s: typical miss 1.08 ppm (offset -0.82), correlation +0.804, temperature ran 37.9 to 59.6 C
+  second Tm00 lag  8 s: typical miss 0.78 ppm (offset -0.56), correlation +0.870, temperature ran 33.3 to 52.5 C
+  always guessing h1 mean slide -1.51: typical miss 1.53 ppm

@@ -3,19 +3,21 @@
 What is not settled after 28 December 2026. Section numbers refer to [LOG.md](LOG.md).
 None of this has been searched for in earlier work, so look there before spending long on one.
 
-## a. What causes the 125.084 us memory pause, and what pushes it? (sections 2 and 11)
+## a. What pushes the memory pause's timer, and what moves its rate? (sections 2 and 11)
 
 The pause is measured and was independently verified. Its cause was not tested.
-Lead: it behaves like a steady timer that only gets pushed later, by a few microseconds, about every 3 seconds.
+It behaves like a steady timer that only gets pushed later, by a few microseconds. Its slide moves by several ppm under graphics load.
+
+Not the trigger, as tested: a graphics job, a memory sweep, a processor spin, a Neural Engine request, disk reads, disk writes, drive flushes.
 
 Next:
 
-1. Two fresh quiet runs against the prediction in `notes/stair_prereg.txt`.
-2. An independent check of the one-way jumps, with its own recorder and a control that should fail.
-3. See whether jumps line up with memory clock changes. IOReport lists `PMP` channels with `DCS` in their names.
-4. Fit the jumps out and compare the slide with the clock gap, to find which rate times the pause.
+1. An independent check of the one-way jumps (running on 28 December).
+2. Find what sets the jumps off. Untried: network traffic, screen changes, USB, sleep and wake. Record for an hour and see what the rate follows.
+3. Find what moves the slide: heat at the graphics cores, or their power draw. A processor load did not move it.
+4. See whether IOReport's `PMP` channels with `DCS` in their names change when a jump happens.
 
-Start from `src/heart.c`, `src/stair2.py` and `src/rigid.py`.
+Start from `src/heart.c`, `src/slide_t.py` and `src/kick_an.py`.
 
 ## b. What are the two rates? (section 1)
 

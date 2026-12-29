@@ -1,0 +1,14 @@
+q3: 100 s, slow loads 230166 (2302/s), strength R raw 50 ms 0.78
+  steps >=  3 us: real  28 | steady fakes mean    4.4 max  11
+  steps >=  6 us: real  10 | steady fakes mean    0.0 max   0
+  steps >= 10 us: real   5 | steady fakes mean    0.0 max   0
+  largest step: real 15.6 us | fakes median 3.6, max 4.6 us
+  typical step noise: real 0.75 | fakes 0.66 us
+  drift in 20 s blocks, ppm: -4.35 -2.63 -3.56 -4.60 | spread 1.97
+q4: 100 s, slow loads 229738 (2297/s), strength R raw 50 ms 0.78
+  steps >=  3 us: real  27 | steady fakes mean    4.0 max   9
+  steps >=  6 us: real   9 | steady fakes mean    0.0 max   0
+  steps >= 10 us: real   0 | steady fakes mean    0.0 max   0
+  largest step: real 8.7 us | fakes median 3.5, max 5.0 us
+  typical step noise: real 0.75 | fakes 0.65 us
+  drift in 20 s blocks, ppm: -4.32 -3.96 -4.76 -4.07 | spread 0.80

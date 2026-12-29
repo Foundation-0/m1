@@ -1,0 +1,9 @@
+Written 28 December before the recording exists.
+
+Question: why did the pause jumps get rarer all evening? Three ideas, and what each predicts for a 240 s
+recording with a GPU arithmetic load (little memory traffic) from 40 s to 100 s:
+  A, temperature CHANGE sets jumps off: more jumps in 40-70 s and in 100-130 s than in 0-40 and 180-240 s.
+  B, activity sets them off: more jumps during 40-100 s only, back to the old rate at once after.
+  C, temperature LEVEL sets the rate: more jumps while hot, still raised after 100 s, falling as it cools.
+Counted: forward jumps of 3 us or more that the raw pulse also shows (src/jumplist.py).
+One run, so whatever it shows is a lead.

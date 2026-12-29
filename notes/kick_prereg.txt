@@ -1,0 +1,9 @@
+Written 28 December before the trigger recording exists.
+
+Question: which kind of activity sets off a forward jump in the memory pause beat?
+Run: bin/heart 250 s with bin/kick 240 s beside it. Every 1.2 to 2.2 s kick does one of five things, in shuffled
+sets of five: sham (log only), gpu, mem (256 MB read once), cpu (10 ms spin, no memory), ane (one Vision request).
+Jumps: src/stair2.py model (one slide, priced steps). A trigger "hits" if a forward jump of 3 us or more
+starts between 0.1 s before and 0.5 s after it.
+A kind causes jumps only if its hit share beats sham with one-sided p < 0.01 (shuffled labels).
+If no kind does, the idea that these activities set off the jumps is not supported.

@@ -1,0 +1,6 @@
+k2: 260 s, slide -4.80 ppm, 12 forward and 1 back jumps, 0.05/s; a random 0.6 s window would hold one 0.03 of the time
+  kind  triggers  lasts_ms  hit_share  mean_us  p_vs_sham   jumps per 0.1 s bin from -0.5 to +1.0 s
+  sham        35       0.0       0.03     0.10        nan    0  0  1  0  0  0  1  0  0  0  0  0  0  0  0
+  flush       34       9.6       0.03     0.21     0.7450    0  0  1  0  0  0  1  0  0  0  0  0  0  0  1
+  read        35      10.2       0.00     0.00     1.0000    0  0  2  0  0  0  0  0  0  0  0  0  0  0  0
+  write       34       2.7       0.00     0.00     1.0000    0  0  0  0  0  0  0  0  0  0  0  1  0  0  0

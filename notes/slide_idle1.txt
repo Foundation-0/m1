@@ -1,0 +1,5 @@
+idle1: slide over time, ppm   (16 s windows)
+  8:-4.1  16:-4.0  24:-4.0  32:-4.0  40:-3.7  48:-4.3
+  jumps of 3 us or more after removing it: 23 forward 0 back
+  forward jump t:size  2:20 6:4 7:4 8:3 9:10 9:9 14:5 20:10 21:4 23:11 23:21 24:4 29:14 35:6 38:10 39:7 40:16 43:12 44:9 46:7 51:11 54:4 59:10
+  RAW idle1: the pulse also moved 3 us or more the same way: 23 forward 0 back, over 60 s

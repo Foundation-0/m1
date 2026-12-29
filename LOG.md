@@ -122,6 +122,8 @@ About half the regulator readings from the standard sensor interface are nonsens
 - I compiled code during the last seconds of heat-map run 3. It may have slightly disturbed the final blocks.
 - I wrote that the gap works as a thermometer, to about 2 C, after one fresh run. A second checker ran six and it failed. My one run was too mild to show this: its sensor stayed between 40 and 69 C.
 - I wrote "two crystals". The data only show two rates with no fixed ratio.
+- I fitted one slide to each whole recording. Under heat the slide changes, and the fit then made up strings of small jumps in both directions.
+- I locked a sensor formula for the pause's slide from one heating run, and it failed on the next. One run is not enough to choose a sensor.
 - I counted pause "steps" of 3 us and more without asking how many a perfectly steady signal would show. In two 100 s runs the fakes gave about 59 and 37, so much of what I counted was noise.
 
 ## 10. Independent check
@@ -163,33 +165,50 @@ Under GPU load `TVV0` reached 100 C. The gap fell from 107 to 87 Hz and then cli
 
 A lead, not a result: a formula with two sensors (`TVV0` and `TC41`), locked before two further runs, beat the constant on both (5.2 against 8.0 Hz, and 5.7 against 6.5 Hz). It had failed on the four runs before.
 
-### The memory pause looks like a steady timer that gets pushed later (lead, fresh run pending)
+### The memory pause acts like a steady timer that only gets pushed later (measured, independent check running)
 
-I repeated the recordings. The first 100 s run was quiet. macOS search indexing started during the second and used one to two cores.
+I repeated the recordings. Steps of 6 us or more are real: 26 and 22 in two 100 s runs, against at most 3 and 2 in 200 fake recordings with a perfectly steady beat. The beat is one pulse about 2 us wide, and the whole pulse moves.
 
-Steps of 6 us or more are real: 26 and 22 in the two runs, against at most 3 and 2 in 200 fake recordings with a perfectly steady beat. The beat is one pulse about 2 us wide, and the whole pulse moves.
+I then fitted a model in which the beat slides at one steady rate and sometimes jumps, either way, with a price for each jump. Fake recordings with jumps both ways, only back, or none came out as what they were. Real recordings played backwards turned every forward jump into a backward one.
 
-I then fitted a model in which the beat slides at one steady rate and sometimes jumps, either way, with a price for each jump. Fake recordings with jumps both ways, only back, or none at all came out as what they were, so the method does not force a direction.
+Before recording two fresh quiet runs I wrote down what would count: at least 10 forward jumps in each, at most 1 in 10 backward, and a slide from -5.5 to -3.0 ppm (`notes/stair_prereg.txt`). They gave 11 forward and 0 back, and 12 and 1, both at -4.8 ppm. The second passed only just: a slightly different slide setting gave 12 and 2, which would have failed.
 
-| Recording, no load added | Jumps forward | Jumps back | Slide between jumps |
+The most careful count lets the slide change during a run, and keeps a jump only if the folded pulse itself moves 3 us or more the same way. I added that check after seeing the data.
+
+| Recording | What was running | Forward | Back |
 |---|---|---|---|
-| `q1` | 30 | 0 | -4.6 ppm |
-| `q2` | 25 | 0 | -4.3 ppm |
-| `idle1` | 24 | 0 | -4.0 ppm |
+| `q1`, `q2`, `q3`, `q4` | nothing added, 100 s each | 27, 22, 10, 11 | 0 |
+| `idle1` | nothing added, 60 s, recorded before the idea | 23 | 0 |
+| `k1`, `k2` | one short job every 2 s, about 250 s each | 10, 6 | 0 |
+| `h1`, `h2` | graphics load for part of 240 s | 11, 14 | 0 |
 
-Counted jumps are 3 us or more. "Forward" means later. They come at irregular times, about one every 3 seconds, with a middle size near 9 us. Bin widths from 25 to 100 ms and three prices per jump all gave no backward jump.
+That is 134 jumps forward and none back. The model alone also reports some backward jumps of 3 to 4.5 us, mostly where the slide is changing. The pulse does not move at those.
 
-So the picture is a timer that keeps good time and is now and then held up for a few microseconds. My first guess is the memory changing its clock speed. I have not tested that.
+Jumps are mostly 4 to 15 us. They come irregularly, from 0.02 to 0.4 a second, and got rarer the longer the machine had been quiet. I do not know why.
 
-I chose this model after seeing `q1` and `q2`. `idle1` was recorded hours earlier and played no part in the choice. The prediction for two fresh runs is written down in `notes/stair_prereg.txt`.
+**They are not set off by these.** A graphics job, a 256 MB memory sweep, a processor spin, a Neural Engine request, a disk read, a disk write and a drive flush each ran 27 to 35 times at random moments. A jump followed 0 to 4% of them, the same as after doing nothing (3 to 4%).
+
+So the picture is a timer that keeps good time and is now and then held up for a few microseconds. What holds it up is open.
+
+### The slide moves under graphics load (measured, cause open)
+
+| Recording | Slide when cool | Slide at its highest |
+|---|---|---|
+| `g1`, graphics load for 35 s | -4.0 ppm | +1.9 ppm |
+| `h1`, graphics load for 60 s | -5.0 ppm | +3.4 ppm |
+| `h2`, graphics load for 30 s | -4.7 ppm | -1.2 ppm |
+
+It rises over several seconds and falls back slowly. A cool run with nothing added stayed near -4.8 ppm. In `g1` the clock gap moved 0.9 ppm while the slide moved 6, with a different lag. So the pause is not timed from either of the two rates by a fixed ratio, unless what looks like slide is many pushes too small to see.
+
+**Failed: a sensor formula for the slide.** From `h1` I locked -14.32 + 0.232 x `TVV0` (20 s lag) and tested it on `h2` (`notes/heat2_prereg.txt`). It missed by 1.08 ppm where under 1.0 was needed, by 70% as much as a constant guess where under 50% was needed, with correlation 0.80 where above 0.9 was needed.
+
+The likely reason: a processor load in `h2` raised the same sensor by about 8 C and the slide did not move. The slide responds to the graphics load, not to that sensor.
 
 ### Other things about the pause
 
 - It hits addresses alike. Address bits 7 to 13 sit inside one memory page, so they are real hardware bits. In two recordings none made a difference beyond chance (largest z = 2.0 over 14 tries). Memory units picked by higher or scrambled bits would not show this way.
-- **Memory load: the preset test missed (lead).** I had said a load effect would count only at p < 0.01. It came out at p = 0.035 to 0.05, so it does not count. The two load runs also overlapped the indexing.
-- With the jumps taken out, loaded stretches slid 1.4 to 3.2 ppm later than unloaded ones in three runs. The same labels laid over the quiet runs gave +0.2 and -0.6. This is a second look at the same data.
-- Other work on the machine moves the slide. In the three load runs, even stretches without my load slid between -0.2 and +1.6 ppm, against -4.0 to -4.6 on the quieter ones. It could be the timer, or many pushes too small to see.
-- **Which crystal or rate times the pause is still open.** My first test failed because the jumps swamped the drift. With jumps fitted out, the test can be run again.
+- **Memory load: the preset test missed (lead).** I had said a load effect would count only at p < 0.01. It came out at p = 0.035 to 0.05, so it does not count. The two load runs also overlapped macOS search indexing.
+- With the jumps taken out, stretches with memory load slid 1.4 to 3.2 ppm later than stretches without, in three runs. The same labels laid over quiet runs gave +0.2 and -0.6. This is a second look at the same data.
 
 ## 12. Files
 

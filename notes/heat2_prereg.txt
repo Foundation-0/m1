@@ -1,0 +1,11 @@
+Written 28 December before recording h2 exists.
+
+Claim: the slide of the memory pause beat can be predicted from a chip temperature sensor.
+Locked from run h1 (slide in 16 s windows against the sensor passed through a lag):
+  main    slide_ppm = -14.32 + 0.232 x TVV0 lagged 20 s
+  second  slide_ppm = -15.31 + 0.284 x Tm00 lagged 8 s
+Run h2: 240 s, GPU load 30 to 60 s (as in h1 but shorter), then a processor load on 4 threads with no memory
+traffic 130 to 175 s, which h1 never had. Sensors logged, clock-gap samples every 4 s.
+Scored by src/heat_score.py on 16 s windows from 20 s on (earlier windows have no sensor history).
+Pass: typical miss under 1.0 ppm, AND under half the miss of always guessing h1's mean slide,
+AND correlation above 0.9. All three, for the main formula. Anything less is reported as a fail.

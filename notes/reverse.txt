@@ -1,0 +1,5 @@
+q1: as recorded  slide -4.60 ppm, 30 forward 0 back | backwards  slide +4.60 ppm, 0 forward 30 back
+q2: as recorded  slide -4.40 ppm, 25 forward 0 back | backwards  slide +4.40 ppm, 0 forward 25 back
+q3: as recorded  slide -4.80 ppm, 11 forward 0 back | backwards  slide +4.80 ppm, 0 forward 11 back
+q4: as recorded  slide -4.80 ppm, 12 forward 2 back | backwards  slide +4.80 ppm, 2 forward 12 back
+idle1: as recorded  slide -4.00 ppm, 24 forward 0 back | backwards  slide +4.00 ppm, 0 forward 24 back

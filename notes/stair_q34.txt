@@ -1,0 +1,2 @@
+q3              slide between jumps -4.84 ppm | jumps of 3 us or more:  11 forward   0 back | forward median  8.5 us | 0.11/s | leftover 1.20 us, bin noise 1.05
+q4              slide between jumps -4.84 ppm | jumps of 3 us or more:  12 forward   1 back | forward median  6.2 us | 0.12/s | leftover 1.35 us, bin noise 1.06

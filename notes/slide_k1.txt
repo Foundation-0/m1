@@ -1,0 +1,5 @@
+k1: slide over time, ppm   (16 s windows)
+  8:-4.7  16:-4.7  24:-4.3  32:-4.5  40:-4.5  48:-4.9  56:-4.7  64:-4.6  72:-4.6  80:-5.0  88:-4.9  96:-4.5  104:-4.6  112:-3.9  120:-4.0  128:-4.2  136:-4.7  144:-4.8  152:-4.1  160:-4.2  168:-4.6  176:-4.5  184:-4.1  192:-3.9  200:-4.3  208:-4.3  216:-3.1  224:-3.0  232:-3.6  240:-3.4
+  jumps of 3 us or more after removing it: 10 forward 15 back
+  forward jump t:size  1:12 1:8 97:6 113:7 134:18 142:9 144:9 144:23 145:9 217:10
+  RAW k1: the pulse also moved 3 us or more the same way: 10 forward 0 back, over 250 s

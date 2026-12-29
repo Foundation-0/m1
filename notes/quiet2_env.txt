@@ -1,0 +1,4 @@
+== before q3 21:28:56 load: 1.88 4.19 5.32 busiest:  66.2 launchd
+== after q3 21:30:36 load: 1.50 3.39 4.89 busiest:   3.3 python3
+== before q4 21:30:41 load: 1.38 3.34 4.86 busiest:   3.0 com.apple.DriverKit-AppleBCMWLAN
+== after q4 21:32:22 load: 1.46 2.81 4.48 busiest:   2.7 WindowServer

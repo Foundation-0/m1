@@ -1,0 +1,2 @@
+== before k1 21:33:49 load: 1.58 2.53 4.21 busiest:   7.4 WindowServer
+== after k1 21:38:00 load: 1.65 1.96 3.52 busiest:   3.3 python3

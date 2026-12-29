@@ -1,0 +1,6 @@
+Written 28 December before the second trigger recording exists.
+
+Question: does disk activity set off a forward jump in the memory pause beat?
+Same design and pass mark as notes/kick_prereg.txt (hit = forward jump of 3 us or more from -0.1 to +0.5 s;
+one-sided p < 0.01 against sham). Kinds: sham, read (64 MB from the SSD, uncached), write (16 MB, uncached),
+flush (4 KB write, then a full flush of the drive's cache).

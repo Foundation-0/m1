@@ -87,10 +87,12 @@ class Engine:
             with contextlib.suppress(FileNotFoundError): os.remove(self.file + end)
 
 
-def make(name, shapes, body, compress=None):
-    """Compile body(mb, *inputs) to WORK/<name>.mlmodelc, or reuse it. Inputs and outputs are float16."""
+def make(name, shapes, body, compress=None, fresh=False):
+    """Compile body(mb, *inputs) to WORK/<name>.mlmodelc. Inputs and outputs are float16.
+    An existing model of that name is reused unless fresh is set, so the name must say everything that matters."""
     done = os.path.join(WORK, name + '.mlmodelc')
-    if os.path.isdir(done): return done
+    if os.path.isdir(done) and not fresh: return done
+    shutil.rmtree(done, ignore_errors=True)
     os.makedirs(WORK, exist_ok=True); warnings.filterwarnings('ignore'); logging.disable(logging.WARNING)
     with contextlib.redirect_stderr(io.StringIO()):
         import coremltools as ct
@@ -125,9 +127,9 @@ def core(c, h, w, layers, k, seed=0):
     return make(f'core_{c}x{h}x{w}_k{k}_L{layers}_s{seed}', [(1, c, h // 8, w // 8)], body)
 
 
-def chain(c, h, w, layers, k, seed=0, compress=None, tag=''):
-    """A chain of k x k convolutions on an h x w picture with c channels. Work per layer: c*c*h*w*k*k."""
+def chain(c, h, w, layers, k, seed=0, compress=None, tag='', groups=1):
+    """A chain of k x k convolutions on an h x w picture with c channels. Work per layer: c*c*h*w*k*k / groups."""
     def body(mb, x):
-        for i in range(layers): x = mb.conv(x=x, weight=weights(c, c, k, k, seed=seed + i), pad_type='same')
+        for i in range(layers): x = mb.conv(x=x, weight=weights(c, c // groups, k, k, seed=seed + i), groups=groups, pad_type='same')
         return x
-    return make(f'chain{tag}_{c}x{h}x{w}_k{k}_L{layers}_s{seed}', [(1, c, h, w)], body, compress)
+    return make(f'chain{tag}_{c}x{h}x{w}_k{k}_L{layers}_s{seed}' + (f'_g{groups}' if groups > 1 else ''), [(1, c, h, w)], body, compress)

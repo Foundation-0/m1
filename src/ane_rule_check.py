@@ -18,12 +18,16 @@ def level(v):
     return e
 
 def predict(xs, ws):
-    total = Fr(0)
+    total = Fr(0); infinite = 0
     for x, w in zip(xs, ws):
-        x, w = Fr(float(x)), Fr(float(w)); p = nearest(x * w, STEP) if level(x) + level(w) > -17 else Fr(0); total += p
+        x, w = Fr(float(x)), Fr(float(w)); p = nearest(x * w, STEP) if level(x) + level(w) > -17 else Fr(0)
+        if infinite:
+            if p * infinite <= -LIMIT: return 0.0                             # infinity met an infinite product of the other sign
+            continue
+        total += p
         for v in (p, total):
-            if abs(v) >= LIMIT: return float('inf') if v > 0 else float('-inf')
-    r = nearest(total, Fr(2) ** (level(total) - 10)); return float(r)
+            if abs(v) >= LIMIT and not infinite: infinite = 1 if v > 0 else -1
+    return infinite * float('inf') if infinite else float(nearest(total, Fr(2) ** (level(total) - 10)))
 
 bad = n = 0
 for f in sys.argv[1:]:

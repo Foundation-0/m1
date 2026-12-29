@@ -39,9 +39,11 @@ if part == 'packed':
     C, H, L = 1024, 8, 8; full = L * C * C * 2; rows = {}
     ms = {k: eng.load(chain(C, H, H, L, 1, seed, f, '_' + ''.join(ch if ch.isalnum() else '_' for ch in k)))[0] for k, f in kinds.items()}
     print(f'{L} layers, {C} channels, {H}x{H} picture, {full / 1e6:.1f} MB of 16-bit weights, run back to back')
-    for k in rng.sample(list(kinds), len(kinds)):
-        if 'cpu' in eng.units(ms[k]): rows[k] = None; continue
-        r = eng.hot(ms[k], 150, 1000); rows[k] = dict(read=r['ANE0 RD'] / 150 / full, us=r['med_us'], gbs=r['ANE0 RD'] / r['wall_us'] / 1e3)
+    for k in kinds:
+        if 'cpu' in eng.units(ms[k]): rows[k] = None
+    for _ in range(4):                                       # keep the best round: in some the clock does not get to the top
+        for k in rng.sample([q for q in kinds if q not in rows or rows[q]], len(kinds) - sum(v is None for v in rows.values())):
+            r = eng.hot(ms[k], 150, 700); q = dict(read=r['ANE0 RD'] / 150 / full, us=r['med_us'], gbs=r['ANE0 RD'] / r['wall_us'] / 1e3); rows[k] = min(rows.get(k, q), q, key=lambda v: v['us'])
     out['rows'] = rows; full_us = rows['16 bit']['us']
     for k in kinds: v = rows[k]; print(f'  {k:22s}' + (f"reads {v['read']:4.2f} of the 16-bit size, {v['us']:5.0f} us, {full_us / v['us']:.2f} times as fast, {v['gbs']:4.1f} GB/s" if v else 'Core ML used the processor instead'))
 

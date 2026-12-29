@@ -31,3 +31,29 @@ unrelated to its claim may be run again, and the log will say so.
 14. Loading. ane_use.py load 101. Pass: the first load costs 3 to 7 ms for each MB of weights, and loading again takes less than 20 ms at every size.
 
 Whole networks (ane_use.py nets) are reported as measured, with no mark.
+
+
+SECOND SET, written 29 December after the first set was scored and before any run with a seed above 200.
+
+First set: tests 3, 5, 6, 7, 9, 11, 12, 13 and 14 passed. Tests 1, 2, 4, 8 and 10 failed. The output is in notes/ane_*.txt under "First set".
+ 1 failed on the claim. Three of 52 million outputs were wrong: an infinite total had met an infinite product of the opposite sign. The rule now
+   says 0 for that case, found on seed 0 with made-to-order sums.
+ 2 failed on noise: one spacing jitters by more than the 2% window. In the second run the engine also never started slow.
+ 4 failed because the clock moved during the test (some layers came out over 100% busy). At background priority the clock stays at its lowest speed.
+   Measured that way, the "one smaller block of 16" vanishes. The claim is now plain groups of 32.
+ 8 failed because my guard against other programs took the wake-up for one and measured the next request instead.
+10 failed because one of the twelve kinds was timed while the clock was low.
+
+Fresh runs, each once, on new seeds and shapes:
+ A. Adding rule. ane_arith.py with seeds 201, 202 and 203, now with a layer where thousands of sums meet two infinite products. Pass: 0 wrong, all 18
+    kinds of layer on the engine, every rival rule wrong somewhere, and ane_rule_check.py also finds 0 wrong in all three Python modes.
+ B. Clock steps. ane_clock.py steps, 64 channels 48x80 kernel 7 and 32 channels 112x136 kernel 7, seed 201. A run counts only if the first request
+    after a rest takes at least twice as long as one at full speed. Pass: p of 0.01 or less for both.
+ C. Ends of the clock. ane_clock.py ends, 64 channels 56x72 kernel 7, seed 201. Pass: a layer at background priority takes 4.75 to 5.25 times as long as
+    at normal priority, and "utility" is within 5% of normal.
+ D. Channel groups. ane_clock.py width, channel list 2, kernel 5, seed 201. Pass: no layer over 102% busy, "groups of 32" misses by at most 15%, and
+    every other rule misses by more than 30%.
+ E. Kernel sizes. ane_clock.py kernel, 64 channels 48x144, seed 201. Pass: every ordinary kernel from 1x1 to 13x13 runs at 75 to 102% of 4096
+    multiply-adds a cycle, so no kernel shows a shortcut such as Winograd's. One channel each at 3x3 is under 15%.
+ F. Switching off. ane_power.py 201. Pass: as test 8.
+ G. Squeezed weights. ane_memory.py packed 201, best of four rounds. Pass: as test 10.

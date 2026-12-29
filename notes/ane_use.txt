@@ -1,0 +1,54 @@
+$ python3 -B src/ane_use.py ops 101
+67 operations, each between four 3x3 convolutions on a 64x128x128 picture
+on the engine (46): relu, silu, sigmoid, tanh, softplus, erf, exp, exp2, log, sqrt, rsqrt, inverse, square, abs, atan, round, floor, ceil, sign, gelu, softmax, layer_norm, instance_norm, l2_norm, avg_pool, max_pool, reduce_sum, reduce_max, pow, real_div, maximum, select, transpose, reshape, slice and concat, pixel_shuffle, upsample_bilinear, matmul, attention, conv dilation 4, conv groups 4, conv 3x3, conv 11x11, conv 13x13, conv 3x3, one channel each, conv 13x13, one channel each
+  sin                          processor: sin
+  cos                          processor: cos
+  tan                          processor: tan
+  asin                         processor: asin
+  sinh                         processor: sinh
+  batch_norm                   not built: 'NoneType' object has no attribute 'val'
+  reduce_prod                  processor: reduce_prod
+  cumsum                       processor: cumsum
+  argmax                       processor: cast, reduce_argmax
+  argsort                      processor: argsort, cast
+  topk                         processor: topk
+  gather                       processor: gather
+  gather_along_axis            processor: gather_along_axis
+  band_part                    processor: band_part
+  mod                          processor: mod
+  conv 14x14                   processor: conv
+  conv 15x15                   processor: conv
+  conv 17x17                   processor: conv
+  conv 14x14, one channel each processor: conv
+  conv 15x15, one channel each processor: conv
+  conv 17x17, one channel each processor: conv
+$ python3 -B src/ane_use.py detour 101
+five rounds each. The best round shows the engine at full speed. A round counts as slow if it takes over 1.5 times the best
+   1 trips: best   414 us without,   540 us with,  125 us each. Slow rounds: 0 without, 0 with (worst 743 us)
+   2 trips: best   636 us without,   874 us with,  119 us each. Slow rounds: 1 without, 1 with (worst 1863 us)
+   4 trips: best   879 us without,  1577 us with,  175 us each. Slow rounds: 0 without, 0 with (worst 2129 us)
+   8 trips: best  1488 us without,  2796 us with,  164 us each. Slow rounds: 0 without, 0 with (worst 2845 us)
+  16 trips: best  2632 us without,  5312 us with,  167 us each. Slow rounds: 0 without, 0 with (worst 6243 us)
+  middle value per trip: 164 us
+$ python3 -B src/ane_use.py share 101
+requests a second with 1, 2, 4 and 8 threads (middle of 3): [711, 736, 737, 731]
+a short request every 20 ms with the engine to itself: 2.1 ms
+the same while another program keeps long requests queued. Time in ms, three runs each:
+  long at ui       short at ui : short takes [9.9, 11.0, 11.6], each long request takes [17.7, 17.7, 17.7]
+  long at utility  short at ui : short takes [3.5, 3.5, 3.6], each long request takes [17.7, 17.7, 17.7]
+  long at bg       short at ui : short takes [15.7, 15.8, 15.9], each long request takes [86.4, 86.5, 86.5]
+  long at ui       short at bg : short takes [9.7, 11.7, 12.3], each long request takes [17.6, 17.7, 17.7]
+$ python3 -B src/ane_use.py load 101
+    0.3 MB of weights: first load   49 ms, again   9, in a new program  17, a copy in another place   28, for the processor  13
+    4.7 MB of weights: first load   85 ms, again  10, in a new program  19, a copy in another place   64, for the processor  27
+   18.9 MB of weights: first load  153 ms, again  10, in a new program  23, a copy in another place  146, for the processor  31
+   75.5 MB of weights: first load  390 ms, again  10, in a new program  24, a copy in another place  328, for the processor  57
+   67.1 MB of weights: first load  338 ms, again  11, in a new program  22, a copy in another place  263, for the processor  60
+  first load: about 60 ms plus 4.3 ms for each MB
+$ python3 -B src/ane_use.py nets 101
+time per request in ms. Back to back: best of three rounds, and the middle one. Then sent 30 times a second
+  ResNet-50, one 224x224 picture    engine  1.67 ( 1.74),  6.72 | graphics  9.77 (10.89), 10.30 | processor  6.44 ( 6.63), 12.23
+  text, 128 words, convolutions     engine  1.10 ( 1.16),  4.68 | graphics  7.46 ( 8.03), 12.92 | processor  3.26 ( 3.29), 12.96
+  text, 128 words, linear           engine  1.10 ( 1.12),  5.09 | graphics  5.64 ( 7.64),  8.43 | processor  3.31 ( 3.61), 13.74
+  text, 512 words, convolutions     engine  7.36 ( 7.39), 17.96 | graphics  7.86 ( 8.73), 18.58 | processor 10.44 (10.45), 13.07
+  text, 512 words, linear           engine  7.04 ( 7.07), 17.60 | graphics  5.09 ( 5.48), 15.54 | processor 11.85 (11.86), 13.30

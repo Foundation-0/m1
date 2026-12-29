@@ -4,7 +4,8 @@ A layer that multiplies and adds (convolution, linear, matmul) works like this:
   1. Each product is rounded to a whole number of steps of 2^-16, halves away from zero.
      If the exponents of the two float16 factors add up to -17 or less, the product counts as 0.
   2. The steps are added as whole numbers, one input channel at a time.
-     If a product or the running total reaches 32768 in size, the result is infinity, whatever comes later.
+     If a product or the running total reaches 32768 in size, the total is infinite and stays so, whatever comes later.
+     One exception: if an infinite product of the opposite sign then arrives, the result is 0, and stays 0.
   3. The total is rounded to float16, halves away from zero.
 Plain add and multiply do not use the steps: they round the exact answer to float16, halves away from zero."""
 import numpy as np
@@ -40,13 +41,12 @@ def to16(total, ties='away', scale=16):
 
 def layer(terms, products_ties='away', out_ties='away', skip=True, overflow=True):
     """terms yields (x, w) pairs in input-channel order; each pair broadcasts to the output's shape."""
-    run, burst, sign = 0, False, 0
+    run = sign = 0; dead = False                             # sign of the infinite total, or 0; dead: infinity met its opposite
     for x, w in terms:
         g = products(x, w, products_ties, skip); run = run + g
-        if overflow:
-            hit = ((np.abs(g) >= LIMIT) | (np.abs(run) >= LIMIT)) & ~np.asarray(burst); sign = np.where(hit, np.sign(np.where(np.abs(g) >= LIMIT, g, run)), sign); burst = burst | hit
+        if overflow: p, r = np.sign(g) * (np.abs(g) >= LIMIT), np.sign(run) * (np.abs(run) >= LIMIT); dead = dead | (sign * p < 0); sign = np.where(sign != 0, sign, np.where(p != 0, p, r))
     out = to16(run, out_ties)
-    return np.where(burst, np.where(sign < 0, -np.inf, np.inf), out).astype(np.float16) if overflow else out
+    return np.where(dead, 0, np.where(sign != 0, np.copysign(np.inf, sign), out)).astype(np.float16) if overflow else out
 
 def _exact(v, e):                    # whole number v times 2^e -> float16, rounded to 11 significant bits, then to the float16 grid
     a = np.abs(v); n = np.zeros(a.shape, np.int64); t = a.copy()

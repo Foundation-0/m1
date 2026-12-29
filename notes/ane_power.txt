@@ -1,0 +1,7 @@
+=== First set, seeds 101 to 103, scripts as of commit 1368128 ===
+$ python3 -B src/ane_power.py 101
+switched off this many seconds after the last request: [6.19, 5.8, 5.65, 5.88]
+first request after 3 s, still on: median 11.4 ms, [9.4, 10.9, 11.9, 12.1]
+first request after it switched off: median 8.3 ms, [8.3, 8.3, 8.3, 8.6]
+with the model released right after its last request: off after 5.72 s
+other programs on the engine: 4 runs thrown away and repeated, 0 s spent waiting for them

@@ -57,3 +57,7 @@ Fresh runs, each once, on new seeds and shapes:
     multiply-adds a cycle, so no kernel shows a shortcut such as Winograd's. One channel each at 3x3 is under 15%.
  F. Switching off. ane_power.py 201. Pass: as test 8.
  G. Squeezed weights. ane_memory.py packed 201, best of four rounds. Pass: as test 10.
+
+ H. Energy, added before any energy run. ane_energy.py 201. The firmware's table gives 550 mV at 300 MHz and 884 mV at 1500 MHz. Energy per operation
+    should go roughly as voltage squared, which predicts a ratio of 0.387, with leakage pushing it up because the slow run takes 5 times as long.
+    Pass: energy per multiply-add at background priority is 0.33 to 0.60 of that at normal priority.

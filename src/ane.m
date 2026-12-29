@@ -10,6 +10,7 @@
 //   qos  <ui|user|default|utility|bg>                priority of the threads that send requests (starts as ui)
 //   drop <id>                                        release the model
 //   idle <ms>                                        read the counters over a stretch with no requests
+//   energy                                           the system's energy counters since boot, in mJ (they update every few minutes)
 //   watts <ms>                                       average whole-system power (sensor PSTR, updated once a second) over <ms>
 // Build: clang -O2 -fobjc-arc -o bin/ane src/ane.m -framework Foundation -framework CoreML -framework CoreVideo -framework IOSurface -framework IOKit -lIOReport
 #import <Foundation/Foundation.h>
@@ -50,6 +51,12 @@ static void setup(void){
   for(id c in d[@"IOReportChannels"]) if(wanted((__bridge CFDictionaryRef)c)) [keep addObject:c];
   d[@"IOReportChannels"]=keep;
   sub=IOReportCreateSubscription(NULL,all,&chans,0,NULL);
+}
+static NSDictionary*energy(void){                                 // group "Energy Model"
+  static Sub es; static CFMutableDictionaryRef ec; if(!es) es=IOReportCreateSubscription(NULL,IOReportCopyChannelsInGroup(CFSTR("Energy Model"),NULL,0,0,0),&ec,0,NULL);
+  NSMutableDictionary*o=[NSMutableDictionary dictionary]; NSDictionary*d=(__bridge_transfer NSDictionary*)IOReportCreateSamples(es,ec,NULL);
+  for(id c in d[@"IOReportChannels"]){ NSString*n=(__bridge NSString*)IOReportChannelGetChannelName((__bridge CFDictionaryRef)c); if([@[@"ANE0",@"CPU Energy",@"DRAM0"] containsObject:n]) o[n]=@(IOReportSimpleGetIntegerValue((__bridge CFDictionaryRef)c,0)); }
+  return o;
 }
 static CFDictionaryRef snap(void){return IOReportCreateSamples(sub,chans,NULL);}
 static NSDictionary*delta(CFDictionaryRef a,CFDictionaryRef b){
@@ -108,6 +115,7 @@ int main(void){ @autoreleasepool{ setup(); NSMutableDictionary<NSString*,M*>*ms=
   while(fgets(line,sizeof line,stdin)) @autoreleasepool{
     NSArray<NSString*>*w=[[@(line) stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet] componentsSeparatedByString:@" "]; NSString*c=w[0]; M*x=w.count>1?ms[w[1]]:nil; NSError*e=nil;
     if([c isEqual:@"idle"]){ CFDictionaryRef a=snap(); uint64_t s=now(); usleep(w[1].intValue*1000); CFDictionaryRef b=snap(); NSMutableDictionary*o=[delta(a,b) mutableCopy]; o[@"wall_us"]=@(us(now()-s)); say(o); CFRelease(a); CFRelease(b); continue; }
+    if([c isEqual:@"energy"]){ say(energy()); continue; }
     if([c isEqual:@"watts"]&&w.count>1){ int n=w[1].intValue/100; double t=0; for(int i=0;i<n;i++){ usleep(100000); t+=sensor("PSTR"); } say(@{@"watts":@(n?t/n:0)}); continue; }
     if([c isEqual:@"qos"]&&w.count>1){ NSDictionary*q=@{@"ui":@(QOS_CLASS_USER_INTERACTIVE),@"user":@(QOS_CLASS_USER_INITIATED),@"default":@(QOS_CLASS_DEFAULT),@"utility":@(QOS_CLASS_UTILITY),@"bg":@(QOS_CLASS_BACKGROUND)}; if(!q[w[1]]){ say(@{@"error":@"unknown priority"}); continue; } qos=[q[w[1]] unsignedIntValue]; say(@{@"ok":@1}); continue; }
     if([c isEqual:@"load"]){ x=[M new]; x.url=[NSURL fileURLWithPath:w[2]]; x.cfg=[MLModelConfiguration new];

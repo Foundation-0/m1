@@ -1,4 +1,5 @@
 *.bin
+*.ev
 bin/
 __pycache__/
 *.tar.zst

@@ -52,17 +52,18 @@ It is another Claude model on the same machine, so it may share some habits with
 | 6 | Nonsense voltage readings are normal 32-bit floating-point numbers read in the wrong format | exact (checked two ways by the first agent) | No |
 | 7 | Facts about this one chip and laptop: voltage table, clock reset date, energy use, battery | not labelled | No |
 | 8 | Practical advice for timing and benchmarking | not labelled | No |
-| 12 | The Neural Engine adds in whole steps of 1/65,536 and gives infinity from 32,768 up. The full rule matched 52,556,352 fresh outputs bit for bit | exact | CHECK_A |
-| 12 | Its clock climbs in steps while work keeps coming, up to 1500 MHz | measured | CHECK_B |
-| 12 | The same request takes about five times as long when sent every 20 ms as back to back | measured | CHECK_B |
-| 12 | At background priority it runs 4.86 times slower, even back to back | measured | CHECK_H |
+| 12 | The Neural Engine adds in whole steps of 1/65,536 and gives infinity from 32,768 up. The full rule matched 52,556,352 fresh outputs bit for bit | exact | Yes, fifth round: 472,000 outputs, none wrong |
+| 12 | Its clock climbs in steps while work keeps coming, up to 1500 MHz | measured | No |
+| 12 | A request of 1.3 ms takes about five times as long when sent every 20 ms as back to back | measured | Fifth round: narrowed. A 10 ms request takes 2.4 times as long |
+| 12 | At background priority it runs 4.86 times slower, even back to back | measured | Yes, fifth round: 4.6 and 4.8 times |
 | 12 | Background work uses 0.40 of the energy per operation, by the chip's own estimate | measured, one run | No |
-| 12 | It switches off 5.7 to 5.8 s after its last request. The next one takes about 39 ms | measured | CHECK_E |
-| 12 | It has about 2 MiB of its own memory. Data over 1 MiB between two layers starts to spill | measured | CHECK_D |
-| 12 | Squeezed weights cut memory traffic and time, 8-bit ones too | measured | CHECK_F |
-| 12 | Channels cost time in blocks of 32 | lead: missed its marks three times | CHECK_C |
-| 12 | 20 of 66 kinds of layer are sent to the processor. Each trip costs about 0.16 ms | measured | CHECK_G |
-| 12 | A long request is put aside partway for a short one of higher priority | measured | CHECK_H2 |
+| 12 | It switches off 5.7 to 5.8 s after its last request. The next one takes about 39 ms | measured | Yes, fifth round: 46 to 50 ms |
+| 12 | It has about 2 MiB of its own memory. Data over 1 MiB between two layers starts to spill | measured | Yes, fifth round |
+| 12 | Squeezed weights cut memory traffic, 8-bit ones too | measured | Yes, fifth round |
+| 12 | They also save time in networks that are mostly weights, 1.3 to 1.9 times at 16.8 MB or more | measured, on the third try | Not confirmed. Its 8-bit network ran slower, at an unsteady clock |
+| 12 | Output channels cost time in blocks of 32 | lead: missed its marks three times | Fifth round: narrowed to output channels |
+| 12 | 20 of 66 kinds of layer are sent to the processor. Each trip costs about 0.16 ms | measured | Yes for the refusals, fifth round. The cost: no |
+| 12 | A long request is put aside partway for a short one of higher priority | measured | Yes, fifth round |
 | 12 | Which part of the chip is fastest for three whole networks | measured, one run | No |
 | 12 | Practical advice for running networks on it | not labelled | No |
 
@@ -201,7 +202,7 @@ Run the scripts below with `.venv/bin/python -B`. The last number is the random 
 | `src/ane_clock.py width 2 0 0 5 201` | Channel counts. The first number picks a list, 1 to 3 | same |
 | `src/ane_clock.py kernel 64 48 144 7 201` | Kernel sizes | same |
 | `src/ane_power.py 201` | Switching off and waking | `notes/ane_power.txt` |
-| `src/ane_memory.py limit 101` | Its own memory. Also `packed` (squeezed weights) | `notes/ane_memory.txt` |
+| `src/ane_memory.py limit 101` | Its own memory. Also `packed` (bytes for squeezed weights) and `size` (time for them) | `notes/ane_memory.txt` |
 | `src/ane_use.py ops 101` | Which layers it refuses. Also `detour`, `share`, `load`, `nets` | `notes/ane_use.txt` |
 | `src/ane_energy.py 201` | Energy at two clock speeds. Takes up to an hour | `notes/ane_energy.txt` |
 

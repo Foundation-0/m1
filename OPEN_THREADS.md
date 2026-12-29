@@ -58,9 +58,9 @@ Comparing the counter with a 32,768 Hz clock on the same Mac cannot reveal it (s
 Its sums are settled for the layers tested. These are not:
 
 1. **Why does a busy graphics chip make it faster?** The same request every 20 ms took 1.67 ms instead of 6.25. The engine's clock may follow that of the memory system. Load memory from one core, then compute without touching memory, and compare.
-2. **Channel blocks.** Blocks of 32 fit every run from 20 channels up and missed three marks. Vary input and output channels separately, at background priority, where the clock seems to hold still. Then explain why 8 and 16 channels are cheaper with a 5x5 kernel and not with 7x7.
-3. **The clock.** The speeds are worked out from timing. Look for a counter that reads them.
-4. **Other layers.** Find the rules for softmax, layer norm, `exp` and the other curves. Earlier work says they are tables of 33 points.
+2. **Channel blocks.** Output channels step in blocks of 32 in every run, and input channels do not, yet both teams' marks were missed narrowly. Test output channels alone at background priority, where the clock seems to hold still. Then explain why 8 and 16 channels are cheaper with a 5x5 kernel and not with 7x7.
+3. **The clock.** The speeds are worked out from timing. The fifth check saw a counter state, `SOC0_ANE_F1`, that is active 73% of the time at normal priority and almost never at background. Find out what it means.
+4. **Other layers.** Find the rules for `reduce_sum` (it gives 5116 for 4096 and 1,024 ones), softmax, layer norm, `exp` and the other curves. Earlier work says they are tables of 33 points.
 5. **Where the special cases come from.** Why does a product count as 0 when its exponents add up to -17 or less?
 6. **What long requests look like when put aside.** At which points can one stop, and what does it cost?
 7. **Real networks with real weights.** Whole-network times here used random weights, in one run.

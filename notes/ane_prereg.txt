@@ -92,3 +92,5 @@ FIFTH SET, written after J and before any run with seed 402. On seed 0, three re
  K. Size again. ane_memory.py size 402, now with three requests in flight and ten rounds. Pass: in all three networks with 16.8 MB or more,
     8-bit weights are at least 1.15 times as fast by the middle round, and at least 90% of 8-bit rounds beat a 16-bit round. The other kinds and
     the two small networks are reported with no mark.
+
+ K passed: 8-bit weights were 1.43, 1.40 and 1.53 times as fast, and 100%, 97% and 100% of their rounds beat a 16-bit round.

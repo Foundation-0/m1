@@ -50,3 +50,14 @@ $ python3 -B src/ane_memory.py size 401
    8 layers of 1024 channels, 16.8 MB: 16 bit 543 (1582) | 8 bit 917 (1066), 0.59x | 4 bit 848 (874), 0.64x | table of 16 values 824 (849), 0.66x | half zeros 1041 (1083), 0.52x
    8 layers of 1536 channels, 37.7 MB: 16 bit 925 (935) | 8 bit 579 (660), 1.60x | 4 bit 426 (1472), 2.17x | table of 16 values 834 (1345), 1.11x | half zeros 637 (682), 1.45x
 other programs on the engine: 0 runs thrown away and repeated, 3 s spent waiting for them
+
+=== Fifth set, seed 402, scripts as of commit f6601dc ===
+$ python3 -B src/ane_memory.py size 402
+8x8 picture, 1x1 layers, three requests in flight. Time for each request in us, middle of ten rounds.
+Then the speed against 16 bit, and how often a round beats a 16-bit round
+   8 layers of  512 channels,  4.2 MB: 16 bit 324 | 8 bit 271, 1.19x, 79% | 4 bit 281, 1.15x, 75% | table of 16 values 284, 1.14x, 73% | half zeros 251, 1.29x, 92%
+   4 layers of  768 channels,  4.7 MB: 16 bit 295 | 8 bit 243, 1.22x, 75% | 4 bit 263, 1.12x, 78% | table of 16 values 279, 1.06x, 70% | half zeros 255, 1.16x, 71%
+  32 layers of  512 channels, 16.8 MB: 16 bit 559 | 8 bit 391, 1.43x, 100% | 4 bit 291, 1.92x, 100% | table of 16 values 334, 1.68x, 100% | half zeros 417, 1.34x, 90%
+   8 layers of 1024 channels, 16.8 MB: 16 bit 534 | 8 bit 380, 1.40x, 97% | 4 bit 327, 1.63x, 90% | table of 16 values 356, 1.50x, 100% | half zeros 410, 1.30x, 100%
+   8 layers of 1536 channels, 37.7 MB: 16 bit 898 | 8 bit 586, 1.53x, 100% | 4 bit 486, 1.85x, 100% | table of 16 values 469, 1.91x, 100% | half zeros 605, 1.49x, 100%
+other programs on the engine: 0 runs thrown away and repeated, 6 s spent waiting for them

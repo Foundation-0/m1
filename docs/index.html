@@ -120,7 +120,7 @@
     </figure>
   </div>
   <ul class="rules">
-    <li><b>Save requests up.</b> Send them together, back to back. One every 5 ms already took three times as long each.</li>
+    <li><b>Save requests up.</b> Send them together, back to back. Long requests suffer less: in a separate check, one of 10 ms took 2.4 times as long, not five.</li>
     <li><b>Background work is slow and cheap.</b> At background priority each layer took <span data-n="slow"></span> times as long, even back to back, for <span data-n="cheap"></span>% of the energy. The clock seems to stay at its lowest speed.</li>
     <li><b>A busy neighbour helps.</b> With the graphics chip working, the same request every 20 ms took <span data-n="near"></span> ms instead of <span data-n="alone"></span>.</li>
   </ul>
@@ -130,7 +130,7 @@
   <div class="two">
     <h2>It counts in coins of 1/65,536</h2>
     <div>
-      <p>Most processors round after every addition. The Neural Engine works more like a cash register with a smallest coin. It rounds each product to a whole number of coins, adds the coins as whole numbers, and turns the total back into an ordinary number only at the end.</p>
+      <p>Most processors round after every addition. In the layers that do most of its work, the Neural Engine is more like a cash register with a smallest coin. It rounds each product to a whole number of coins, adds the coins as whole numbers, and turns the total back into an ordinary number only at the end.</p>
       <p>So it never loses a small number next to a big one. But a product worth less than half a coin counts as nothing, however many you add. And the drawer holds only 32,768: past that, the answer is infinity.</p>
       <p class="tag">Exact on all <span data-n="outputs"></span> fresh outputs, compared bit by bit. Our first version of the rule had missed three.</p>
     </div>
@@ -147,9 +147,9 @@
   <div class="two">
     <h2>Feed it in 32s</h2>
     <div>
-      <p>The layers of a network pass along channels, which are stacks of numbers. The engine seems to handle them 32 at a time. A layer with 36 channels takes about as long as one with 64, and the empty places are wasted.</p>
+      <p>The layers of a network pass along channels, which are stacks of numbers. The engine seems to make them 32 at a time. A layer that puts out 36 channels takes about as long as one that puts out 64, and the empty places are wasted.</p>
       <p>It seems to have 2 MB of memory of its own. When one piece of data between two layers passes 1 MB, some of it goes out to the shared cache and comes back.</p>
-      <p class="tag">Measured, except the blocks of 32. Those show in every run, but missed our strict marks, so they are a lead.</p>
+      <p class="tag">Measured, except the blocks of 32. Those also show in a separate check, but missed the marks we had set, so they are a lead.</p>
     </div>
   </div>
   <div class="pair">
@@ -161,7 +161,7 @@
     <figure>
       <h3>Squeezed weights are faster</h3>
       <svg id="squeeze" class="plot tall" role="img" aria-label="Bytes read and time taken for squeezed weights, as a share of 16-bit weights."></svg>
-      <figcaption>Black: bytes read. White: time. Both as a share of the same network with 16-bit weights, for a network that is mostly weights.</figcaption>
+      <figcaption>Black: bytes read. White: time. Both as a share of the same network with 16-bit weights, for a network that is mostly weights. Three requests were always in flight, to keep the clock up.</figcaption>
     </figure>
   </div>
   <figure class="wide">

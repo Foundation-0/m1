@@ -26,7 +26,8 @@ Bryngelson uses "M1" for both the M1 and the M1 Max.
 | Subject | Earlier work | Here |
 |---|---|---|
 | Number format | float16 for weights and data (Apple) | Same |
-| How sums are kept | Like 32-bit floating point, after rounding in groups of four (Bryngelson 3.2) | Whole steps of 1/65,536, one channel at a time |
+| Plain sum over channels | Rounded in groups of four, then added like 32-bit floating point. 4096 and 1,024 ones give 5116 (Bryngelson 3.2) | Also 5116 |
+| Sum in a layer with weights | Described the same way | Whole steps of 1/65,536, one channel at a time. The same sum gives 5120 |
 | Ties | To even, from one case he calls unresolved (3.6) | Away from zero |
 | Overflow | At 32,768 in multiply-add layers (3.7) | Same |
 | Infinity minus infinity | 0 (3.6) | Same, and it stays 0 |

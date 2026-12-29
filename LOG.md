@@ -379,9 +379,9 @@ Programs cannot talk to it directly. They hand a network to Core ML, Apple's lib
 
 All of this used ordinary Core ML calls, without root, on networks I made with random weights. Numbers go in and out as 16-bit floating point (float16).
 
-I explored first, then wrote pass marks (`notes/ane_prereg.txt`) and ran each test on new random seeds. There were five sets. **Nine of the tests failed their marks.** They are listed at the end of this section. Scripts are `src/ane_*.py`, results `notes/ane_*.txt`.
+I explored first, then wrote pass marks (`notes/ane_prereg.txt`) and ran each test on new random seeds. There were six sets. **Nine of the tests failed their marks.** They are listed at the end of this section. Scripts are `src/ane_*.py`, results `notes/ane_*.txt`.
 
-### How it adds (exact, on 52,556,352 fresh outputs)
+### How it adds (exact, on 2,224,704 fresh outputs)
 
 A layer that multiplies and adds works in three steps:
 
@@ -397,11 +397,11 @@ There are three special cases:
 
 **A plain sum over channels is different.** 4096 and then 1,024 ones gives 5120 in a layer with weights, which is right, and 5116 in a `reduce_sum`. I have not worked out the rule for `reduce_sum`.
 
-Plain adding and multiplying of two arrays do not use the steps. They round the exact answer once, with halves away from zero.
+Plain adding and multiplying of two arrays do not use the steps. They round the exact answer once, with halves away from zero. That matched all of another 50,331,648 fresh outputs. Only my own script has checked this part.
 
-I wrote this rule in whole-number arithmetic (`src/ane_rule.py`) and compared it with the engine bit by bit, over 18 kinds of layer: several kernel sizes, matmul, linear, bias, large numbers and tiny ones. In the fresh runs it was wrong on none.
+I wrote this rule in whole-number arithmetic (`src/ane_rule.py`) and compared it with the engine bit by bit, over 14 kinds of layer: several kernel sizes, matmul, linear, bias, large numbers and tiny ones. In the fresh runs it was wrong on none of 2,224,704 outputs.
 
-A second script that shares no code found 0 wrong in the 4,860 outputs it was given. Three rival rules (no special case for small products, halves to even, products cut off instead of rounded) were all wrong somewhere.
+A second script that shares no code found 0 wrong in the 4,860 saved outputs of these layers. Three rival rules (no special case for small products, halves to even, products cut off instead of rounded) were all wrong somewhere.
 
 **What this means in practice:**
 
@@ -461,7 +461,7 @@ The engine switches itself off 5.7 to 5.8 s after its last request. The first re
 
 **Output channels go in blocks of 32 (lead).** The time for a layer climbs in steps. 36 channels cost about as much as 64, so nearly half the work is wasted.
 
-From 20 channels up every run fits this, but it missed its marks in all three tests, the last by a hair (15.4% against 15%). Layers of 8 and 16 channels cost less than a full block with one kernel size and the same with another.
+From 20 channels up every run fits this, but it missed its marks in all three tests, the last by a hair (15.4% against 15%). Smaller layers are uneven. Sixteen channels cost as much as 32 with a 7x7 kernel (616 against 609 us) and 0.63 as much with 5x5. Eight cost less with both.
 
 My layers had as many channels going in as coming out. The independent check varied them apart: time jumps every 32 output channels and rises smoothly with input channels. It narrowly missed its own mark too (a step of 0.65 where 0.70 was needed).
 
@@ -563,7 +563,7 @@ I found no earlier source for the rule in full, for the background slowdown or f
 A fifth agent tested eight of these claims from a description, with its own code. It confirmed five and narrowed two. For squeezed weights it confirmed the bytes and not the time. The table is in section 10.
 ### What failed
 
-1. **The first adding rule.** It missed 3 of 52 million outputs. In each, infinity had met infinity of the other sign. I added that case and passed on new seeds.
+1. **The first adding rule.** It missed 3 of 2,028,096 outputs from layers that multiply and add. In each, infinity had met infinity of the other sign. I added that case and passed on new seeds.
 2. **Clock steps, first try.** The marks asked for more than the noise allowed (56% and 49% of spacings where 60% was needed).
 3. **Channel groups, three times.** The clock was still climbing in the first. I had also claimed that 16 channels make a smaller block. The second and third missed as described above.
 4. **Sleep, first try.** My guard against other programs took the wake-up for one and threw away the request I wanted.

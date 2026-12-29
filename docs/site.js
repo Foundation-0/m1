@@ -191,8 +191,8 @@ $('#bombs').innerHTML=[['The gap between the clocks works as a thermometer.','It
 ['The pause only ever jumps later.','Nearly always. Then the third agent recorded one clean jump 15 µs earlier, under a burst of load.'],
 ['A sensor formula predicts how the pause slides.','It was fitted to one heating run and failed on the next: correlation 0.80, where we had promised 0.90.'],
 ['Graphics work is what makes the pause slide.','A fresh run passed our mark. Then we moved the same pattern of work around the recording, and 8 of 20 placements did as well.'],
-['We know how the Neural Engine adds.','Our first rule missed 3 of 52 million fresh answers. In all three, infinity had met infinity of the other sign. The rule now covers that case.'],
-['The Neural Engine is happy with 16 channels.','We had timed it while its clock was still climbing. Held at one speed, 16 channels cost as much as 32 with one filter size, and less with another.']].map(([a,b])=>`<article class="bomb"><header>${icon}<h3 style="font:inherit">“${a}”</h3></header><p>${b}</p><a class="btn" href="https://github.com/Foundation-0/m1/blob/main/LOG.md#9-mistakes-made-and-fixed">Restart</a></article>`).join('')}
+['We know how the Neural Engine adds.','Our first rule missed 3 of 2,028,096 fresh answers. In all three, infinity had met infinity of the other sign. The rule now covers that case.','what-failed'],
+['The Neural Engine is happy with 16 channels.','We had timed it while its clock was still climbing. Held at one speed, 16 channels cost as much as 32 with a 7 by 7 filter, and about two thirds as much with a 5 by 5.','what-failed']].map(([a,b,to='9-mistakes-made-and-fixed'])=>`<article class="bomb"><header>${icon}<h3 style="font:inherit">“${a}”</h3></header><p>${b}</p><a class="btn" href="https://github.com/Foundation-0/m1/blob/main/LOG.md#${to}">Restart</a></article>`).join('')}
 
 /* 12. one more thing */
 chart('#early',(w,h)=>{const sm=w<620,t0=sm?-420:-600,t1=sm?420:640,b=h-40,X=t=>(t-t0)/(t1-t0)*w,Y=v=>b-v/40*(b-70);let s=LN(0,b,w,b,2);

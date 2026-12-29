@@ -227,3 +227,22 @@ width: channel list 3, kernel 3, seed 301
        100   35x128         431.5        76%
 worst miss of each rule for the busy share, after scaling: smooth 31%, groups of 16 16%, groups of 32 15%, groups of 64 65%
 other programs on the engine: 0 runs thrown away and repeated, 0 s spent waiting for them
+
+=== Sixth set, seed 302, scripts as of commit f1a979d ===
+$ python3 -B src/ane_clock.py width 2 0 0 7 302
+width: channel list 2, kernel 7, seed 302
+  channels  picture   us per layer  multipliers busy, at 300 MHz
+         8  448x128         202.9        72%
+        16  224x128         616.3        47%
+        20  179x128         602.2        61%
+        28  128x128         598.1        86%
+        32  112x128         608.5        96%
+        36   99x128        1195.3        55%
+        52   68x128        1175.0        80%
+        60   59x128        1174.4        92%
+        64   56x128        1194.6        98%
+        72   49x128        1741.0        74%
+        88   40x128        1747.7        90%
+        96   37x128        1759.6        99%
+worst miss of each rule for the busy share, after scaling: smooth 43%, groups of 16 52%, groups of 32 194%, groups of 64 337%
+other programs on the engine: 1 runs thrown away and repeated, 0 s spent waiting for them

@@ -101,3 +101,9 @@ SIXTH SET, written 29 December after review and before any run with seed 302.
 The review found that the kernel 7 result for 16 channels had no recording. It came from a trial run (seed 0) that was never committed.
  L. Small counts at kernel 7. ane_clock.py width, channel list 2, kernel 7, seed 302. Pass: a layer of 16 channels takes at least 0.90 of the time
     of a layer of 32. At kernel 5 (seed 201) it took 0.63. The time for 8 channels is reported with no mark.
+
+ L passed: 616 us for 16 channels against 609 for 32, a ratio of 1.01. Eight channels took 203 us, so they are cheaper at kernel 7 as well as 5.
+
+Correction, after review. "52 million outputs" above counts plain add and multiply, which do not use the adding rule. The layers that multiply and
+add had 2,028,096 outputs in the first set (3 wrong) and 2,224,704 in the second (none wrong). Plain add and multiply had 50,331,648 in each (none
+wrong). ane_rule_check.py covers only the layers that multiply and add.

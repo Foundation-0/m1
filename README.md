@@ -52,7 +52,7 @@ It is another Claude model on the same machine, so it may share some habits with
 | 6 | Nonsense voltage readings are normal 32-bit floating-point numbers read in the wrong format | exact (checked two ways by the first agent) | No |
 | 7 | Facts about this one chip and laptop: voltage table, clock reset date, energy use, battery | not labelled | No |
 | 8 | Practical advice for timing and benchmarking | not labelled | No |
-| 12 | The Neural Engine adds in whole steps of 1/65,536 and gives infinity from 32,768 up. The full rule matched 52,556,352 fresh outputs bit for bit | exact | Yes, fifth round: 472,000 outputs, none wrong |
+| 12 | The Neural Engine adds in whole steps of 1/65,536 and gives infinity from 32,768 up. The full rule matched 2,224,704 fresh outputs bit for bit | exact | Yes, fifth round: 472,000 outputs, none wrong |
 | 12 | Its clock climbs in steps while work keeps coming, up to 1500 MHz | measured | No |
 | 12 | A request of 1.3 ms takes about five times as long when sent every 20 ms as back to back | measured | Fifth round: narrowed. A 10 ms request takes 2.4 times as long |
 | 12 | At background priority it runs 4.86 times slower, even back to back | measured | Yes, fifth round: 4.6 and 4.8 times |
@@ -186,6 +186,8 @@ These need the engine to themselves, Python 3, `coremltools` and `numpy`. The or
 python3 -m venv .venv && .venv/bin/pip install coremltools numpy
 mkdir -p bin && clang -O2 -fobjc-arc -o bin/ane src/ane.m -framework Foundation -framework CoreML \
   -framework CoreVideo -framework IOSurface -framework IOKit -lIOReport
+clang -O2 -fobjc-arc -o bin/load src/load.m -framework Foundation -framework Metal \
+  -framework Vision -framework CoreGraphics -framework Accelerate   # keeps other parts busy, for steps and near
 ```
 
 `src/ane.m` is the runner: it loads models, sends requests and reads the engine's counters. `src/ane_lib.py` makes the models and drives it. Compiled models go to `data/ane/`, which git ignores. Set `ANE_WORK` to put them elsewhere. They can fill a few gigabytes.
